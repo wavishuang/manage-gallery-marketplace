@@ -30,6 +30,7 @@ export async function PATCH(
       description?: string;
       coverImageUrl?: string;
       isPublished?: boolean;
+      status?: "PUBLISHED" | "DRAFT";
       hasPhysicalExhibition?: boolean;
       venueName?: string;
       venueAddress?: string;
@@ -53,6 +54,13 @@ export async function PATCH(
       typeof body.hasPhysicalExhibition === "boolean"
         ? body.hasPhysicalExhibition
         : existing.has_physical_exhibition;
+
+    const nextIsPublished =
+      typeof body.isPublished === "boolean"
+        ? body.isPublished
+        : body.status
+        ? body.status === "PUBLISHED"
+        : existing.is_published;
 
     const artworkIds = Array.isArray(body.artworkIds)
       ? Array.from(
@@ -100,23 +108,38 @@ export async function PATCH(
             body.coverImageUrl !== undefined
               ? cleanOptionalText(body.coverImageUrl)
               : existing.cover_image_url,
-          is_published:
-            typeof body.isPublished === "boolean"
-              ? body.isPublished
-              : existing.is_published,
+          is_published: nextIsPublished,
           has_physical_exhibition: hasPhysical,
-          venue_name: hasPhysical ? cleanOptionalText(body.venueName) : null,
-          venue_address: hasPhysical
+          venue_name: !hasPhysical
+            ? null
+            : body.venueName !== undefined
+            ? cleanOptionalText(body.venueName)
+            : existing.venue_name,
+          venue_address: !hasPhysical
+            ? null
+            : body.venueAddress !== undefined
             ? cleanOptionalText(body.venueAddress)
-            : null,
-          start_date: hasPhysical ? parseOptionalDate(body.startDate) : null,
-          end_date: hasPhysical ? parseOptionalDate(body.endDate) : null,
-          opening_hours: hasPhysical
+            : existing.venue_address,
+          start_date: !hasPhysical
+            ? null
+            : body.startDate !== undefined
+            ? parseOptionalDate(body.startDate)
+            : existing.start_date,
+          end_date: !hasPhysical
+            ? null
+            : body.endDate !== undefined
+            ? parseOptionalDate(body.endDate)
+            : existing.end_date,
+          opening_hours: !hasPhysical
+            ? null
+            : body.openingHours !== undefined
             ? cleanOptionalText(body.openingHours)
-            : null,
-          admission_info: hasPhysical
+            : existing.opening_hours,
+          admission_info: !hasPhysical
+            ? null
+            : body.admissionInfo !== undefined
             ? cleanOptionalText(body.admissionInfo)
-            : null,
+            : existing.admission_info,
         },
         include: {
           exhibition_artworks: { orderBy: { sort_order: "asc" } },
@@ -124,8 +147,17 @@ export async function PATCH(
       });
     });
 
+    const isOnlyStatusToggle =
+      body.title === undefined &&
+      body.description === undefined &&
+      (typeof body.isPublished === "boolean" || body.status !== undefined);
+
     return NextResponse.json({
-      message: `已更新策展《${updated.title}》設定！`,
+      message: isOnlyStatusToggle
+        ? updated.is_published
+          ? `已發佈上架策展《${updated.title}》，前台畫廊立即同步顯示！`
+          : `已將策展《${updated.title}》下架轉為草稿（前台已隱藏）。`
+        : `已更新策展《${updated.title}》文案與設定！`,
       exhibition: {
         exhibition_id: updated.exhibition_id,
         title: updated.title,

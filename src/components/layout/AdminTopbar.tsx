@@ -1,28 +1,66 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { STOREFRONT_BASE_URL } from "@/lib/storefront-url";
 
+const ADMIN_NAV_ITEMS = [
+  { href: "/", label: "審核與風控總覽" },
+  { href: "/exhibitions", label: "策展與文案管理" },
+] as const;
+
 export function AdminTopbar() {
+  const pathname = usePathname();
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#E7E5E4] bg-[#1C1917] text-[#FAF9F6]">
+    <header className="sticky top-0 z-40 w-full border-b border-stone-800 bg-[#1C1917] text-[#FAF9F6]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* 左側：獨立後台專屬品牌識別 */}
-        <Link href="/" className="flex items-center gap-3 min-w-0 group">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-sm font-semibold tracking-wider shrink-0 shadow-xs">
-            墨
-          </span>
-          <div className="leading-tight min-w-0">
-            <span className="block font-serif-gallery text-sm sm:text-base font-semibold tracking-[0.08em] text-[#FAF9F6] truncate">
-              墨境｜平台管理員審核與風控中心
+        {/* 左側：獨立後台專屬品牌識別 + 分頁導覽 */}
+        <div className="flex items-center gap-6 min-w-0">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 min-w-0 group md:shrink-0">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-sm font-semibold tracking-wider shrink-0 shadow-xs">
+              墨
             </span>
-            <span className="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-stone-400 truncate">
-              MOJING ADMIN CONSOLE · ESCROW &amp; ANTI-FRAUD OPERATIONS
-            </span>
-          </div>
-        </Link>
+            <div className="leading-tight min-w-0">
+              <span className="block font-serif-gallery text-sm sm:text-base font-semibold tracking-[0.08em] text-[#FAF9F6] truncate">
+                墨境｜平台管理員審核與風控中心
+              </span>
+              <span className="hidden lg:block text-[10px] uppercase tracking-[0.22em] text-stone-400 truncate">
+                MOJING ADMIN CONSOLE · CMS &amp; ESCROW OPERATIONS
+              </span>
+            </div>
+          </Link>
+
+          {/* 桌面版後台頂部導覽分頁 */}
+          <nav
+            aria-label="後台主導覽"
+            className="hidden md:flex items-center gap-1.5 border-l border-stone-700/80 pl-5"
+          >
+            {ADMIN_NAV_ITEMS.map((item) => {
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                    active
+                      ? "bg-[#9A3412] text-[#FAF9F6]"
+                      : "text-stone-300 hover:bg-stone-800 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
         {/* 右側：營運環境標示與前台連結（無任何買家／賣家選單） */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-800/80 px-3 py-1 text-[11px] text-stone-200">
+          <span className="hidden xl:inline-flex items-center gap-1.5 rounded-full border border-stone-700 bg-stone-800/80 px-3 py-1 text-[11px] text-stone-200">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             獨立管理後台 · Port 3001
           </span>
@@ -38,6 +76,32 @@ export function AdminTopbar() {
           </a>
         </div>
       </div>
+
+      {/* 手機版次層導覽列 */}
+      <nav
+        aria-label="行動版後台導覽"
+        className="md:hidden border-t border-stone-800 bg-[#1C1917] px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar"
+      >
+        {ADMIN_NAV_ITEMS.map((item) => {
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                active
+                  ? "bg-[#9A3412] text-[#FAF9F6]"
+                  : "bg-stone-800/80 text-stone-300 hover:text-white"
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
     </header>
   );
 }
