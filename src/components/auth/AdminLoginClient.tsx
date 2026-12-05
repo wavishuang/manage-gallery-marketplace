@@ -67,30 +67,30 @@ export function AdminLoginClient({
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF9F6] text-[#1C1917] flex flex-col items-center justify-center px-4 py-12 relative overflow-hidden">
+    <div className="min-h-screen w-full bg-[#FAF9F6] text-[#1C1917] flex flex-col items-center justify-center px-5 py-14 sm:py-16 relative overflow-hidden">
       {/* 極簡宣紙美術館裝飾細線 */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1C1917] via-[#9A3412] to-[#1C1917]"
       />
 
-      <div className="w-full max-w-md space-y-6">
+      <div className="w-full max-w-[460px] space-y-7">
         {/* 頂部安全隔離徽章 */}
         <div className="flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/8 px-3.5 py-1 text-[11px] font-medium tracking-[0.14em] text-[#9A3412]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/8 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] text-[#9A3412]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
             獨立安全隔離後台 · INTERNAL OPS ONLY
           </span>
         </div>
 
         {/* 中央極簡美術館風格登入卡片 */}
-        <div className="rounded-2xl border border-[#1C1917]/20 bg-white shadow-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-[0_14px_40px_-18px_rgba(28,25,23,0.14)] overflow-hidden">
           {/* 卡片標頭 */}
-          <div className="border-b border-[#E7E5E4] bg-[#FAF9F6]/70 px-7 py-7 text-center space-y-3">
+          <div className="border-b border-[#E7E5E4] bg-[#FAF9F6]/70 px-8 sm:px-10 pt-10 pb-8 text-center space-y-3.5">
             <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[5px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-xl font-semibold tracking-wider shadow-xs">
               墨
             </div>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <h1 className="font-serif-gallery text-2xl font-semibold tracking-[0.08em] text-[#1C1917]">
                 墨境｜管理員營運中樞
               </h1>
@@ -98,13 +98,13 @@ export function AdminLoginClient({
                 MOJING ADMIN CONSOLE · AUTHENTICATION
               </p>
             </div>
-            <p className="text-xs text-[#57534E] leading-relaxed">
+            <p className="text-xs text-[#57534E] leading-relaxed max-w-xs mx-auto pt-1">
               請使用授權之管理員或策展團隊帳號登入，以存取銀行匯款核帳、防掉包審核與人員權限中心。
             </p>
           </div>
 
           {/* 登入表單 */}
-          <form onSubmit={handleSubmit} className="p-7 space-y-5">
+          <form onSubmit={handleSubmit} className="px-8 sm:px-10 py-8 sm:py-9 space-y-6">
             {errorMsg && (
               <div
                 role="alert"
@@ -117,7 +117,7 @@ export function AdminLoginClient({
               </div>
             )}
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label
                 htmlFor="admin-login-email"
                 className="block text-xs font-medium text-[#1C1917]"
@@ -133,11 +133,11 @@ export function AdminLoginClient({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@destiny-eye.com"
-                className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] px-4 py-2.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
+                className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <label
                 htmlFor="admin-login-password"
                 className="block text-xs font-medium text-[#1C1917]"
@@ -154,7 +154,7 @@ export function AdminLoginClient({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="請輸入管理員密碼"
-                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] pl-4 pr-11 py-2.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] pl-4 pr-12 py-3 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
@@ -198,13 +198,13 @@ export function AdminLoginClient({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-0.5">
-              <label className="inline-flex items-center gap-2 text-xs text-[#57534E] cursor-pointer select-none">
+            <div className="flex items-center justify-between pt-1">
+              <label className="inline-flex items-center gap-2.5 text-xs text-[#57534E] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-[#9A3412]"
+                  className="h-4 w-4 rounded accent-[#9A3412]"
                 />
                 <span>保持登入狀態（7 天）</span>
               </label>
@@ -217,7 +217,7 @@ export function AdminLoginClient({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-[#1C1917] py-3 text-sm font-medium tracking-wider text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-60 transition-colors cursor-pointer shadow-xs"
+              className="w-full rounded-full bg-[#1C1917] py-3.5 text-sm font-medium tracking-wider text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-60 transition-colors cursor-pointer shadow-xs"
             >
               {submitting ? "驗證管理員身分中..." : "登入管理後台"}
             </button>
