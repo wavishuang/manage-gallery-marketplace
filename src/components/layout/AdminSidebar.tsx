@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { STOREFRONT_BASE_URL } from "@/lib/storefront-url";
+import type { AdminSessionUser } from "@/lib/auth";
 
 interface SidebarCounts {
   ordersPendingTotal: number;
@@ -81,16 +82,33 @@ const SIDEBAR_ITEMS: NavItem[] = [
   },
 ];
 
+const ROLE_LABELS: Record<AdminSessionUser["role"], string> = {
+  SUPER_ADMIN: "SUPER_ADMIN",
+  ADMIN: "ADMIN",
+  CURATOR: "CURATOR",
+  REVIEWER: "REVIEWER",
+};
+
 function isRouteActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function renderSidebarNav(
-  pathname: string,
-  counts: SidebarCounts,
-  onNavigate?: () => void
-) {
+function SidebarContent({
+  pathname,
+  counts,
+  currentAdmin,
+  loggingOut,
+  onLogout,
+  onNavigate,
+}: {
+  pathname: string;
+  counts: SidebarCounts;
+  currentAdmin: AdminSessionUser | null;
+  loggingOut: boolean;
+  onLogout: () => void;
+  onNavigate?: () => void;
+}) {
   return (
     <div className="flex h-full flex-col bg-[#1C1917] text-[#FAF9F6]">
       {/* 品牌識別頂部 */}
@@ -182,25 +200,45 @@ function renderSidebarNav(
         })}
       </nav>
 
-      {/* 側邊欄底部環境狀態與前台連結 */}
-      <div className="border-t border-stone-800 p-4 space-y-2.5">
-        <div className="flex items-center justify-between rounded-lg bg-stone-900/90 border border-stone-800 px-3 py-2 text-[11px] text-stone-300">
-          <span className="inline-flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            獨立管理後台
-          </span>
-          <span className="font-mono text-[10px] text-stone-400">:3001</span>
-        </div>
-
+      {/* 側邊欄底部：前台連結 + 目前登入管理員資訊卡 + 登出系統 */}
+      <div className="border-t border-stone-800 p-3.5 space-y-2.5">
         <a
           href={STOREFRONT_BASE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-1.5 rounded-full border border-stone-700 bg-stone-800/60 px-3.5 py-2 text-xs font-medium text-[#FAF9F6] hover:border-[#9A3412] hover:bg-[#9A3412] transition-colors"
+          className="flex w-full items-center justify-center gap-1.5 rounded-full border border-stone-700 bg-stone-800/60 px-3 py-1.5 text-[11px] font-medium text-[#FAF9F6] hover:border-[#9A3412] hover:bg-[#9A3412] transition-colors"
         >
           <span>開啟前台畫廊</span>
           <span aria-hidden="true">↗</span>
         </a>
+
+        {/* 目前登入管理員資訊卡 */}
+        <div className="rounded-xl border border-stone-800 bg-stone-900/90 p-3 space-y-2">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#FAF9F6] truncate">
+                {currentAdmin?.name ?? "管理員驗證中..."}
+              </p>
+              <p className="text-[10px] font-mono text-stone-400 truncate mt-0.5">
+                {currentAdmin?.email ?? "—"}
+              </p>
+            </div>
+            {currentAdmin && (
+              <span className="shrink-0 rounded bg-[#9A3412]/25 border border-[#9A3412]/50 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-orange-200">
+                {ROLE_LABELS[currentAdmin.role]}
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            disabled={loggingOut}
+            onClick={onLogout}
+            className="w-full rounded-lg border border-rose-500/35 bg-rose-950/35 py-1.5 text-[11px] font-medium text-rose-300 hover:bg-rose-900/60 hover:text-rose-100 disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            {loggingOut ? "登出中..." : "登出系統（Logout）"}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -208,26 +246,55 @@ function renderSidebarNav(
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [counts, setCounts] = useState<SidebarCounts>(DEFAULT_COUNTS);
+  const [currentAdmin, setCurrentAdmin] = useState<AdminSessionUser | null>(
+    null
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const isLoginPage = pathname === "/login";
 
   useEffect(() => {
+    if (isLoginPage) return;
     let active = true;
+
     fetch("/api/admin/sidebar-counts", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: SidebarCounts | null) => {
-        if (active && data) {
-          setCounts(data);
-        }
+        if (active && data) setCounts(data);
       })
-      .catch(() => {
-        // 忽略網路或建置期背景刷新錯誤
-      });
+      .catch(() => {});
+
+    fetch("/api/admin/auth/me", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { user?: AdminSessionUser } | null) => {
+        if (active && data?.user) setCurrentAdmin(data.user);
+      })
+      .catch(() => {});
 
     return () => {
       active = false;
     };
-  }, [pathname]);
+  }, [pathname, isLoginPage]);
+
+  if (isLoginPage) {
+    return null;
+  }
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/admin/auth/logout", { method: "POST" });
+      setCurrentAdmin(null);
+      setMobileMenuOpen(false);
+      router.replace("/login");
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   const currentItem =
     SIDEBAR_ITEMS.find((item) => isRouteActive(pathname, item.href)) ??
@@ -240,7 +307,13 @@ export function AdminSidebar() {
         aria-label="管理後台側邊導覽列"
         className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-[240px] lg:flex-col border-r border-stone-800"
       >
-        {renderSidebarNav(pathname, counts)}
+        <SidebarContent
+          pathname={pathname}
+          counts={counts}
+          currentAdmin={currentAdmin}
+          loggingOut={loggingOut}
+          onLogout={handleLogout}
+        />
       </aside>
 
       {/* 手機／平板版頂部收合列 */}
@@ -300,9 +373,14 @@ export function AdminSidebar() {
             className="h-full w-[260px] max-w-[82vw] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {renderSidebarNav(pathname, counts, () =>
-              setMobileMenuOpen(false)
-            )}
+            <SidebarContent
+              pathname={pathname}
+              counts={counts}
+              currentAdmin={currentAdmin}
+              loggingOut={loggingOut}
+              onLogout={handleLogout}
+              onNavigate={() => setMobileMenuOpen(false)}
+            />
           </div>
         </div>
       )}

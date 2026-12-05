@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { AdminSidebar } from "@/components/layout/AdminSidebar";
+import { AdminShell } from "@/components/layout/AdminShell";
 
 export const metadata: Metadata = {
   title: "墨境｜平台管理員審核與風控中心",
@@ -29,18 +29,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased min-h-screen bg-[#FAF9F6] text-[#1C1917]">
-        <AdminSidebar />
-        <div className="lg:pl-[240px] min-h-screen flex flex-col">
-          <div className="flex-1 min-w-0">{children}</div>
-          <footer className="border-t border-[#E7E5E4] bg-white py-5 mt-12">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#78716C]">
-              <p>© 2026 墨境｜平台管理後台 · Internal Operations Only</p>
-              <p className="font-mono">
-                Shared Supabase Schema (Read/Write) · Schema Managed by Storefront
-              </p>
-            </div>
-          </footer>
-        </div>
+        <AdminShell>{children}</AdminShell>
       </body>
     </html>
   );
