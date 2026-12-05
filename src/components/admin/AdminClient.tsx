@@ -46,11 +46,19 @@ function getBadgeStyle(badge: "Artist" | "Gallery_Dealer" | "Collector") {
 
 export function AdminClient({
   initialData,
+  mode = "full",
 }: {
   initialData: AdminCenterData;
+  mode?: "artworks" | "rentals" | "full";
 }) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AdminTab>("orders");
+  const [activeTab, setActiveTab] = useState<AdminTab>(
+    mode === "artworks"
+      ? "verification"
+      : mode === "rentals"
+        ? "rofr"
+        : "orders"
+  );
 
   const [reviewQueue, setReviewQueue] = useState<AdminReviewItemDTO[]>(
     initialData.reviewQueue
@@ -408,24 +416,38 @@ export function AdminClient({
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-[11px] uppercase tracking-[0.24em] text-[#9A3412] font-semibold">
-              ADMIN OPERATIONS &amp; RISK CONTROL
+              {mode === "artworks"
+                ? "ARTWORK ANTI-SWAP VERIFICATION"
+                : mode === "rentals"
+                  ? "RENTAL, ROFR 48H & FINANCIAL LEDGER"
+                  : "ADMIN OPERATIONS & RISK CONTROL"}
             </span>
           </div>
           <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
-            墨境｜平台管理員審核與風控中心
+            {mode === "artworks"
+              ? "作品防掉包審核與爭議封存中心"
+              : mode === "rentals"
+                ? "租賃合約、ROFR 48H 調度與金流分潤"
+                : "墨境｜平台管理員審核與風控中心"}
           </h1>
           <p className="text-xs sm:text-sm text-[#57534E]">
-            即時控管銀行匯款人工核帳託管、初次上架與二次展售防掉包審核、精選策展、48 小時優先買斷調度、賣家 KYC 仲裁及多方分潤追續權結算。
+            {mode === "artworks"
+              ? "並排比對初次上架原圖與二次展售現況實拍、查核 COA 編號與細節筆觸，確認無誤後一鍵公開上架並自動推播追蹤買家。"
+              : mode === "rentals"
+                ? "管理出租中畫作之 48 小時優先買斷（ROFR）、換畫物流排程，以及一級直售、二級轉售 8% 追續權與租賃拆帳報表。"
+                : "即時控管銀行匯款人工核帳託管、初次上架與二次展售防掉包審核、精選策展、48 小時優先買斷調度、賣家 KYC 仲裁及多方分潤追續權結算。"}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleExportCsv}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors self-start lg:self-auto cursor-pointer"
-        >
-          📥 一鍵匯出 CSV 財務月結報表
-        </button>
+        {(mode === "rentals" || mode === "full") && (
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors self-start lg:self-auto cursor-pointer"
+          >
+            📥 一鍵匯出 CSV 財務月結報表
+          </button>
+        )}
       </section>
 
       {/* ====================================================== */}
@@ -510,38 +532,65 @@ export function AdminClient({
         aria-label="Admin 管理模組"
         className="flex flex-wrap gap-2 border-b border-[#E7E5E4] pb-4"
       >
-        {[
-          {
-            id: "orders" as const,
-            label: "🏦 待核帳訂單（銀行匯款託管）",
-            count: pendingOrdersCount,
-          },
-          {
-            id: "verification" as const,
-            label: "上架與防掉包實拍比對審核",
-            count: liveUnderReviewCount,
-          },
-          {
-            id: "exhibitions" as const,
-            label: "精選策展管理（含實體展訊）",
-            count: initialData.exhibitions.length,
-          },
-          {
-            id: "rofr" as const,
-            label: "ROFR 48H 與換畫物流調度",
-            count: rentalOps.length,
-          },
-          {
-            id: "kyc" as const,
-            label: "賣家 KYC 認證與爭議仲裁",
-            count: sellers.length,
-          },
-          {
-            id: "ledger" as const,
-            label: "多方分潤與追續權版稅報表",
-            count: initialData.financialLedger.length,
-          },
-        ].map((tab) => {
+        {(mode === "artworks"
+          ? [
+              {
+                id: "verification" as const,
+                label: "上架與防掉包實拍比對審核",
+                count: liveUnderReviewCount,
+              },
+              {
+                id: "kyc" as const,
+                label: "爭議仲裁與異常作品封存",
+                count: sellers.length,
+              },
+            ]
+          : mode === "rentals"
+            ? [
+                {
+                  id: "rofr" as const,
+                  label: "ROFR 48H 與換畫物流調度",
+                  count: rentalOps.length,
+                },
+                {
+                  id: "ledger" as const,
+                  label: "多方分潤與追續權版稅報表",
+                  count: initialData.financialLedger.length,
+                },
+              ]
+            : [
+                {
+                  id: "orders" as const,
+                  label: "🏦 待核帳訂單（銀行匯款託管）",
+                  count: pendingOrdersCount,
+                },
+                {
+                  id: "verification" as const,
+                  label: "上架與防掉包實拍比對審核",
+                  count: liveUnderReviewCount,
+                },
+                {
+                  id: "exhibitions" as const,
+                  label: "精選策展管理（含實體展訊）",
+                  count: initialData.exhibitions.length,
+                },
+                {
+                  id: "rofr" as const,
+                  label: "ROFR 48H 與換畫物流調度",
+                  count: rentalOps.length,
+                },
+                {
+                  id: "kyc" as const,
+                  label: "賣家 KYC 認證與爭議仲裁",
+                  count: sellers.length,
+                },
+                {
+                  id: "ledger" as const,
+                  label: "多方分潤與追續權版稅報表",
+                  count: initialData.financialLedger.length,
+                },
+              ]
+        ).map((tab) => {
           const active = activeTab === tab.id;
           return (
             <button
