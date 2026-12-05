@@ -7,6 +7,7 @@ import { STOREFRONT_BASE_URL } from "@/lib/storefront-url";
 const ADMIN_NAV_ITEMS = [
   { href: "/", label: "審核與風控總覽" },
   { href: "/exhibitions", label: "策展與文案管理" },
+  { href: "/users", label: "人員管理" },
 ] as const;
 
 export function AdminTopbar() {

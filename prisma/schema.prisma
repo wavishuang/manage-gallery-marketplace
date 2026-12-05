@@ -112,6 +112,29 @@ enum RentalSwapStatus {
   Bought_Out
 }
 
+enum UserRole {
+  BUYER
+  ARTIST
+  GALLERY
+  COLLECTOR
+  ADMIN
+  CURATOR
+  REVIEWER
+}
+
+enum KycStatus {
+  UNVERIFIED
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+
 // ==========================================
 // 1. Artists_Directory (創作者名錄)
 // ==========================================
@@ -394,4 +417,38 @@ model Orders {
   @@index([status])
   @@index([payment_deadline])
   @@map("Orders")
+}
+
+// ==========================================
+// 11. Users (平台會員、賣家實名 KYC、專屬費率與後台團隊權限)
+// ==========================================
+
+model Users {
+  user_id                 String        @id // 例如 seller-artist-lin, buyer-alice-01, staff-curator-01
+  display_name            String
+  email                   String        @unique
+  phone                   String?
+  role                    UserRole      @default(BUYER)
+  kyc_status              KycStatus     @default(UNVERIFIED)
+  kyc_submitted_at        DateTime?
+  kyc_verified_at         DateTime?
+  kyc_document_ref        String?
+  kyc_note                String?       @db.Text
+  payout_bank_code        String?
+  payout_bank_name        String?
+  payout_account_mask     String?
+  payout_account_verified Boolean       @default(false)
+  custom_commission_rate  Decimal?      @db.Decimal(5, 4) // 例如 0.1500 代表 15%；NULL 則採系統標準 (一級 30% / 二級 15%)
+  commission_note         String?
+  commission_valid_until  DateTime?
+  account_status          AccountStatus @default(ACTIVE)
+  suspension_reason       String?       @db.Text
+  staff_permissions       String[]      @default([])
+  created_at              DateTime      @default(now())
+  updated_at              DateTime      @updatedAt
+
+  @@index([role])
+  @@index([kyc_status])
+  @@index([account_status])
+  @@map("Users")
 }
