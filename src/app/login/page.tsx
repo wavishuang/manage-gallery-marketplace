@@ -1,4 +1,5 @@
 import { sanitizeRedirectPath } from "@/lib/auth";
+import { getAppEnvConfig } from "@/lib/app-env";
 import { AdminLoginClient } from "@/components/auth/AdminLoginClient";
 
 export const dynamic = "force-dynamic";
@@ -15,20 +16,19 @@ export default async function AdminLoginPage({
 }) {
   const params = await searchParams;
   const redirectTo = sanitizeRedirectPath(params.redirect);
-  // 測試階段預設顯示測試帳密提示；正式上線時可在 .env.local 設定 HIDE_DEMO_LOGIN_HINT="true" 關閉
-  const showTestHint = process.env.HIDE_DEMO_LOGIN_HINT !== "true";
+  const envConfig = getAppEnvConfig();
 
   return (
     <AdminLoginClient
       redirectTo={redirectTo}
-      showTestHint={showTestHint}
+      envConfig={envConfig}
       testEmail={
-        showTestHint
+        envConfig.showDemoLoginHint
           ? process.env.SUPER_ADMIN_EMAIL?.trim() || "admin@destiny-eye.com"
           : undefined
       }
       testPassword={
-        showTestHint
+        envConfig.showDemoLoginHint
           ? process.env.SUPER_ADMIN_PASSWORD || "Admin@2026!"
           : undefined
       }

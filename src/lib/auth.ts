@@ -1,6 +1,7 @@
 import { SignJWT } from "jose/jwt/sign";
 import { jwtVerify } from "jose/jwt/verify";
 import type { JWTPayload } from "jose";
+import { getAppEnvConfig } from "@/lib/app-env";
 
 export const ADMIN_SESSION_COOKIE = "admin_session";
 export const REMEMBER_ME_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 天
@@ -125,6 +126,9 @@ export function shouldUseSecureCookie(request: {
   nextUrl?: { protocol?: string };
   headers: { get(name: string): string | null };
 }): boolean {
+  if (getAppEnvConfig().requireStrictHttpsCookie) {
+    return true;
+  }
   const forwardedProto = request.headers.get("x-forwarded-proto");
   if (forwardedProto) {
     return forwardedProto.split(",")[0].trim().toLowerCase() === "https";

@@ -2,17 +2,18 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import type { AppEnvConfig } from "@/lib/app-env";
 
 interface Props {
   redirectTo: string;
-  showTestHint: boolean;
+  envConfig: AppEnvConfig;
   testEmail?: string;
   testPassword?: string;
 }
 
 export function AdminLoginClient({
   redirectTo,
-  showTestHint,
+  envConfig,
   testEmail,
   testPassword,
 }: Props) {
@@ -60,7 +61,7 @@ export function AdminLoginClient({
   };
 
   const handleFillTestCredentials = () => {
-    if (!showTestHint) return;
+    if (!envConfig.showDemoLoginHint) return;
     setEmail(testEmail || "admin@destiny-eye.com");
     setPassword(testPassword || "Admin@2026!");
     setErrorMsg(null);
@@ -75,11 +76,16 @@ export function AdminLoginClient({
       />
 
       <div className="w-full max-w-[460px] space-y-7">
-        {/* 頂部安全隔離徽章 */}
-        <div className="flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/8 px-4 py-1.5 text-[11px] font-medium tracking-[0.14em] text-[#9A3412]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
-            獨立安全隔離後台 · INTERNAL OPS ONLY
+        {/* 頂部安全隔離徽章＋目前四階段環境標示 */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[11px] font-semibold tracking-wider ${envConfig.lightBadgeClass}`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${envConfig.dotClass}`} />
+            {envConfig.label}
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/8 px-3.5 py-1 text-[11px] font-medium tracking-[0.12em] text-[#9A3412]">
+            INTERNAL OPS ONLY
           </span>
         </div>
 
@@ -224,13 +230,13 @@ export function AdminLoginClient({
           </form>
         </div>
 
-        {/* 測試版預設帳密提示卡（正式上線可透過 HIDE_DEMO_LOGIN_HINT=true 隱藏） */}
-        {showTestHint && (
+        {/* 僅於 DEV 與 UAT_FREE 顯示測試帳密提示卡（UAT_PAID 與 PRD 強制隱藏） */}
+        {envConfig.showDemoLoginHint && (
           <div className="rounded-2xl border border-[#E7E5E4] bg-white px-6 py-4 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
-                測試版管理員帳密（SUPER_ADMIN）
+                {envConfig.shortLabel} 測試管理員帳密（SUPER_ADMIN）
               </span>
               <button
                 type="button"

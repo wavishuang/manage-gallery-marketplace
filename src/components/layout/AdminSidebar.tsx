@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { STOREFRONT_BASE_URL } from "@/lib/storefront-url";
+import { getAppEnvConfig } from "@/lib/app-env";
 import type { AdminSessionUser } from "@/lib/auth";
 
 interface SidebarCounts {
@@ -109,10 +110,12 @@ function SidebarContent({
   onLogout: () => void;
   onNavigate?: () => void;
 }) {
+  const envConfig = getAppEnvConfig();
+
   return (
     <div className="flex h-full flex-col bg-[#1C1917] text-[#FAF9F6]">
-      {/* 品牌識別頂部 */}
-      <div className="border-b border-stone-800 px-5 py-5">
+      {/* 品牌識別頂部與目前階段環境徽章 */}
+      <div className="border-b border-stone-800 px-5 py-4 space-y-3">
         <Link
           href="/"
           onClick={onNavigate}
@@ -130,6 +133,19 @@ function SidebarContent({
             </span>
           </div>
         </Link>
+
+        <div
+          title={envConfig.description}
+          className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-[10px] font-medium ${envConfig.darkBadgeClass}`}
+        >
+          <span className="inline-flex items-center gap-1.5 truncate">
+            <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${envConfig.dotClass}`} />
+            {envConfig.label}
+          </span>
+          <span className="font-mono opacity-85 shrink-0">
+            {envConfig.shortLabel}
+          </span>
+        </div>
       </div>
 
       {/* 主選單項目 */}
