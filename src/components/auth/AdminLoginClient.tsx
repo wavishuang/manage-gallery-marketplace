@@ -5,16 +5,16 @@ import { useRouter } from "next/navigation";
 
 interface Props {
   redirectTo: string;
-  isDev: boolean;
-  devDefaultEmail?: string;
-  devDefaultPassword?: string;
+  showTestHint: boolean;
+  testEmail?: string;
+  testPassword?: string;
 }
 
 export function AdminLoginClient({
   redirectTo,
-  isDev,
-  devDefaultEmail,
-  devDefaultPassword,
+  showTestHint,
+  testEmail,
+  testPassword,
 }: Props) {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -59,10 +59,10 @@ export function AdminLoginClient({
     }
   };
 
-  const handleFillDevCredentials = () => {
-    if (!isDev) return;
-    setEmail(devDefaultEmail || "admin@destiny-eye.com");
-    setPassword(devDefaultPassword || "Admin@2026!");
+  const handleFillTestCredentials = () => {
+    if (!showTestHint) return;
+    setEmail(testEmail || "admin@destiny-eye.com");
+    setPassword(testPassword || "Admin@2026!");
     setErrorMsg(null);
   };
 
@@ -224,16 +224,36 @@ export function AdminLoginClient({
           </form>
         </div>
 
-        {/* 僅在開發環境 (NODE_ENV === 'development') 顯示之低調快捷按鈕 */}
-        {isDev && (
-          <div className="text-center">
-            <button
-              type="button"
-              onClick={handleFillDevCredentials}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E7E5E4] bg-white/80 px-4 py-1.5 text-[11px] text-[#78716C] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors cursor-pointer"
-            >
-              <span>DEV 測試捷徑：填入預設測試管理員帳密</span>
-            </button>
+        {/* 測試版預設帳密提示卡（正式上線可透過 HIDE_DEMO_LOGIN_HINT=true 隱藏） */}
+        {showTestHint && (
+          <div className="rounded-2xl border border-[#E7E5E4] bg-white px-6 py-4 space-y-3 shadow-2xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
+                測試版管理員帳密（SUPER_ADMIN）
+              </span>
+              <button
+                type="button"
+                onClick={handleFillTestCredentials}
+                className="rounded-full border border-[#9A3412]/40 bg-[#9A3412]/10 px-3 py-1 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+              >
+                一鍵帶入帳密
+              </button>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-3.5 py-2.5 text-xs">
+              <div>
+                <p className="text-[10px] text-[#78716C]">電子信箱 (Email)</p>
+                <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
+                  {testEmail || "admin@destiny-eye.com"}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] text-[#78716C]">密碼 (Password)</p>
+                <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
+                  {testPassword || "Admin@2026!"}
+                </p>
+              </div>
+            </div>
           </div>
         )}
 

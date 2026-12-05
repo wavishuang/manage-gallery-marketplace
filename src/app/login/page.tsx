@@ -15,19 +15,22 @@ export default async function AdminLoginPage({
 }) {
   const params = await searchParams;
   const redirectTo = sanitizeRedirectPath(params.redirect);
-  const isDev = process.env.NODE_ENV === "development";
+  // 測試階段預設顯示測試帳密提示；正式上線時可在 .env.local 設定 HIDE_DEMO_LOGIN_HINT="true" 關閉
+  const showTestHint = process.env.HIDE_DEMO_LOGIN_HINT !== "true";
 
   return (
     <AdminLoginClient
       redirectTo={redirectTo}
-      isDev={isDev}
-      devDefaultEmail={
-        isDev
+      showTestHint={showTestHint}
+      testEmail={
+        showTestHint
           ? process.env.SUPER_ADMIN_EMAIL?.trim() || "admin@destiny-eye.com"
           : undefined
       }
-      devDefaultPassword={
-        isDev ? process.env.SUPER_ADMIN_PASSWORD || "Admin@2026!" : undefined
+      testPassword={
+        showTestHint
+          ? process.env.SUPER_ADMIN_PASSWORD || "Admin@2026!"
+          : undefined
       }
     />
   );
