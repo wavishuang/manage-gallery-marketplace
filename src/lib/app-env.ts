@@ -55,7 +55,8 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
         label: "DEV 開發版",
         shortLabel: "DEV",
         description: "本機開發與功能驗證環境（免費測試資源）",
-        showDemoLoginHint: !explicitHideHint,
+        showDemoLoginHint:
+          process.env.NODE_ENV !== "production" && !explicitHideHint,
         enablePaidPaymentGateway: false,
         requireStrictHttpsCookie: false,
         showStorefrontBadge: true,
@@ -71,7 +72,7 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
         label: "UAT 免費封測版",
         shortLabel: "UAT-FREE",
         description: "種子藝術家與藏家封測（零月費架構・銀行匯款人工核帳）",
-        showDemoLoginHint: !explicitHideHint,
+        showDemoLoginHint: false, // UAT 免費版起已徹底移除測試帳密與一鍵登入區塊
         enablePaidPaymentGateway: false,
         requireStrictHttpsCookie: false,
         showStorefrontBadge: true,

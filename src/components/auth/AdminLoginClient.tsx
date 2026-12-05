@@ -4,18 +4,22 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AppEnvConfig } from "@/lib/app-env";
 
+interface DemoCredentials {
+  email: string;
+  password: string;
+}
+
 interface Props {
   redirectTo: string;
   envConfig: AppEnvConfig;
-  testEmail?: string;
-  testPassword?: string;
+  /** 僅在伺服器端驗證為 DEV 開發環境時才傳入，其餘環境一律為 null */
+  demoCredentials: DemoCredentials | null;
 }
 
 export function AdminLoginClient({
   redirectTo,
   envConfig,
-  testEmail,
-  testPassword,
+  demoCredentials,
 }: Props) {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -60,10 +64,10 @@ export function AdminLoginClient({
     }
   };
 
-  const handleFillTestCredentials = () => {
-    if (!envConfig.showDemoLoginHint) return;
-    setEmail(testEmail || "admin@destiny-eye.com");
-    setPassword(testPassword || "Admin@2026!");
+  const handleFillDevCredentials = () => {
+    if (!demoCredentials) return;
+    setEmail(demoCredentials.email);
+    setPassword(demoCredentials.password);
     setErrorMsg(null);
   };
 
@@ -110,7 +114,10 @@ export function AdminLoginClient({
           </div>
 
           {/* 登入表單 */}
-          <form onSubmit={handleSubmit} className="px-8 sm:px-10 py-8 sm:py-9 space-y-6">
+          <form
+            onSubmit={handleSubmit}
+            className="px-8 sm:px-10 py-8 sm:py-9 space-y-6"
+          >
             {errorMsg && (
               <div
                 role="alert"
@@ -138,7 +145,7 @@ export function AdminLoginClient({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@destiny-eye.com"
+                placeholder="請輸入授權管理員電子信箱"
                 className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
@@ -230,38 +237,38 @@ export function AdminLoginClient({
           </form>
         </div>
 
-        {/* 僅於 DEV 與 UAT_FREE 顯示測試帳密提示卡（UAT_PAID 與 PRD 強制隱藏） */}
-        {envConfig.showDemoLoginHint && (
+        {/* 僅在 DEV 開發環境（非 production）由伺服器端注入，其餘環境直接回傳 null 徹底排除 DOM 渲染 */}
+        {demoCredentials ? (
           <div className="rounded-2xl border border-[#E7E5E4] bg-white px-6 py-4 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
-                {envConfig.shortLabel} 測試管理員帳密（SUPER_ADMIN）
+                DEV 本機測試帳密（僅開發版顯示）
               </span>
               <button
                 type="button"
-                onClick={handleFillTestCredentials}
+                onClick={handleFillDevCredentials}
                 className="rounded-full border border-[#9A3412]/40 bg-[#9A3412]/10 px-3 py-1 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
               >
-                一鍵帶入帳密
+                填入預設測試管理員帳密
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-3.5 py-2.5 text-xs">
               <div>
                 <p className="text-[10px] text-[#78716C]">電子信箱 (Email)</p>
                 <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
-                  {testEmail || "admin@destiny-eye.com"}
+                  {demoCredentials.email}
                 </p>
               </div>
               <div>
                 <p className="text-[10px] text-[#78716C]">密碼 (Password)</p>
                 <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
-                  {testPassword || "Admin@2026!"}
+                  {demoCredentials.password}
                 </p>
               </div>
             </div>
           </div>
-        )}
+        ) : null}
 
         <p className="text-center text-[11px] text-[#A8A29E]">
           © 2026 墨境當代藝術畫廊 · 未經授權禁止存取
