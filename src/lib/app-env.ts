@@ -52,8 +52,8 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
     case "DEV":
       return {
         stage: "DEV",
-        label: "DEV 開發版",
-        shortLabel: "DEV",
+        label: "開發版環境",
+        shortLabel: "開發版",
         description: "本機開發與功能驗證環境（免費測試資源）",
         showDemoLoginHint:
           process.env.NODE_ENV !== "production" && !explicitHideHint,
@@ -69,8 +69,8 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
     case "UAT_FREE":
       return {
         stage: "UAT_FREE",
-        label: "UAT 免費封測版",
-        shortLabel: "UAT-FREE",
+        label: "免費封測版",
+        shortLabel: "免費封測",
         description: "種子藝術家與藏家封測（零月費架構・銀行匯款人工核帳）",
         showDemoLoginHint: false, // UAT 免費版起已徹底移除測試帳密與一鍵登入區塊
         enablePaidPaymentGateway: false,
@@ -84,8 +84,8 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
     case "UAT_PAID":
       return {
         stage: "UAT_PAID",
-        label: "UAT 付費驗收版",
-        shortLabel: "UAT-PAID",
+        label: "付費驗收版",
+        shortLabel: "付費驗收",
         description: "準正式付費資源與第三方金流驗收環境（關閉測試帳密提示）",
         showDemoLoginHint: false, // 付費驗收版起強制隱藏預設測試帳密
         enablePaidPaymentGateway: true,
@@ -100,8 +100,8 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
     case "PRD":
       return {
         stage: "PRD",
-        label: "PRD 正式營運版",
-        shortLabel: "PRD",
+        label: "正式營運版",
+        shortLabel: "正式版",
         description: "對外正式商業營運環境（最高安全等級與正式金流）",
         showDemoLoginHint: false, // 正式版嚴禁顯示任何測試帳密
         enablePaidPaymentGateway: true,

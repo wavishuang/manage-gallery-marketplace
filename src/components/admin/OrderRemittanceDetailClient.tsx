@@ -11,8 +11,17 @@ interface Props {
   initialOrder: EnrichedAdminOrderDTO;
 }
 
+const ARTWORK_STATUS_LABELS: Record<string, string> = {
+  Available: "可購買",
+  Reserved: "保留中（待匯款）",
+  Sold: "已售出",
+  Rented_Out: "出租中",
+  In_Collection: "私人收藏中",
+  Under_Review: "審核中",
+  Damaged_Archived: "異常封存",
+};
+
 function getStatusDisplay(status: EnrichedAdminOrderDTO["status"]): {
-  code: string;
   label: string;
   cls: string;
   summary: string;
@@ -20,14 +29,12 @@ function getStatusDisplay(status: EnrichedAdminOrderDTO["status"]): {
   switch (status) {
     case "pending_payment":
       return {
-        code: "PENDING_TRANSFER",
         label: "待買家匯款",
         cls: "bg-amber-50 text-amber-900 border-amber-300",
-        summary: "作品已鎖定保留（Reserved），等待買家匯款並回報帳號後五碼。",
+        summary: "作品已鎖定保留，等待買家匯款並回報帳號後五碼。",
       };
     case "verifying":
       return {
-        code: "PROOF_SUBMITTED",
         label: "已回報後五碼・待人工核帳",
         cls: "bg-[#9A3412]/10 text-[#9A3412] border-[#9A3412]/30",
         summary:
@@ -35,7 +42,6 @@ function getStatusDisplay(status: EnrichedAdminOrderDTO["status"]): {
       };
     case "paid":
       return {
-        code: "PAID_ESCROW",
         label: "已確認入帳・14 天託管中",
         cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
         summary:
@@ -43,7 +49,6 @@ function getStatusDisplay(status: EnrichedAdminOrderDTO["status"]): {
       };
     case "cancelled":
       return {
-        code: "EXPIRED",
         label: "已取消／逾時釋出",
         cls: "bg-stone-100 text-stone-700 border-stone-300",
         summary: "此筆訂單已取消或逾時未入帳，對應畫作庫存已自動釋出為可購買。",
@@ -76,7 +81,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
           )}（後五碼：${
             order.remittance_last_five ?? "無"
           }）入帳，並進入 14 天託管與通知賣家出貨？`
-        : `確定將訂單 ${order.order_id} 標記為「逾時未入帳／駁回 (EXPIRED)」，並將作品 ${order.artwork.artwork_id} 釋出恢復為 Available？`;
+        : `確定將訂單 ${order.order_id} 標記為「逾時未入帳／駁回」，並將作品 ${order.artwork.artwork_id} 釋出恢復為可購買狀態？`;
 
     if (!window.confirm(confirmMsg)) return;
 
@@ -158,7 +163,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
               <span
                 className={`rounded-full border px-3 py-1 text-xs font-semibold ${statusMeta.cls}`}
               >
-                {statusMeta.label} · {statusMeta.code}
+                {statusMeta.label}
               </span>
             </div>
           </div>
@@ -205,8 +210,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
             <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-5">
               <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-3">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A3412] font-semibold">
-                    REMITTANCE PROOF &amp; RECONCILIATION
+                  <p className="text-[11px] tracking-[0.18em] text-[#9A3412] font-semibold">
+                    匯款憑證與人工對帳
                   </p>
                   <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917] mt-0.5">
                     買家匯款與對帳憑證
@@ -220,8 +225,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
               {/* 帳號後五碼顯眼區塊 */}
               <div className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-br from-[#FAF9F6] to-[#9A3412]/5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#9A3412]">
-                    買家填寫之匯款帳號後五碼 (remittance_last_five)
+                  <p className="text-[11px] font-semibold tracking-wider text-[#9A3412]">
+                    買家填寫之匯款帳號後五碼
                   </p>
                   <p className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.22em] text-[#1C1917]">
                     {order.remittance_last_five ?? "尚未回報"}
@@ -246,9 +251,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                 </div>
 
                 <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3.5">
-                  <dt className="text-[11px] text-[#78716C]">
-                    繳款截止時限 (payment_deadline)
-                  </dt>
+                  <dt className="text-[11px] text-[#78716C]">繳款截止時限</dt>
                   <dd className="font-mono font-semibold text-[#9A3412] mt-1">
                     {formatDateTimeZh(order.payment_deadline)}
                   </dd>
@@ -292,8 +295,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                 <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
                   平台收款銀行帳戶對照資訊（託管專戶）
                 </h3>
-                <span className="rounded-full bg-[#1C1917] px-2.5 py-0.5 text-[10px] font-mono text-[#FAF9F6]">
-                  ESCROW ACCOUNT
+                <span className="rounded-full bg-[#1C1917] px-2.5 py-0.5 text-[10px] text-[#FAF9F6]">
+                  專案託管帳戶
                 </span>
               </div>
 
@@ -365,8 +368,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
           <div className="lg:col-span-5 space-y-5">
             {/* 1. 訂單關聯作品資訊卡 */}
             <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-4">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#78716C] font-semibold">
-                ARTWORK IN ESCROW
+              <p className="text-[11px] tracking-[0.18em] text-[#78716C] font-semibold">
+                託管作品資訊
               </p>
               <div className="flex items-start gap-3.5">
                 <div className="h-20 w-20 rounded-xl bg-stone-100 border border-[#E7E5E4] overflow-hidden shrink-0">
@@ -386,13 +389,15 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                   <p className="text-[#57534E]">
                     藝術家：{order.artwork.artist_name}
                   </p>
-                  <p className="font-mono text-[11px] text-[#78716C]">
-                    {order.artwork.artwork_id} · 狀態：
-                    {order.artwork.current_status}
+                  <p className="text-[11px] text-[#78716C]">
+                    <span className="font-mono">{order.artwork.artwork_id}</span>{" "}
+                    · 狀態：
+                    {ARTWORK_STATUS_LABELS[order.artwork.current_status] ??
+                      order.artwork.current_status}
                   </p>
                   {order.artwork.coa_serial_number && (
                     <p className="font-mono text-[11px] text-[#78716C]">
-                      COA：{order.artwork.coa_serial_number}
+                      原作證書編號：{order.artwork.coa_serial_number}
                     </p>
                   )}
                 </div>
@@ -402,8 +407,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
             {/* 2. 應收金額與三方拆帳分潤明細 */}
             <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-5">
               <div className="border-b border-[#E7E5E4] pb-3">
-                <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A3412] font-semibold">
-                  AMOUNT &amp; THREE-WAY SPLIT
+                <p className="text-[11px] tracking-[0.18em] text-[#9A3412] font-semibold">
+                  交易金額與三方拆帳明細
                 </p>
                 <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917] mt-0.5">
                   訂單金額與分潤明細
@@ -506,7 +511,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                 財務人工核帳操作與稽核紀錄
               </h2>
               <p className="text-xs text-[#78716C]">
-                所有核帳操作皆會寫入不可竄改之作品流轉履歷（Provenance_History）並同步更新畫作庫存狀態。
+                所有核帳操作皆會寫入不可竄改之作品流轉履歷並同步更新畫作庫存狀態。
               </p>
             </div>
             {order.paid_at && (
@@ -524,7 +529,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
           {isFinalized ? (
             <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-2 text-xs">
               <p className="font-semibold text-[#1C1917]">
-                本筆訂單已完成核帳結案（{statusMeta.code}）
+                本筆訂單已完成核帳結案（{statusMeta.label}）
               </p>
               <p className="text-[#57534E] leading-relaxed">
                 審核備註：{order.admin_review_note || "無額外備註。"}
@@ -558,7 +563,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                 >
                   {submittingAction === "verify"
                     ? "核帳入帳處理中..."
-                    : "✅ 確認網銀入帳（進入 14 天託管 Escrow）"}
+                    : "✅ 確認網銀入帳（進入 14 天託管）"}
                 </button>
 
                 <button

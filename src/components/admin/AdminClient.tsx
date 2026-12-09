@@ -28,18 +28,18 @@ type AdminTab =
 function getBadgeStyle(badge: "Artist" | "Gallery_Dealer" | "Collector") {
   if (badge === "Artist") {
     return {
-      label: "Artist · 藝術家",
+      label: "認證藝術家",
       cls: "bg-[#1C1917] text-[#FAF9F6]",
     };
   }
   if (badge === "Gallery_Dealer") {
     return {
-      label: "Gallery / Dealer · 畫廊",
+      label: "簽約畫廊",
       cls: "bg-stone-100 text-[#44403C] border border-[#D6D3D1]",
     };
   }
   return {
-    label: "Collector · 私人藏家",
+    label: "私人藏家",
     cls: "bg-amber-50 text-amber-900 border border-amber-200",
   };
 }
@@ -415,27 +415,27 @@ export function AdminClient({
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E7E5E4]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[11px] uppercase tracking-[0.24em] text-[#9A3412] font-semibold">
+            <span className="text-[11px] tracking-[0.24em] text-[#9A3412] font-semibold">
               {mode === "artworks"
-                ? "ARTWORK ANTI-SWAP VERIFICATION"
+                ? "作品防掉包實拍比對與審核"
                 : mode === "rentals"
-                  ? "RENTAL, ROFR 48H & FINANCIAL LEDGER"
-                  : "ADMIN OPERATIONS & RISK CONTROL"}
+                  ? "租賃合約、優先買斷與財務分潤"
+                  : "平台營運審核與風控中心"}
             </span>
           </div>
           <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
             {mode === "artworks"
               ? "作品防掉包審核與爭議封存中心"
               : mode === "rentals"
-                ? "租賃合約、ROFR 48H 調度與金流分潤"
+                ? "租賃合約、48 小時優先買斷與金流分潤"
                 : "墨境｜平台管理員審核與風控中心"}
           </h1>
           <p className="text-xs sm:text-sm text-[#57534E]">
             {mode === "artworks"
-              ? "並排比對初次上架原圖與二次展售現況實拍、查核 COA 編號與細節筆觸，確認無誤後一鍵公開上架並自動推播追蹤買家。"
+              ? "並排比對初次上架原圖與二次展售現況實拍、查核原作證書編號與細節筆觸，確認無誤後一鍵公開上架並自動推播追蹤買家。"
               : mode === "rentals"
-                ? "管理出租中畫作之 48 小時優先買斷（ROFR）、換畫物流排程，以及一級直售、二級轉售 8% 追續權與租賃拆帳報表。"
-                : "即時控管銀行匯款人工核帳託管、初次上架與二次展售防掉包審核、精選策展、48 小時優先買斷調度、賣家 KYC 仲裁及多方分潤追續權結算。"}
+                ? "管理出租中畫作之 48 小時優先買斷權、換畫物流排程，以及一級直售、二級轉售 8% 追續權與租賃拆帳報表。"
+                : "即時控管銀行匯款人工核帳託管、初次上架與二次展售防掉包審核、精選策展、48 小時優先買斷調度、賣家實名認證仲裁及多方分潤追續權結算。"}
           </p>
         </div>
 
@@ -445,7 +445,7 @@ export function AdminClient({
             onClick={handleExportCsv}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors self-start lg:self-auto cursor-pointer"
           >
-            📥 一鍵匯出 CSV 財務月結報表
+            📥 一鍵匯出財務月結報表
           </button>
         )}
       </section>
@@ -477,16 +477,16 @@ export function AdminClient({
 
         <div className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-br from-white to-[#9A3412]/5 p-5 space-y-1.5">
           <p className="text-[11px] text-[#9A3412] font-medium">
-            待處理 48H 優先買斷
+            待處理 48 小時優先買斷
           </p>
           <p className="font-serif-gallery text-3xl font-semibold text-[#9A3412]">
             {liveRofrPendingCount}
           </p>
-          <p className="text-[11px] text-[#57534E]">ROFR_Pending / Active</p>
+          <p className="text-[11px] text-[#57534E]">待通知／48 小時買斷倒數中</p>
         </div>
 
         <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1.5">
-          <p className="text-[11px] text-[#57534E]">本月總交易額 (GMV)</p>
+          <p className="text-[11px] text-[#57534E]">本月總交易額</p>
           <p className="font-serif-gallery text-2xl font-semibold text-[#1C1917]">
             {formatNTD(initialData.kpis.monthlyGmv)}
           </p>
@@ -549,7 +549,7 @@ export function AdminClient({
             ? [
                 {
                   id: "rofr" as const,
-                  label: "ROFR 48H 與換畫物流調度",
+                  label: "48 小時優先買斷與換畫調度",
                   count: rentalOps.length,
                 },
                 {
@@ -576,7 +576,7 @@ export function AdminClient({
                 },
                 {
                   id: "rofr" as const,
-                  label: "ROFR 48H 與換畫物流調度",
+                  label: "48 小時優先買斷與換畫調度",
                   count: rentalOps.length,
                 },
                 {

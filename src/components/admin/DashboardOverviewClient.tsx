@@ -70,14 +70,14 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
       <section className="border-b border-[#E7E5E4] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-semibold">
-              OPERATIONS COMMAND DASHBOARD
+            <p className="text-[11px] tracking-[0.22em] text-[#9A3412] font-semibold">
+              營運指揮中心
             </p>
             <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#1C1917]">
-              墨境｜營運總覽 Dashboard
+              墨境｜營運總覽
             </h1>
             <p className="text-xs sm:text-sm text-[#57534E]">
-              即時監控銀行匯款人工核帳、作品防掉包實拍審核、藝術租賃合約與平台 GMV 佣金分潤狀態。
+              即時監控銀行匯款人工核帳、作品防掉包實拍審核、藝術租賃合約與平台累積成交額、佣金分潤狀態。
             </p>
           </div>
 
@@ -147,7 +147,7 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
               {data.kpis.underReviewCount}
             </p>
             <p className="text-[11px] text-[#57534E]">
-              狀態 Under_Review · 含初次上架與二次展售
+              待人工審核 · 含初次上架與二次展售
             </p>
           </Link>
 
@@ -157,7 +157,7 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
             className="group rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-2 hover:border-[#1C1917] hover:shadow-sm transition-all"
           >
             <div className="flex items-center justify-between">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C] font-semibold">
+              <p className="text-[11px] tracking-[0.14em] text-[#78716C] font-semibold">
                 進行中租賃合約數
               </p>
               <span className="text-xs text-[#57534E] group-hover:translate-x-0.5 transition-transform">
@@ -168,19 +168,19 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
               {data.kpis.activeRentalsCount}
             </p>
             <p className="text-[11px] text-[#57534E]">
-              待處理 48H ROFR：{data.kpis.rofrPendingCount} 件 · 租賃明細{" "}
+              待處理 48 小時優先買斷：{data.kpis.rofrPendingCount} 件 · 租賃明細{" "}
               {data.rentalOps.length} 件
             </p>
           </Link>
 
-          {/* KPI 4: 本月累積成交額 (GMV) 與預估平台佣金 */}
+          {/* KPI 4: 本月累積成交額與預估平台佣金 */}
           <Link
             href="/rentals"
             className="group rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-2 hover:border-emerald-700 hover:shadow-sm transition-all"
           >
             <div className="flex items-center justify-between">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C] font-semibold">
-                本月累積成交額 (GMV)
+              <p className="text-[11px] tracking-[0.14em] text-[#78716C] font-semibold">
+                本月累積成交額
               </p>
               <span className="text-xs text-emerald-800 group-hover:translate-x-0.5 transition-transform">
                 報表 →
@@ -212,7 +212,7 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
                   最新回報後五碼待核帳訂單
                 </h2>
                 <p className="text-[11px] text-[#78716C] mt-0.5">
-                  優先列出 PROOF_SUBMITTED 與 PENDING_TRANSFER（前 5 筆）
+                  優先列出已回報後五碼待核帳與待匯款訂單（前 5 筆）
                 </p>
               </div>
               <Link
@@ -384,8 +384,8 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
             className="rounded-2xl border border-[#E7E5E4] bg-white p-5 hover:border-[#9A3412]/50 transition-colors flex items-center justify-between gap-3"
           >
             <div className="space-y-1">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C]">
-                EXHIBITION CMS
+              <p className="text-[11px] tracking-[0.14em] text-[#78716C]">
+                策展專題系統
               </p>
               <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
                 文案與策展管理
@@ -403,14 +403,15 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
             className="rounded-2xl border border-[#E7E5E4] bg-white p-5 hover:border-[#9A3412]/50 transition-colors flex items-center justify-between gap-3"
           >
             <div className="space-y-1">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C]">
-                USERS &amp; KYC
+              <p className="text-[11px] tracking-[0.14em] text-[#78716C]">
+                人員權限控管
               </p>
               <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
-                人員與 KYC 管理
+                人員與實名管理
               </h3>
               <p className="text-xs text-[#57534E]">
-                賣家名錄 {data.sellers.length} 位 · 待審 KYC {pendingKycCount} 位
+                賣家名錄 {data.sellers.length} 位 · 待審實名認證{" "}
+                {pendingKycCount} 位
               </p>
             </div>
             <span className="text-sm text-[#9A3412]">→</span>
@@ -421,14 +422,14 @@ export function DashboardOverviewClient({ data, pendingKycCount }: Props) {
             className="rounded-2xl border border-[#E7E5E4] bg-white p-5 hover:border-[#9A3412]/50 transition-colors flex items-center justify-between gap-3"
           >
             <div className="space-y-1">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C]">
-                ROFR &amp; LEDGER
+              <p className="text-[11px] tracking-[0.14em] text-[#78716C]">
+                租賃與帳務中心
               </p>
               <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
                 租賃調度與分潤報表
               </h3>
               <p className="text-xs text-[#57534E]">
-                帳務分潤明細 {data.financialLedger.length} 筆 · 可匯出 CSV
+                帳務分潤明細 {data.financialLedger.length} 筆 · 可匯出月結表
               </p>
             </div>
             <span className="text-sm text-[#9A3412]">→</span>

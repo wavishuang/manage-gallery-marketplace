@@ -150,22 +150,22 @@ export function OrdersListClient({ initialOrders }: Props) {
     { id: "ALL", label: "全部訂單", count: counts.ALL },
     {
       id: "pending_payment",
-      label: "待匯款 (PENDING_TRANSFER)",
+      label: "待匯款",
       count: counts.pending_payment,
     },
     {
       id: "verifying",
-      label: "已回報後五碼待核帳 (PROOF_SUBMITTED)",
+      label: "已回報後五碼待核帳",
       count: counts.verifying,
     },
     {
       id: "paid",
-      label: "已收款託管 (PAID_ESCROW)",
+      label: "已收款託管",
       count: counts.paid,
     },
     {
       id: "cancelled",
-      label: "已完成 / 已取消",
+      label: "已取消／逾時釋出",
       count: counts.cancelled,
     },
   ];
@@ -176,8 +176,8 @@ export function OrdersListClient({ initialOrders }: Props) {
       <section className="border-b border-[#E7E5E4] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-semibold">
-              ORDERS &amp; BANK REMITTANCE ESCROW
+            <p className="text-[11px] tracking-[0.22em] text-[#9A3412] font-semibold">
+              交易訂單與銀行匯款託管
             </p>
             <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#1C1917]">
               買賣與匯款清單
@@ -377,9 +377,6 @@ export function OrdersListClient({ initialOrders }: Props) {
                             >
                               {statusMeta.label}
                             </span>
-                            <p className="text-[10px] font-mono text-[#A8A29E] mt-0.5">
-                              {statusMeta.code}
-                            </p>
                           </td>
 
                           <td className="py-3 px-2.5 whitespace-nowrap">

@@ -436,14 +436,14 @@ export function ExhibitionsCmsClient({
       {/* 頁首標題與主要 CTA */}
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E7E5E4]">
         <div className="space-y-1.5">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#9A3412] font-semibold">
-            CURATORIAL CMS · COPYWRITING &amp; EXHIBITIONS
+          <p className="text-[11px] tracking-[0.22em] text-[#9A3412] font-semibold">
+            策展內容與專題管理系統
           </p>
           <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
-            策展專題與文案管理中心 (CMS)
+            策展專題與文案管理中心
           </h1>
           <p className="text-xs sm:text-sm text-[#57534E]">
-            統一撰寫與發佈線上策展導讀、上傳主視覺封面至 Cloudflare R2（<code className="font-mono text-[11px]">exhibitions/covers</code>）、配置虛實整合實體展訊，並支援發佈前即時預覽前台排版。
+            統一撰寫與發佈線上策展導讀、上傳主視覺封面至雲端圖庫、配置虛實整合實體展訊，並支援發佈前即時預覽前台排版。
           </p>
         </div>
 
@@ -463,11 +463,11 @@ export function ExhibitionsCmsClient({
           <p className="font-serif-gallery text-3xl font-semibold text-[#1C1917]">
             {counts.all}
           </p>
-          <p className="text-[11px] text-[#78716C]">同步連線共用 Supabase</p>
+          <p className="text-[11px] text-[#78716C]">與前台畫廊資料庫即時同步</p>
         </div>
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-1">
           <p className="text-[11px] text-emerald-800 font-medium">
-            已發佈上架 (PUBLISHED)
+            已發佈上架
           </p>
           <p className="font-serif-gallery text-3xl font-semibold text-emerald-900">
             {counts.published}
@@ -475,7 +475,7 @@ export function ExhibitionsCmsClient({
           <p className="text-[11px] text-emerald-700">前台策展頁公開展示中</p>
         </div>
         <div className="rounded-2xl border border-amber-200 bg-amber-50/40 p-5 space-y-1">
-          <p className="text-[11px] text-amber-900 font-medium">草稿庫 (DRAFT)</p>
+          <p className="text-[11px] text-amber-900 font-medium">草稿庫</p>
           <p className="font-serif-gallery text-3xl font-semibold text-amber-950">
             {counts.draft}
           </p>
@@ -589,11 +589,11 @@ export function ExhibitionsCmsClient({
                     <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                       {exh.is_published ? (
                         <span className="rounded-full bg-emerald-800/90 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
-                          ● 已發佈 PUBLISHED
+                          ● 已發佈
                         </span>
                       ) : (
                         <span className="rounded-full bg-amber-700/90 px-2.5 py-0.5 text-[10px] font-semibold text-amber-50 backdrop-blur-sm">
-                          ○ 草稿 DRAFT
+                          ○ 草稿
                         </span>
                       )}
                       {showPhysical ? (
@@ -1264,7 +1264,7 @@ export function ExhibitionsCmsClient({
             <div className="bg-[#1C1917] text-[#FAF9F6] px-5 py-3.5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 text-xs">
                 <span className="rounded-full bg-[#9A3412] px-2.5 py-0.5 text-[10px] font-semibold">
-                  LIVE PREVIEW
+                  即時預覽
                 </span>
                 <span className="font-medium">
                   前台策展專題呈現效果預覽（墨境畫廊亞洲當代美術館版型）
@@ -1351,8 +1351,8 @@ export function ExhibitionsCmsClient({
                   <section className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E7E5E4] pb-4">
                       <div>
-                        <p className="text-[11px] uppercase tracking-[0.22em] text-[#9A3412] font-semibold">
-                          EXHIBITION VENUE &amp; HOURS
+                        <p className="text-[11px] tracking-[0.22em] text-[#9A3412] font-semibold">
+                          實體展館與開放時間
                         </p>
                         <h4 className="font-serif-gallery text-xl font-semibold text-[#1C1917] mt-0.5">
                           實體展覽資訊（現場同步展出）

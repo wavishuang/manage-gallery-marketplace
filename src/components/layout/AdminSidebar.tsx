@@ -39,8 +39,8 @@ interface NavItem {
 const SIDEBAR_ITEMS: NavItem[] = [
   {
     href: "/",
-    label: "營運總覽 Dashboard",
-    subLabel: "KPI 與緊急待辦看板",
+    label: "營運總覽",
+    subLabel: "關鍵指標與緊急待辦看板",
     icon: "◈",
   },
   {
@@ -62,12 +62,12 @@ const SIDEBAR_ITEMS: NavItem[] = [
   {
     href: "/exhibitions",
     label: "文案與策展管理",
-    subLabel: "CMS 專題與實體展訊",
+    subLabel: "策展專題與實體展訊",
     icon: "✎",
   },
   {
     href: "/users",
-    label: "人員與 KYC 管理",
+    label: "人員與實名管理",
     subLabel: "實名認證、費率與權限",
     icon: "◎",
     badgeKey: "pendingKycCount",
@@ -75,7 +75,7 @@ const SIDEBAR_ITEMS: NavItem[] = [
   },
   {
     href: "/rentals",
-    label: "租賃與 ROFR 調度",
+    label: "租賃與優先買斷",
     subLabel: "換畫排程與金流分潤",
     icon: "↻",
     badgeKey: "rofrPendingCount",
@@ -84,10 +84,10 @@ const SIDEBAR_ITEMS: NavItem[] = [
 ];
 
 const ROLE_LABELS: Record<AdminSessionUser["role"], string> = {
-  SUPER_ADMIN: "SUPER_ADMIN",
-  ADMIN: "ADMIN",
-  CURATOR: "CURATOR",
-  REVIEWER: "REVIEWER",
+  SUPER_ADMIN: "超級管理員",
+  ADMIN: "管理員",
+  CURATOR: "策展人",
+  REVIEWER: "審核專員",
 };
 
 function isRouteActive(pathname: string, href: string): boolean {
@@ -128,8 +128,8 @@ function SidebarContent({
             <span className="block font-serif-gallery text-sm font-semibold tracking-[0.06em] text-[#FAF9F6] truncate">
               墨境｜平台管理後台
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.18em] text-stone-400 mt-0.5 truncate">
-              ADMIN OPERATIONS
+            <span className="block text-[10px] tracking-[0.16em] text-stone-400 mt-0.5 truncate">
+              審核與風控營運系統
             </span>
           </div>
         </Link>
@@ -252,7 +252,7 @@ function SidebarContent({
             onClick={onLogout}
             className="w-full rounded-lg border border-rose-500/35 bg-rose-950/35 py-1.5 text-[11px] font-medium text-rose-300 hover:bg-rose-900/60 hover:text-rose-100 disabled:opacity-50 transition-colors cursor-pointer"
           >
-            {loggingOut ? "登出中..." : "登出系統（Logout）"}
+            {loggingOut ? "登出中..." : "登出系統"}
           </button>
         </div>
       </div>

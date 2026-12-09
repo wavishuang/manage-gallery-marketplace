@@ -89,7 +89,7 @@ export function AdminLoginClient({
             {envConfig.label}
           </span>
           <span className="inline-flex items-center gap-2 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/8 px-3.5 py-1 text-[11px] font-medium tracking-[0.12em] text-[#9A3412]">
-            INTERNAL OPS ONLY
+            內部安全隔離後台
           </span>
         </div>
 
@@ -104,8 +104,8 @@ export function AdminLoginClient({
               <h1 className="font-serif-gallery text-2xl font-semibold tracking-[0.08em] text-[#1C1917]">
                 墨境｜管理員營運中樞
               </h1>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#78716C]">
-                MOJING ADMIN CONSOLE · AUTHENTICATION
+              <p className="text-[11px] tracking-[0.2em] text-[#78716C]">
+                平台審核與風控中心 · 身分驗證
               </p>
             </div>
             <p className="text-xs text-[#57534E] leading-relaxed max-w-xs mx-auto pt-1">
@@ -135,7 +135,7 @@ export function AdminLoginClient({
                 htmlFor="admin-login-email"
                 className="block text-xs font-medium text-[#1C1917]"
               >
-                管理員電子信箱（Email）
+                管理員電子信箱
               </label>
               <input
                 id="admin-login-email"
@@ -155,7 +155,7 @@ export function AdminLoginClient({
                 htmlFor="admin-login-password"
                 className="block text-xs font-medium text-[#1C1917]"
               >
-                登入密碼（Password）
+                登入密碼
               </label>
               <div className="relative">
                 <input
@@ -222,8 +222,8 @@ export function AdminLoginClient({
                 <span>保持登入狀態（7 天）</span>
               </label>
 
-              <span className="text-[11px] font-mono text-[#A8A29E]">
-                HttpOnly JWT
+              <span className="text-[11px] text-[#A8A29E]">
+                加密工作階段保護
               </span>
             </div>
 
@@ -243,7 +243,7 @@ export function AdminLoginClient({
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
-                DEV 本機測試帳密（僅開發版顯示）
+                開發環境本機測試帳密（僅開發版顯示）
               </span>
               <button
                 type="button"
@@ -255,13 +255,13 @@ export function AdminLoginClient({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-3.5 py-2.5 text-xs">
               <div>
-                <p className="text-[10px] text-[#78716C]">電子信箱 (Email)</p>
+                <p className="text-[10px] text-[#78716C]">電子信箱</p>
                 <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
                   {demoCredentials.email}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] text-[#78716C]">密碼 (Password)</p>
+                <p className="text-[10px] text-[#78716C]">密碼</p>
                 <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
                   {demoCredentials.password}
                 </p>

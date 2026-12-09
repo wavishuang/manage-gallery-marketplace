@@ -22,37 +22,37 @@ const ROLE_META: Record<
   { label: string; shortLabel: string; badgeClass: string }
 > = {
   ARTIST: {
-    label: "認證藝術家 (Artist)",
+    label: "認證藝術家",
     shortLabel: "藝術家",
     badgeClass: "bg-[#9A3412]/10 text-[#9A3412] border-[#9A3412]/25",
   },
   GALLERY: {
-    label: "簽約畫廊 (Gallery)",
+    label: "簽約畫廊",
     shortLabel: "簽約畫廊",
     badgeClass: "bg-stone-900 text-[#FAF9F6] border-stone-900",
   },
   COLLECTOR: {
-    label: "二級轉售藏家 (Collector)",
+    label: "二級轉售藏家",
     shortLabel: "藏家賣家",
     badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
   },
   BUYER: {
-    label: "一般買家／藏家 (Buyer)",
+    label: "一般買家／藏家",
     shortLabel: "一般買家",
     badgeClass: "bg-stone-100 text-stone-700 border-stone-200",
   },
   ADMIN: {
-    label: "超級管理員 (Admin)",
+    label: "超級管理員",
     shortLabel: "超級管理員",
     badgeClass: "bg-[#9A3412] text-[#FAF9F6] border-[#9A3412]",
   },
   CURATOR: {
-    label: "內部策展人 (Curator)",
+    label: "內部策展人",
     shortLabel: "策展人",
     badgeClass: "bg-indigo-50 text-indigo-900 border-indigo-200",
   },
   REVIEWER: {
-    label: "風控審核專員 (Reviewer)",
+    label: "風控審核專員",
     shortLabel: "審核專員",
     badgeClass: "bg-teal-50 text-teal-900 border-teal-200",
   },
@@ -60,23 +60,23 @@ const ROLE_META: Record<
 
 const KYC_META: Record<KycStatusValue, { label: string; badgeClass: string }> = {
   VERIFIED: {
-    label: "● 已認證 VERIFIED",
+    label: "● 已實名認證",
     badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
   PENDING: {
-    label: "◐ 待審核 PENDING",
+    label: "◐ 待審核",
     badgeClass: "bg-amber-50 text-amber-900 border-amber-300",
   },
   REJECTED: {
-    label: "✕ 已駁回 REJECTED",
+    label: "✕ 已駁回",
     badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
   },
   SUSPENDED: {
-    label: "⊘ 已凍結 SUSPENDED",
+    label: "⊘ 已凍結",
     badgeClass: "bg-stone-200 text-stone-800 border-stone-300",
   },
   UNVERIFIED: {
-    label: "○ 未申請 UNVERIFIED",
+    label: "○ 未申請",
     badgeClass: "bg-stone-100 text-stone-600 border-stone-200",
   },
 };
@@ -491,10 +491,10 @@ export function UsersManagementClient({ initialData }: Props) {
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center rounded-full bg-[#9A3412]/10 border border-[#9A3412]/20 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
-                USERS &amp; PERMISSIONS GOVERNANCE
+                人員與權限控管中心
               </span>
               <span className="text-xs text-[#78716C]">
-                實名 KYC 認證 · 特邀專屬費率 · 團隊角色授權
+                實名認證審核 · 特邀專屬費率 · 團隊角色授權
               </span>
             </div>
             <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#1C1917]">
@@ -734,10 +734,10 @@ export function UsersManagementClient({ initialData }: Props) {
                   className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1 text-xs text-[#1C1917] focus:border-[#9A3412] focus:outline-none"
                 >
                   <option value="ALL">全部狀態</option>
-                  <option value="VERIFIED">已認證 (VERIFIED)</option>
-                  <option value="PENDING">待審核 (PENDING)</option>
-                  <option value="REJECTED">已駁回 (REJECTED)</option>
-                  <option value="UNVERIFIED">未申請 (UNVERIFIED)</option>
+                  <option value="VERIFIED">已實名認證</option>
+                  <option value="PENDING">待審核</option>
+                  <option value="REJECTED">已駁回</option>
+                  <option value="UNVERIFIED">未申請</option>
                 </select>
               </div>
             </div>
@@ -1072,8 +1072,8 @@ export function UsersManagementClient({ initialData }: Props) {
                     }`}
                   >
                     {selectedUser.accountStatus === "SUSPENDED"
-                      ? "⊘ 已停權 SUSPENDED"
-                      : "● 正常啟用 ACTIVE"}
+                      ? "⊘ 已停權"
+                      : "● 正常啟用"}
                   </span>
                 </div>
                 <h2 className="font-serif-gallery text-lg font-semibold truncate">
@@ -1389,7 +1389,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         }
                         className="rounded-full bg-emerald-700 px-3.5 py-1.5 text-[11px] font-medium text-white hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
                       >
-                        核准通過 (VERIFIED)
+                        核准通過
                       </button>
                       <button
                         type="button"
@@ -1404,7 +1404,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         }
                         className="rounded-full border border-rose-300 bg-rose-50 px-3.5 py-1.5 text-[11px] font-medium text-rose-800 hover:bg-rose-700 hover:text-white disabled:opacity-50 cursor-pointer"
                       >
-                        駁回申請 (REJECTED)
+                        駁回申請
                       </button>
                       {selectedUser.kycStatus !== "PENDING" && (
                         <button
@@ -1453,9 +1453,9 @@ export function UsersManagementClient({ initialData }: Props) {
                       }}
                       className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
                     >
-                      <option value="ADMIN">超級管理員 (ADMIN)</option>
-                      <option value="CURATOR">內部策展人 (CURATOR)</option>
-                      <option value="REVIEWER">風控審核專員 (REVIEWER)</option>
+                      <option value="ADMIN">超級管理員</option>
+                      <option value="CURATOR">內部策展人</option>
+                      <option value="REVIEWER">風控審核專員</option>
                     </select>
                   </div>
 
@@ -1660,8 +1660,8 @@ export function UsersManagementClient({ initialData }: Props) {
           >
             <div className="bg-[#1C1917] text-[#FAF9F6] px-5 py-4 flex items-center justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-stone-400">
-                  SUPER ADMIN INVITATION
+                <p className="text-[10px] tracking-[0.2em] text-stone-400">
+                  超級管理員團隊邀請
                 </p>
                 <h2 className="font-serif-gallery text-lg font-semibold mt-0.5">
                   新增後台策展／審核團隊人員
@@ -1741,17 +1741,17 @@ export function UsersManagementClient({ initialData }: Props) {
                       {
                         role: "CURATOR",
                         title: "內部策展人",
-                        sub: "CURATOR",
+                        sub: "專題與審核",
                       },
                       {
                         role: "REVIEWER",
                         title: "審核專員",
-                        sub: "REVIEWER",
+                        sub: "核帳與風控",
                       },
                       {
                         role: "ADMIN",
                         title: "超級管理員",
-                        sub: "ADMIN",
+                        sub: "完整權限",
                       },
                     ] as const
                   ).map((item) => {

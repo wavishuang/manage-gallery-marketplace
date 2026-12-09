@@ -54,9 +54,9 @@ function mapListingTypeLabel(
   tradeType: OrderTradeType
 ): string {
   if (tradeType === "RENTAL") return "藝術租賃拆帳";
-  if (listingType === "Platform_Relist") return "二級轉售 (Platform Relist)";
+  if (listingType === "Platform_Relist") return "二級藏家轉售";
   if (listingType === "Secondary_Dealer") return "簽約畫廊展售";
-  return "一級原創直售 (Primary)";
+  return "一級原創直售";
 }
 
 export async function getEnrichedAdminOrders(): Promise<

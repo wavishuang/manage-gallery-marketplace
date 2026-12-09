@@ -18,10 +18,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 min-w-0">{children}</div>
         <footer className="border-t border-[#E7E5E4] bg-white py-5 mt-12">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#78716C]">
-            <p>© 2026 墨境｜平台管理後台 · Internal Operations Only</p>
-            <p className="font-mono">
-              Shared Supabase Schema (Read/Write) · Edge JWT Session Protected
-            </p>
+            <p>© 2026 墨境｜平台管理後台 · 內部營運專用</p>
+            <p>共用資料庫即時同步 · 加密工作階段安全防護</p>
           </div>
         </footer>
       </div>
