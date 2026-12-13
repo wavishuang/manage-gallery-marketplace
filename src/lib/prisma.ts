@@ -30,9 +30,11 @@ function createPrismaClient(): PrismaClient {
     max: isEdgeWorker ? 5 : 10,
     ...(isEdgeWorker ? { maxUses: 1, idleTimeoutMillis: 1000 } : {}),
     allowExitOnIdle: true,
-    ssl: connectionString.includes("supabase.com")
-      ? { rejectUnauthorized: false }
-      : undefined,
+    ssl: isEdgeWorker
+      ? false
+      : connectionString.includes("supabase.com")
+        ? { rejectUnauthorized: false }
+        : undefined,
   });
 
   const adapter = new PrismaPg(pool);

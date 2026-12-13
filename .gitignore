@@ -19,3 +19,7 @@ npm-debug.log*
 .DS_Store
 *.tsbuildinfo
 AGENTS.md
+
+# OpenNext Cloudflare build
+.open-next/
+.wrangler/
