@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import {
   ArtworkStatus,
@@ -77,7 +78,7 @@ export async function POST(request: NextRequest) {
       const latestListing = log.artwork.listings[0];
       const queuedCount = log.artwork.watchlists.length;
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         await tx.rental_Item_Logs.update({
           where: { log_id: log.log_id },
           data: {
@@ -125,7 +126,7 @@ export async function POST(request: NextRequest) {
     if (action === "mark_damaged") {
       const latestListing = log.artwork.listings[0];
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         await tx.rental_Item_Logs.update({
           where: { log_id: log.log_id },
           data: {

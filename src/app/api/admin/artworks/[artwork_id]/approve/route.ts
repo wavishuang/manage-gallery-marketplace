@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import {
   ArtworkStatus,
@@ -76,7 +77,7 @@ export async function POST(
           ? ArtworkStatus.In_Collection
           : ArtworkStatus.Under_Review;
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         await tx.listings.update({
           where: { listing_id: targetListing.listing_id },
           data: {
@@ -109,7 +110,7 @@ export async function POST(
     const subscribers = artwork.watchlists.filter((w) => w.notify_on_relist);
     const notifiedCount = subscribers.length;
 
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const updatedArtwork = await tx.artworks.update({
         where: { artwork_id: artwork.artwork_id },
         data: {

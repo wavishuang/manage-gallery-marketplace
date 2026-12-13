@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { ArtworkStatus, ListingStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: "找不到指定作品" }, { status: 404 });
       }
 
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         await tx.artworks.update({
           where: { artwork_id: artworkId },
           data: { current_status: ArtworkStatus.Damaged_Archived },

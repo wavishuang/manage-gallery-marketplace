@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { releaseExpiredBankOrders, serializeOrder } from "@/lib/orders";
@@ -72,7 +73,7 @@ export async function POST(
 
     // 1. 確認網銀入帳（進入 7 天鑑賞期託管 PAID_ESCROW）
     if (action === "verify" || action === "approve") {
-      await prisma.$transaction(async (tx) => {
+      await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         await tx.orders.update({
           where: { order_id: orderId },
           data: {
@@ -165,7 +166,7 @@ export async function POST(
     }
 
     // 2. 逾時未入帳／駁回並釋出作品（EXPIRED / Available）
-    await prisma.$transaction(async (tx) => {
+    await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       await tx.orders.update({
         where: { order_id: orderId },
         data: {

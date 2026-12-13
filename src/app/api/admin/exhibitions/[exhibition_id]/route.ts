@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -72,7 +73,7 @@ export async function PATCH(
         )
       : null;
 
-    const updated = await prisma.$transaction(async (tx) => {
+    const updated = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       if (artworkIds !== null) {
         await tx.exhibition_Artworks.deleteMany({
           where: { exhibition_id },

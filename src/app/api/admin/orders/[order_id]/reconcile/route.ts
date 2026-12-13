@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { releaseExpiredBankOrders, serializeOrder } from "@/lib/orders";
@@ -49,7 +50,7 @@ export async function POST(
     const now = new Date();
 
     if (action === "approve") {
-      const updatedOrder = await prisma.$transaction(async (tx) => {
+      const updatedOrder = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
         const ord = await tx.orders.update({
           where: { order_id },
           data: {
@@ -119,7 +120,7 @@ export async function POST(
     }
 
     // action === "reject"（駁回 / 取消訂單並釋出畫作庫存）
-    const updatedOrder = await prisma.$transaction(async (tx) => {
+    const updatedOrder = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       const ord = await tx.orders.update({
         where: { order_id },
         data: {

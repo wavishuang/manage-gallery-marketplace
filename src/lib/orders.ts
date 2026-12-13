@@ -12,6 +12,11 @@ type OrderWithArtwork = Prisma.OrdersGetPayload<{
   };
 }>;
 
+interface ExpiredOrderRow {
+  order_id: string;
+  artwork_id: string;
+}
+
 export function serializeOrder(row: OrderWithArtwork): OrderDTO {
   const artistName = row.artwork.is_anonymous
     ? "作者不詳 / 佚名 (Anonymous)"
@@ -66,7 +71,7 @@ export async function releaseExpiredBankOrders(): Promise<{
 }> {
   const now = new Date();
 
-  const expiredOrders = await prisma.orders.findMany({
+  const expiredOrders: ExpiredOrderRow[] = await prisma.orders.findMany({
     where: {
       status: "pending_payment",
       payment_deadline: { lt: now },
@@ -85,10 +90,14 @@ export async function releaseExpiredBankOrders(): Promise<{
     };
   }
 
-  const orderIds = expiredOrders.map((o) => o.order_id);
-  const artworkIds = Array.from(new Set(expiredOrders.map((o) => o.artwork_id)));
+  const orderIds: string[] = expiredOrders.map(
+    (o: ExpiredOrderRow) => o.order_id
+  );
+  const artworkIds: string[] = Array.from(
+    new Set<string>(expiredOrders.map((o: ExpiredOrderRow) => o.artwork_id))
+  );
 
-  await prisma.$transaction(async (tx) => {
+  await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
     await tx.orders.updateMany({
       where: {
         order_id: { in: orderIds },
@@ -133,7 +142,7 @@ export async function getOrdersList(params?: {
     where.status = params.status;
   }
 
-  const rows = await prisma.orders.findMany({
+  const rows: OrderWithArtwork[] = await prisma.orders.findMany({
     where,
     include: {
       artwork: {
@@ -145,13 +154,13 @@ export async function getOrdersList(params?: {
     orderBy: { created_at: "desc" },
   });
 
-  return rows.map(serializeOrder);
+  return rows.map((row: OrderWithArtwork) => serializeOrder(row));
 }
 
 export async function getOrderById(orderId: string): Promise<OrderDTO | null> {
   await releaseExpiredBankOrders();
 
-  const row = await prisma.orders.findUnique({
+  const row: OrderWithArtwork | null = await prisma.orders.findUnique({
     where: { order_id: orderId },
     include: {
       artwork: {

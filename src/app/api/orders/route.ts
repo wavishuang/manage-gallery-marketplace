@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
@@ -137,7 +138,7 @@ export async function POST(request: NextRequest) {
       now.getTime() + BANK_REMITTANCE_INFO.paymentWindowHours * 60 * 60 * 1000
     );
 
-    const createdOrder = await prisma.$transaction(async (tx) => {
+    const createdOrder = await prisma.$transaction(async (tx: Prisma.TransactionClient) => {
       // 原子條件更新：確保同一時間僅有一位買家可將 Available 鎖定為 Reserved
       const lockResult = await tx.artworks.updateMany({
         where: {
