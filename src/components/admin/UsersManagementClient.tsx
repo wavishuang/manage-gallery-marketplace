@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  STAFF_PERMISSION_OPTIONS,
-  type AdminUserDTO,
-  type AccountStatusValue,
-  type KycStatusValue,
-  type UserRoleValue,
-  type UsersOverviewData,
+import { STAFF_PERMISSION_OPTIONS } from "@/lib/user-constants";
+import type {
+  AdminUserDTO,
+  AccountStatusValue,
+  KycStatusValue,
+  UserRoleValue,
+  UsersOverviewData,
 } from "@/lib/users";
 
 type MainTab = "pending_kyc" | "sellers" | "staff";

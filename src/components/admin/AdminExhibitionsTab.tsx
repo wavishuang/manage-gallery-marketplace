@@ -6,7 +6,7 @@ import { storefrontUrl } from "@/lib/storefront-url";
 import {
   hasDisplayablePhysicalInfo,
   type ExhibitionDTO,
-} from "@/lib/exhibitions";
+} from "@/lib/exhibition-helpers";
 import { formatDateZh, type ArtworkDTO } from "@/types/artwork";
 
 interface AdminExhibitionsTabProps {

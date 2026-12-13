@@ -6,7 +6,7 @@ import {
   buildGoogleMapsUrl,
   hasDisplayablePhysicalInfo,
   type ExhibitionDTO,
-} from "@/lib/exhibitions";
+} from "@/lib/exhibition-helpers";
 import { storefrontUrl } from "@/lib/storefront-url";
 import { formatDateZh, formatNTD, type ArtworkDTO } from "@/types/artwork";
 

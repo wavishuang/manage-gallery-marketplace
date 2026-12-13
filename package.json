@@ -13,15 +13,18 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1185.0",
     "@aws-sdk/s3-request-presigner": "^3.1185.0",
+    "@prisma/adapter-pg": "^6.19.3",
     "@prisma/client": "^6",
     "jose": "^6.2.19",
     "next": "16.4.6",
+    "pg": "^8.23.1",
     "react": "^19",
     "react-dom": "^19"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^22",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
