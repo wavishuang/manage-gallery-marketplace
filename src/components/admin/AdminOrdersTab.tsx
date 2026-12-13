@@ -144,13 +144,13 @@ export function AdminOrdersTab({
     <section className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A3412] font-semibold">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#C63D2F] font-semibold">
             BANK TRANSFER ESCROW RECONCILIATION
           </p>
-          <h2 className="font-serif-gallery text-xl sm:text-2xl font-semibold text-[#1C1917] mt-1">
+          <h2 className="font-serif-gallery text-xl sm:text-2xl font-semibold text-[#0B3D36] mt-1">
             待核帳訂單與銀行匯款人工對帳中心
           </h2>
-          <p className="text-xs text-[#57534E] mt-1">
+          <p className="text-xs text-[#5C6360] mt-1">
             核對買家回報的「匯款帳號後五碼」與專戶入帳紀錄：確認收款後將畫作標記為已售出 (Sold)；駁回或逾時 24 小時未匯款則自動釋出畫作恢復可購買 (Available)。
           </p>
         </div>
@@ -159,7 +159,7 @@ export function AdminOrdersTab({
           type="button"
           disabled={checkingExpired}
           onClick={handleReleaseExpired}
-          className="rounded-full border border-[#1C1917] bg-white px-4 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF9F6] disabled:opacity-50 transition-colors cursor-pointer self-start sm:self-auto shrink-0"
+          className="rounded-full border border-[#0B3D36] bg-white px-4 py-2 text-xs font-medium text-[#0B3D36] hover:bg-[#0B3D36] hover:text-[#F7F5EF] disabled:opacity-50 transition-colors cursor-pointer self-start sm:self-auto shrink-0"
         >
           {checkingExpired ? "檢查中..." : "⏱ 立即檢查並釋出逾時未匯款訂單"}
         </button>
@@ -187,8 +187,8 @@ export function AdminOrdersTab({
               onClick={() => setStatusFilter(pill.id)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#9A3412] text-white border-[#9A3412]"
-                  : "bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917] hover:text-[#1C1917]"
+                  ? "bg-[#C63D2F] text-white border-[#C63D2F]"
+                  : "bg-white text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36] hover:text-[#0B3D36]"
               }`}
             >
               {pill.label}
@@ -198,17 +198,17 @@ export function AdminOrdersTab({
       </div>
 
       {filteredOrders.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#E7E5E4] bg-white p-12 text-center space-y-2">
-          <p className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+        <div className="rounded-2xl border border-dashed border-[#DDDAD3] bg-white p-12 text-center space-y-2">
+          <p className="font-serif-gallery text-base font-semibold text-[#0B3D36]">
             此分類目前沒有銀行匯款訂單
           </p>
-          <p className="text-xs text-[#57534E]">
+          <p className="text-xs text-[#5C6360]">
             買家於{" "}
             <a
               href={storefrontUrl("/checkout")}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#9A3412] underline"
+              className="text-[#C63D2F] underline"
             >
               前台結帳頁 (/checkout) ↗
             </a>{" "}
@@ -230,11 +230,11 @@ export function AdminOrdersTab({
                 className={`rounded-2xl border bg-white p-5 sm:p-6 space-y-4 shadow-xs ${
                   order.status === "verifying"
                     ? "border-sky-300 ring-1 ring-sky-200"
-                    : "border-[#E7E5E4]"
+                    : "border-[#DDDAD3]"
                 }`}
               >
                 {/* 上列：訂單編號、畫作資訊、狀態與金額 */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E7E5E4]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#DDDAD3]">
                   <div className="flex items-start gap-4 min-w-0">
                     {order.artwork.primary_image_url && (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -246,7 +246,7 @@ export function AdminOrdersTab({
                     )}
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-xs font-semibold text-[#1C1917]">
+                        <span className="font-mono text-xs font-semibold text-[#0B3D36]">
                           {order.order_id}
                         </span>
                         <span
@@ -254,7 +254,7 @@ export function AdminOrdersTab({
                         >
                           {statusMeta.shortLabel} ({order.status})
                         </span>
-                        <span className="rounded-full bg-[#FAF9F6] border border-[#E7E5E4] px-2 py-0.5 font-mono text-[10px] text-[#57534E]">
+                        <span className="rounded-full bg-[#F7F5EF] border border-[#DDDAD3] px-2 py-0.5 font-mono text-[10px] text-[#5C6360]">
                           畫作狀態：{order.artwork.current_status}
                         </span>
                       </div>
@@ -262,11 +262,11 @@ export function AdminOrdersTab({
                         href={storefrontUrl(`/artwork/${order.artwork_id}`)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-serif-gallery text-base font-semibold text-[#1C1917] hover:text-[#9A3412] block truncate"
+                        className="font-serif-gallery text-base font-semibold text-[#0B3D36] hover:text-[#C63D2F] block truncate"
                       >
                         {order.artwork.title}（{order.artwork_id}） ↗
                       </a>
-                      <p className="text-xs text-[#57534E]">
+                      <p className="text-xs text-[#5C6360]">
                         建立時間：{formatDateTimeZh(order.created_at)} · 匯款截止：
                         {formatDateTimeZh(order.payment_deadline)}
                       </p>
@@ -274,11 +274,11 @@ export function AdminOrdersTab({
                   </div>
 
                   <div className="lg:text-right shrink-0">
-                    <p className="text-[11px] text-[#78716C]">應收總金額</p>
-                    <p className="font-serif-gallery text-2xl font-semibold text-[#9A3412]">
+                    <p className="text-[11px] text-[#5C6360]">應收總金額</p>
+                    <p className="font-serif-gallery text-2xl font-semibold text-[#C63D2F]">
                       {formatNTD(order.total_amount)}
                     </p>
-                    <p className="text-[11px] text-[#57534E]">
+                    <p className="text-[11px] text-[#5C6360]">
                       畫價 {formatNTD(order.artwork_price)} + 運費{" "}
                       {formatNTD(order.shipping_fee)}
                     </p>
@@ -287,18 +287,18 @@ export function AdminOrdersTab({
 
                 {/* 中列：買家資訊 + 後五碼核對專區 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                  <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-1">
-                    <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-wider">
+                  <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-1">
+                    <p className="text-[11px] font-semibold text-[#5C6360] uppercase tracking-wider">
                       買家與收件資訊
                     </p>
-                    <p className="font-semibold text-[#1C1917] text-sm">
+                    <p className="font-semibold text-[#0B3D36] text-sm">
                       {order.buyer_name}
                     </p>
-                    <p className="text-[#57534E]">
+                    <p className="text-[#5C6360]">
                       {order.buyer_email}
                       {order.buyer_phone ? ` · ${order.buyer_phone}` : ""}
                     </p>
-                    <p className="text-[#57534E]">
+                    <p className="text-[#5C6360]">
                       {order.shipping_address}（{order.shipping_label}）
                     </p>
                   </div>
@@ -307,15 +307,15 @@ export function AdminOrdersTab({
                     className={`rounded-xl border p-4 space-y-1.5 ${
                       order.remittance_last_five
                         ? "border-sky-200 bg-sky-50/50"
-                        : "border-[#E7E5E4] bg-[#FAF9F6]"
+                        : "border-[#DDDAD3] bg-[#F7F5EF]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-[11px] font-semibold text-[#78716C] uppercase tracking-wider">
+                      <p className="text-[11px] font-semibold text-[#5C6360] uppercase tracking-wider">
                         買家回報匯款後五碼
                       </p>
                       {order.remittance_reported_at && (
-                        <span className="font-mono text-[10px] text-[#57534E]">
+                        <span className="font-mono text-[10px] text-[#5C6360]">
                           回報於 {formatDateTimeZh(order.remittance_reported_at)}
                         </span>
                       )}
@@ -323,11 +323,11 @@ export function AdminOrdersTab({
 
                     {order.remittance_last_five ? (
                       <>
-                        <p className="font-mono text-2xl font-bold tracking-[0.28em] text-[#1C1917]">
+                        <p className="font-mono text-2xl font-bold tracking-[0.28em] text-[#0B3D36]">
                           {order.remittance_last_five}
                         </p>
                         {order.remittance_note && (
-                          <p className="text-xs text-[#57534E]">
+                          <p className="text-xs text-[#5C6360]">
                             買家備註：{order.remittance_note}
                           </p>
                         )}
@@ -342,7 +342,7 @@ export function AdminOrdersTab({
 
                 {/* 下列：管理員核帳操作區 或 結案備註 */}
                 {canReconcile ? (
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#E7E5E4]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#DDDAD3]">
                     <input
                       type="text"
                       value={noteByOrder[order.order_id] ?? ""}
@@ -353,7 +353,7 @@ export function AdminOrdersTab({
                         }))
                       }
                       placeholder="選填核帳或駁回備註（例如：已核對玉山網銀入帳無誤／查無入帳紀錄）"
-                      className="flex-1 min-w-0 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                      className="flex-1 min-w-0 rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs text-[#0B3D36] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                     />
                     <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
@@ -376,8 +376,8 @@ export function AdminOrdersTab({
                   </div>
                 ) : (
                   order.admin_review_note && (
-                    <div className="rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-4 py-2.5 text-xs text-[#57534E]">
-                      <strong className="text-[#1C1917]">核帳／結案紀錄：</strong>
+                    <div className="rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] px-4 py-2.5 text-xs text-[#5C6360]">
+                      <strong className="text-[#0B3D36]">核帳／結案紀錄：</strong>
                       {order.admin_review_note}
                     </div>
                   )

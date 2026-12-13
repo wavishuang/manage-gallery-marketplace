@@ -2,25 +2,31 @@
 @source "../";
 
 :root {
-  --canvas: #faf9f6;
+  --canvas: #f7f5ef;
+  --surface: #e8e6e1;
   --wall: #ffffff;
-  --ink: #1c1917;
-  --celadon-gray: #57534e;
-  --vermilion: #9a3412;
-  --terracotta: #b45309;
-  --paper-border: #e7e5e4;
-  --font-serif-display: "Playfair Display", "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --deep-ink-green: #0b3d36;
+  --ink: #1e1e20;
+  --muted-ink: #5c6360;
+  --vermilion: #c63d2f;
+  --vermilion-hover: #a83226;
+  --celadon: #2a5c6a;
+  --celadon-hover: #204854;
+  --border-subtle: #dddad3;
+  --font-serif-display: "Cormorant Garamond", "Noto Serif TC", "Songti TC", Georgia, serif;
   --font-sans-body: "Inter", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @theme inline {
   --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
   --color-wall: var(--wall);
+  --color-deep-ink-green: var(--deep-ink-green);
   --color-ink: var(--ink);
-  --color-celadon: var(--celadon-gray);
+  --color-muted: var(--muted-ink);
   --color-vermilion: var(--vermilion);
-  --color-terracotta: var(--terracotta);
-  --color-paper-border: var(--paper-border);
+  --color-celadon: var(--celadon);
+  --color-paper-border: var(--border-subtle);
   --font-serif: var(--font-serif-display);
   --font-sans: var(--font-sans-body);
 }
@@ -34,6 +40,7 @@ body {
   background-color: var(--canvas);
   color: var(--ink);
   font-family: var(--font-sans-body);
+  line-height: 1.65;
   font-feature-settings: "kern" 1, "liga" 1;
   overflow-x: clip;
   max-width: 100vw;
@@ -50,6 +57,11 @@ body {
 
 .font-serif-gallery {
   font-family: var(--font-serif-display);
+  letter-spacing: 0.04em;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 /* 優雅極細捲軸 */
@@ -59,19 +71,19 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf9f6;
+  background: #f7f5ef;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
+  background: #dddad3;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #2a5c6a;
 }
 
-/* 法律文件列印／另存 PDF 友善排版 */
+/* 法律與核帳文件列印友善排版 */
 @media print {
   @page {
     margin: 18mm 14mm;
@@ -79,7 +91,7 @@ body {
 
   body {
     background-color: #ffffff !important;
-    color: #1c1917 !important;
+    color: #1e1e20 !important;
   }
 
   header,

@@ -102,7 +102,7 @@ export async function POST(request: NextRequest) {
       if (emailMatched && passwordMatched) {
         authenticatedUser = {
           sub: "super-admin-root",
-          name: "墨境超級管理員",
+          name: "墨白朱青超級管理員",
           email: superAdminEmail,
           role: "SUPER_ADMIN",
           permissions: ALL_ADMIN_PERMISSIONS,

@@ -70,7 +70,7 @@ export async function POST(
       existing.shipping_label.toLowerCase().includes("rental") ||
       existing.artwork.listings[0]?.offer_mode === "RENT_ONLY";
 
-    // 1. 確認網銀入帳（進入 14 天託管 PAID_ESCROW）
+    // 1. 確認網銀入帳（進入 7 天鑑賞期託管 PAID_ESCROW）
     if (action === "verify" || action === "approve") {
       await prisma.$transaction(async (tx) => {
         await tx.orders.update({
@@ -80,7 +80,7 @@ export async function POST(
             paid_at: now,
             admin_review_note:
               note ??
-              `【PAID_ESCROW】財務管理員確認網銀入帳（帳號後五碼：${existing.remittance_last_five ?? "臨櫃核對"}），已進入 14 天託管期並通知賣家裝箱出貨。`,
+              `【PAID_ESCROW】財務管理員確認網銀入帳（帳號後五碼：${existing.remittance_last_five ?? "臨櫃核對"}），已進入 7 天鑑賞期履約託管並通知賣家裝箱出貨。`,
           },
         });
 
@@ -138,8 +138,8 @@ export async function POST(
               artwork_id: existing.artwork_id,
               event_date: now,
               event_type: "Sold",
-              owner_display_label: "台北私人藏家（銀行匯款 14 天託管核帳）",
-              note: `訂單 ${orderId} 確認網銀入帳（後五碼 ${existing.remittance_last_five ?? "已核對"}），進入 PAID_ESCROW 14 天鑑賞期託管並通知賣家裝箱出貨。`,
+              owner_display_label: "台北私人藏家（銀行匯款 7 天鑑賞期託管核帳）",
+              note: `訂單 ${orderId} 確認網銀入帳（後五碼 ${existing.remittance_last_five ?? "已核對"}），進入 PAID_ESCROW 7 天鑑賞期履約託管並通知賣家裝箱出貨。`,
             },
           });
         }
@@ -160,7 +160,7 @@ export async function POST(
         payment_verified_at: now.toISOString(),
         message: isRentalOrder
           ? `訂單 ${orderId} 已確認網銀入帳（PAID_ESCROW）！租賃合約已啟用，作品 ${existing.artwork_id} 已轉為 Rented_Out。`
-          : `訂單 ${orderId} 已確認網銀入帳（PAID_ESCROW）！已記錄核帳時間、啟動 14 天託管並通知賣家裝箱出貨，作品 ${existing.artwork_id} 已標記為已售出 (Sold)。`,
+          : `訂單 ${orderId} 已確認網銀入帳（PAID_ESCROW）！已記錄核帳時間、啟動 7 天鑑賞期履約託管並通知賣家裝箱出貨，作品 ${existing.artwork_id} 已標記為已售出 (Sold)。`,
       });
     }
 

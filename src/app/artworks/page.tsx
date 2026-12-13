@@ -4,7 +4,7 @@ import { AdminClient } from "@/components/admin/AdminClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "作品防掉包審核中心｜墨境平台管理後台",
+  title: "作品防掉包審核中心｜ARTINTO 營運管理中心",
   description:
     "比對初次上架原圖與二次展售現況實拍照片、查核 COA 編號並處理異常作品爭議封存。",
 };
@@ -12,7 +12,7 @@ export const metadata = {
 export default async function AdminArtworksPage() {
   const data = await getAdminCenterData();
   return (
-    <main className="min-h-screen bg-[#FAF9F6]">
+    <main className="min-h-screen bg-[#F7F5EF]">
       <AdminClient initialData={data} mode="artworks" />
     </main>
   );

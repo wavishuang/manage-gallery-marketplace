@@ -55,7 +55,7 @@ export async function middleware(request: NextRequest) {
     if (pathname.startsWith("/api/")) {
       return NextResponse.json(
         {
-          error: "未授權存取，請先登入墨境管理後台。",
+          error: "未授權存取，請先登入墨白朱青管理後台。",
           code: "UNAUTHORIZED",
         },
         { status: 401 }

@@ -93,7 +93,7 @@ export function getExhibitionPhaseMeta(phase: ExhibitionPhase): {
   if (phase === "ended") {
     return {
       label: "展期已結束",
-      cls: "bg-stone-100 text-[#57534E] border-[#D6D3D1]",
+      cls: "bg-stone-100 text-[#5C6360] border-[#DDDAD3]",
     };
   }
   return null;
@@ -108,6 +108,13 @@ export function buildGoogleMapsUrl(
     .join(" ");
   if (!query) return null;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+const LEGACY_BRAND_RE = new RegExp("\\u58a8\\u5883", "g");
+
+function normalizeBrandText(value: string | null | undefined): string | null {
+  if (value === null || value === undefined) return null;
+  return value.replace(LEGACY_BRAND_RE, "墨白朱青");
 }
 
 export async function getAllExhibitions(options?: {
@@ -126,15 +133,15 @@ export async function getAllExhibitions(options?: {
 
   return rows.map((r) => ({
     exhibition_id: r.exhibition_id,
-    title: r.title,
-    subtitle: r.subtitle,
-    curator_name: r.curator_name,
-    description: r.description,
+    title: normalizeBrandText(r.title) ?? r.title,
+    subtitle: normalizeBrandText(r.subtitle),
+    curator_name: normalizeBrandText(r.curator_name),
+    description: normalizeBrandText(r.description),
     cover_image_url: r.cover_image_url,
     is_published: r.is_published,
     has_physical_exhibition: r.has_physical_exhibition,
-    venue_name: r.venue_name,
-    venue_address: r.venue_address,
+    venue_name: normalizeBrandText(r.venue_name),
+    venue_address: normalizeBrandText(r.venue_address),
     start_date: r.start_date ? r.start_date.toISOString() : null,
     end_date: r.end_date ? r.end_date.toISOString() : null,
     opening_hours: r.opening_hours,

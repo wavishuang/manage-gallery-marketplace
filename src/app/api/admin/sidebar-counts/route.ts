@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { releaseExpiredBankOrders } from "@/lib/orders";
 import { getAdminUsersOverview } from "@/lib/users";
+import { getAdminInquiriesOverview } from "@/lib/inquiries";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export async function GET() {
       activeRentals,
       rofrPendingCount,
       usersOverview,
+      inquiriesOverview,
     ] = await Promise.all([
       prisma.orders.count({ where: { status: "verifying" } }),
       prisma.orders.count({ where: { status: "pending_payment" } }),
@@ -27,12 +29,14 @@ export async function GET() {
         },
       }),
       getAdminUsersOverview(),
+      getAdminInquiriesOverview(),
     ]);
 
     return NextResponse.json({
       ordersPendingTotal: proofSubmittedOrders + pendingTransferOrders,
       proofSubmittedOrders,
       pendingTransferOrders,
+      pendingInquiriesCount: inquiriesOverview.kpis.pendingCount,
       underReviewArtworks,
       activeRentals,
       rofrPendingCount,
@@ -45,6 +49,7 @@ export async function GET() {
         ordersPendingTotal: 0,
         proofSubmittedOrders: 0,
         pendingTransferOrders: 0,
+        pendingInquiriesCount: 0,
         underReviewArtworks: 0,
         activeRentals: 0,
         rofrPendingCount: 0,

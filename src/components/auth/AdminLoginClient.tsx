@@ -72,11 +72,11 @@ export function AdminLoginClient({
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF9F6] text-[#1C1917] flex flex-col items-center justify-center px-5 py-14 sm:py-16 relative overflow-hidden">
-      {/* 極簡宣紙美術館裝飾細線 */}
+    <div className="min-h-screen w-full bg-[#F7F5EF] text-[#1E1E20] flex flex-col items-center justify-center px-5 py-14 sm:py-16 relative overflow-hidden">
+      {/* 頂部深墨綠 × 現代朱砂裝飾細線 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#1C1917] via-[#9A3412] to-[#1C1917]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0B3D36] via-[#C63D2F] to-[#2A5C6A]"
       />
 
       <div className="w-full max-w-[460px] space-y-7">
@@ -88,28 +88,31 @@ export function AdminLoginClient({
             <span className={`h-1.5 w-1.5 rounded-full ${envConfig.dotClass}`} />
             {envConfig.label}
           </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/8 px-3.5 py-1 text-[11px] font-medium tracking-[0.12em] text-[#9A3412]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#2A5C6A]/35 bg-[#2A5C6A]/10 px-3.5 py-1 text-[11px] font-medium tracking-[0.12em] text-[#2A5C6A]">
             內部安全隔離後台
           </span>
         </div>
 
         {/* 中央極簡美術館風格登入卡片 */}
-        <div className="rounded-2xl border border-[#E7E5E4] bg-white shadow-[0_14px_40px_-18px_rgba(28,25,23,0.14)] overflow-hidden">
-          {/* 卡片標頭 */}
-          <div className="border-b border-[#E7E5E4] bg-[#FAF9F6]/70 px-8 sm:px-10 pt-10 pb-8 text-center space-y-3.5">
-            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[5px] bg-[#9A3412] text-[#FAF9F6] font-serif-gallery text-xl font-semibold tracking-wider shadow-xs">
-              墨
-            </div>
-            <div className="space-y-1.5">
-              <h1 className="font-serif-gallery text-2xl font-semibold tracking-[0.08em] text-[#1C1917]">
-                墨境｜管理員營運中樞
-              </h1>
-              <p className="text-[11px] tracking-[0.2em] text-[#78716C]">
-                平台審核與風控中心 · 身分驗證
+        <div className="rounded-2xl border border-[#DDDAD3] bg-white shadow-[0_14px_40px_-18px_rgba(11,61,54,0.16)] overflow-hidden">
+          {/* 深墨綠品牌標頭 */}
+          <div className="border-b border-[#DDDAD3] bg-[#0B3D36] text-[#F7F5EF] px-8 sm:px-10 pt-9 pb-8 text-center space-y-3.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icons/artinto-symbol-white.svg"
+              alt="ARTINTO 墨白朱青"
+              className="mx-auto h-10 w-auto select-none"
+            />
+            <div className="space-y-1">
+              <p className="font-serif-gallery text-xl font-semibold uppercase tracking-[0.2em] text-[#F7F5EF]">
+                ARTINTO
               </p>
+              <h1 className="font-serif-gallery text-lg font-semibold tracking-[0.08em] text-[#E8E6E1]">
+                墨白朱青｜營運管理中心
+              </h1>
             </div>
-            <p className="text-xs text-[#57534E] leading-relaxed max-w-xs mx-auto pt-1">
-              請使用授權之管理員或策展團隊帳號登入，以存取銀行匯款核帳、防掉包審核與人員權限中心。
+            <p className="text-xs text-[#E8E6E1]/80 leading-relaxed max-w-xs mx-auto pt-1">
+              請使用授權管理員或策展團隊帳號登入，以存取銀行匯款核帳、B2B 空間專案、防掉包審核與人員 KYC 中心。
             </p>
           </div>
 
@@ -121,7 +124,7 @@ export function AdminLoginClient({
             {errorMsg && (
               <div
                 role="alert"
-                className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-900 flex items-start gap-2.5"
+                className="rounded-xl border border-[#C63D2F]/35 bg-[#C63D2F]/8 px-4 py-3 text-xs font-medium text-[#A83226] flex items-start gap-2.5"
               >
                 <span aria-hidden="true" className="shrink-0 mt-0.5">
                   ⚠
@@ -133,7 +136,7 @@ export function AdminLoginClient({
             <div className="space-y-2">
               <label
                 htmlFor="admin-login-email"
-                className="block text-xs font-medium text-[#1C1917]"
+                className="block text-xs font-medium text-[#0B3D36]"
               >
                 管理員電子信箱
               </label>
@@ -146,14 +149,14 @@ export function AdminLoginClient({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="請輸入授權管理員電子信箱"
-                className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] px-4 py-3 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
+                className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-4 py-3 text-sm text-[#1E1E20] placeholder:text-[#5C6360]/70 focus:border-[#0B3D36] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
 
             <div className="space-y-2">
               <label
                 htmlFor="admin-login-password"
-                className="block text-xs font-medium text-[#1C1917]"
+                className="block text-xs font-medium text-[#0B3D36]"
               >
                 登入密碼
               </label>
@@ -167,13 +170,13 @@ export function AdminLoginClient({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="請輸入管理員密碼"
-                  className="w-full rounded-xl border border-[#D6D3D1] bg-[#FAF9F6] pl-4 pr-12 py-3 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] pl-4 pr-12 py-3 text-sm text-[#1E1E20] placeholder:text-[#5C6360]/70 focus:border-[#0B3D36] focus:bg-white focus:outline-none transition-colors"
                 />
                 <button
                   type="button"
                   aria-label={showPassword ? "隱藏密碼" : "顯示密碼"}
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute inset-y-0 right-0 px-3.5 flex items-center text-[#78716C] hover:text-[#1C1917] cursor-pointer"
+                  className="absolute inset-y-0 right-0 px-3.5 flex items-center text-[#5C6360] hover:text-[#0B3D36] cursor-pointer"
                 >
                   {showPassword ? (
                     <svg
@@ -212,17 +215,17 @@ export function AdminLoginClient({
             </div>
 
             <div className="flex items-center justify-between pt-1">
-              <label className="inline-flex items-center gap-2.5 text-xs text-[#57534E] cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2.5 text-xs text-[#5C6360] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="h-4 w-4 rounded accent-[#9A3412]"
+                  className="h-4 w-4 rounded accent-[#C63D2F]"
                 />
                 <span>保持登入狀態（7 天）</span>
               </label>
 
-              <span className="text-[11px] text-[#A8A29E]">
+              <span className="text-[11px] text-[#5C6360]">
                 加密工作階段保護
               </span>
             </div>
@@ -230,7 +233,7 @@ export function AdminLoginClient({
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-[#1C1917] py-3.5 text-sm font-medium tracking-wider text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-60 transition-colors cursor-pointer shadow-xs"
+              className="w-full rounded-full bg-[#0B3D36] py-3.5 text-sm font-medium tracking-wider text-[#F7F5EF] hover:bg-[#C63D2F] disabled:opacity-60 transition-colors cursor-pointer shadow-xs"
             >
               {submitting ? "驗證管理員身分中..." : "登入管理後台"}
             </button>
@@ -239,30 +242,30 @@ export function AdminLoginClient({
 
         {/* 僅在 DEV 開發環境（非 production）由伺服器端注入，其餘環境直接回傳 null 徹底排除 DOM 渲染 */}
         {demoCredentials ? (
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white px-6 py-4 space-y-3 shadow-2xs">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white px-6 py-4 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#9A3412]" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#C63D2F]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C63D2F]" />
                 開發環境本機測試帳密（僅開發版顯示）
               </span>
               <button
                 type="button"
                 onClick={handleFillDevCredentials}
-                className="rounded-full border border-[#9A3412]/40 bg-[#9A3412]/10 px-3 py-1 text-[11px] font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                className="rounded-full border border-[#C63D2F]/40 bg-[#C63D2F]/10 px-3 py-1 text-[11px] font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
               >
                 填入預設測試管理員帳密
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl bg-[#FAF9F6] border border-[#E7E5E4] px-3.5 py-2.5 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 rounded-xl bg-[#F7F5EF] border border-[#DDDAD3] px-3.5 py-2.5 text-xs">
               <div>
-                <p className="text-[10px] text-[#78716C]">電子信箱</p>
-                <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
+                <p className="text-[10px] text-[#5C6360]">電子信箱</p>
+                <p className="font-mono font-medium text-[#1E1E20] select-all mt-0.5">
                   {demoCredentials.email}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] text-[#78716C]">密碼</p>
-                <p className="font-mono font-medium text-[#1C1917] select-all mt-0.5">
+                <p className="text-[10px] text-[#5C6360]">密碼</p>
+                <p className="font-mono font-medium text-[#1E1E20] select-all mt-0.5">
                   {demoCredentials.password}
                 </p>
               </div>
@@ -270,8 +273,8 @@ export function AdminLoginClient({
           </div>
         ) : null}
 
-        <p className="text-center text-[11px] text-[#A8A29E]">
-          © 2026 墨境當代藝術畫廊 · 未經授權禁止存取
+        <p className="text-center text-[11px] text-[#5C6360]">
+          © 2026 ARTINTO｜墨白朱青 空間美學線上藝廊 · 未經授權禁止存取
         </p>
       </div>
     </div>

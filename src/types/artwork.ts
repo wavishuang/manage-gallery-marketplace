@@ -198,10 +198,10 @@ export interface EasternColorSwatch {
 }
 
 export const EASTERN_COLOR_SWATCHES: EasternColorSwatch[] = [
-  { id: "ink", label: "玄墨", hex: "#1C1917" },
+  { id: "ink", label: "玄墨", hex: "#0B3D36" },
   { id: "paper", label: "宣白", hex: "#E9DFD3" },
   { id: "indigo", label: "黛藍", hex: "#264653" },
-  { id: "vermilion", label: "硃砂赤陶", hex: "#9A3412" },
+  { id: "vermilion", label: "硃砂赤陶", hex: "#C63D2F" },
   { id: "ochre", label: "暖金赭石", hex: "#C89B54" },
   { id: "celadon", label: "青瓷松綠", hex: "#3B6E4C" },
 ];

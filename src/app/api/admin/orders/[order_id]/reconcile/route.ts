@@ -57,7 +57,7 @@ export async function POST(
             paid_at: now,
             admin_review_note:
               note ??
-              `財務管理員人工核帳確認入帳（帳號後五碼：${existing.remittance_last_five ?? "臨櫃確認"}），啟動 14 天鑑賞期託管與防撞木箱出貨作業。`,
+              `財務管理員人工核帳確認入帳（帳號後五碼：${existing.remittance_last_five ?? "臨櫃確認"}），啟動 7 天鑑賞期託管與防撞木箱出貨作業。`,
           },
           include: {
             artwork: {
@@ -93,7 +93,7 @@ export async function POST(
             event_date: now,
             event_type: "Sold",
             owner_display_label: "台北私人藏家（銀行匯款託管核帳）",
-            note: `訂單 ${order_id} 經平台人工核帳確認收款（後五碼 ${existing.remittance_last_five ?? "已核實"}），進入 14 天鑑賞期資金託管與待出貨流程。`,
+            note: `訂單 ${order_id} 經平台人工核帳確認收款（後五碼 ${existing.remittance_last_five ?? "已核實"}），進入 7 天鑑賞期資金託管與待出貨流程。`,
           },
         });
 

@@ -48,7 +48,7 @@ export function AdminExhibitionsTab({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
-  const [curatorName, setCuratorName] = useState("墨境畫廊策展團隊");
+  const [curatorName, setCuratorName] = useState("墨白朱青 ARTINTO策展團隊");
   const [description, setDescription] = useState("");
   const [coverImageUrl, setCoverImageUrl] = useState(COVER_PRESETS[0].url);
   const [selectedArtworkIds, setSelectedArtworkIds] = useState<string[]>([
@@ -72,7 +72,7 @@ export function AdminExhibitionsTab({
     setEditingId(null);
     setTitle("");
     setSubtitle("");
-    setCuratorName("墨境畫廊策展團隊");
+    setCuratorName("墨白朱青 ARTINTO策展團隊");
     setDescription("");
     setCoverImageUrl(COVER_PRESETS[0].url);
     setSelectedArtworkIds(["ART-2026-00001", "ART-2026-00002"]);
@@ -89,7 +89,7 @@ export function AdminExhibitionsTab({
     setEditingId(exh.exhibition_id);
     setTitle(exh.title);
     setSubtitle(exh.subtitle ?? "");
-    setCuratorName(exh.curator_name ?? "墨境畫廊策展團隊");
+    setCuratorName(exh.curator_name ?? "墨白朱青 ARTINTO策展團隊");
     setDescription(exh.description ?? "");
     setCoverImageUrl(exh.cover_image_url ?? COVER_PRESETS[0].url);
     setSelectedArtworkIds(exh.artworkIds);
@@ -196,14 +196,14 @@ export function AdminExhibitionsTab({
       {/* 新增／編輯精選策展表單 */}
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#E7E5E4] bg-white p-6 sm:p-7 space-y-6 shadow-xs"
+        className="rounded-2xl border border-[#DDDAD3] bg-white p-6 sm:p-7 space-y-6 shadow-xs"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E7E5E4]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DDDAD3]">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A3412] font-medium">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#C63D2F] font-medium">
               CURATED EXHIBITIONS MANAGER
             </p>
-            <h2 className="font-serif-gallery text-xl font-semibold text-[#1C1917] mt-0.5">
+            <h2 className="font-serif-gallery text-xl font-semibold text-[#0B3D36] mt-0.5">
               {editingId
                 ? `編輯精選策展 (${editingId})`
                 : "新增精選策展（支援純線上或虛實整合實體展）"}
@@ -214,7 +214,7 @@ export function AdminExhibitionsTab({
             <button
               type="button"
               onClick={resetForm}
-              className="rounded-full border border-[#E7E5E4] px-4 py-1.5 text-xs text-[#57534E] hover:text-[#1C1917] cursor-pointer"
+              className="rounded-full border border-[#DDDAD3] px-4 py-1.5 text-xs text-[#5C6360] hover:text-[#0B3D36] cursor-pointer"
             >
               取消編輯，改為新增
             </button>
@@ -226,7 +226,7 @@ export function AdminExhibitionsTab({
           <div className="sm:col-span-2 space-y-1.5">
             <label
               htmlFor="exh-title"
-              className="block font-medium text-[#1C1917]"
+              className="block font-medium text-[#0B3D36]"
             >
               策展標題 *
             </label>
@@ -237,14 +237,14 @@ export function AdminExhibitionsTab({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="例如：冬日墨韻 — 當代紙本與油畫線上特展"
-              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs text-[#0B3D36] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="exh-subtitle"
-              className="block font-medium text-[#1C1917]"
+              className="block font-medium text-[#0B3D36]"
             >
               策展副標題（選填）
             </label>
@@ -254,14 +254,14 @@ export function AdminExhibitionsTab({
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="例如：探索亞洲空間留白與自然光影"
-              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs text-[#0B3D36] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="exh-curator"
-              className="block font-medium text-[#1C1917]"
+              className="block font-medium text-[#0B3D36]"
             >
               策展人／策展團隊
             </label>
@@ -270,14 +270,14 @@ export function AdminExhibitionsTab({
               type="text"
               value={curatorName}
               onChange={(e) => setCuratorName(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs text-[#0B3D36] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-2 space-y-1.5">
             <label
               htmlFor="exh-desc"
-              className="block font-medium text-[#1C1917]"
+              className="block font-medium text-[#0B3D36]"
             >
               策展論述（選填）
             </label>
@@ -287,14 +287,14 @@ export function AdminExhibitionsTab({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="介紹本次策展的空間主題、精選藝術家脈絡與亮點..."
-              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs text-[#1C1917] focus:border-[#1C1917] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3 text-xs text-[#0B3D36] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-2 space-y-1.5">
             <label
               htmlFor="exh-cover"
-              className="block font-medium text-[#1C1917]"
+              className="block font-medium text-[#0B3D36]"
             >
               主視覺圖片網址（可套用快速預設）
             </label>
@@ -303,7 +303,7 @@ export function AdminExhibitionsTab({
               type="url"
               value={coverImageUrl}
               onChange={(e) => setCoverImageUrl(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs font-mono text-[#1C1917]"
+              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs font-mono text-[#0B3D36]"
             />
             <div className="flex flex-wrap gap-2 pt-1">
               {COVER_PRESETS.map((preset) => (
@@ -311,7 +311,7 @@ export function AdminExhibitionsTab({
                   key={preset.label}
                   type="button"
                   onClick={() => setCoverImageUrl(preset.url)}
-                  className="rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-1 text-[11px] text-[#57534E] hover:border-[#1C1917] hover:text-[#1C1917] cursor-pointer"
+                  className="rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-1 text-[11px] text-[#5C6360] hover:border-[#0B3D36] hover:text-[#0B3D36] cursor-pointer"
                 >
                   套用：{preset.label}
                 </button>
@@ -322,10 +322,10 @@ export function AdminExhibitionsTab({
 
         {/* 關聯參展作品勾選 */}
         <div className="space-y-2 text-xs">
-          <p className="font-medium text-[#1C1917]">
+          <p className="font-medium text-[#0B3D36]">
             選擇參展作品（已選 {selectedArtworkIds.length} 件）
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-44 overflow-y-auto rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-44 overflow-y-auto rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3">
             {artworkOptions.map((aw) => {
               const checked = selectedArtworkIds.includes(aw.artwork_id);
               return (
@@ -333,18 +333,18 @@ export function AdminExhibitionsTab({
                   key={aw.artwork_id}
                   className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 cursor-pointer transition-colors ${
                     checked
-                      ? "border-[#9A3412] bg-white text-[#1C1917]"
-                      : "border-transparent hover:bg-white/60 text-[#57534E]"
+                      ? "border-[#C63D2F] bg-white text-[#0B3D36]"
+                      : "border-transparent hover:bg-white/60 text-[#5C6360]"
                   }`}
                 >
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleArtworkSelection(aw.artwork_id)}
-                    className="accent-[#9A3412]"
+                    className="accent-[#C63D2F]"
                   />
                   <span className="truncate">
-                    <span className="font-mono text-[10px] text-[#78716C] mr-1">
+                    <span className="font-mono text-[10px] text-[#5C6360] mr-1">
                       {aw.artwork_id}
                     </span>
                     {aw.title}
@@ -358,13 +358,13 @@ export function AdminExhibitionsTab({
         {/* ===================================================== */}
         {/* 可折疊選填區塊：📍 附加實體展覽資訊（非必填 / Optional） */}
         {/* ===================================================== */}
-        <div className="rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] overflow-hidden">
+        <div className="rounded-2xl border border-[#DDDAD3] bg-[#F7F5EF] overflow-hidden">
           <div className="px-5 py-4 flex items-center justify-between gap-4">
             <div className="space-y-0.5">
-              <p className="text-xs sm:text-sm font-semibold text-[#1C1917]">
+              <p className="text-xs sm:text-sm font-semibold text-[#0B3D36]">
                 📍 附加實體展覽資訊（非必填 / Optional）
               </p>
-              <p className="text-[11px] text-[#57534E]">
+              <p className="text-[11px] text-[#5C6360]">
                 預設為關閉，不填寫即可直接發佈為「線上特展」；開啟後所有實體欄位皆為選填，前台會自動顯示展館資訊卡與 Google Maps 導航。
               </p>
             </div>
@@ -376,7 +376,7 @@ export function AdminExhibitionsTab({
               aria-label="附加實體展覽資訊開關"
               onClick={() => setHasPhysical((prev) => !prev)}
               className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
-                hasPhysical ? "bg-[#9A3412]" : "bg-[#D6D3D1]"
+                hasPhysical ? "bg-[#C63D2F]" : "bg-[#DDDAD3]"
               }`}
             >
               <span
@@ -388,11 +388,11 @@ export function AdminExhibitionsTab({
           </div>
 
           {hasPhysical && (
-            <div className="px-5 pb-5 pt-4 border-t border-[#E7E5E4] bg-white grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="px-5 pb-5 pt-4 border-t border-[#DDDAD3] bg-white grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="space-y-1.5">
                 <label
                   htmlFor="exh-venue-name"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#0B3D36]"
                 >
                   展館或畫廊名稱（選填）
                 </label>
@@ -401,15 +401,15 @@ export function AdminExhibitionsTab({
                   type="text"
                   value={venueName}
                   onChange={(e) => setVenueName(e.target.value)}
-                  placeholder="例如：墨境當代藝廊・松菸一館"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  placeholder="例如：墨白朱青當代藝廊・松菸一館"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="exh-venue-address"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#0B3D36]"
                 >
                   實體展覽地址（選填）
                 </label>
@@ -419,14 +419,14 @@ export function AdminExhibitionsTab({
                   value={venueAddress}
                   onChange={(e) => setVenueAddress(e.target.value)}
                   placeholder="例如：台北市信義區光復南路 133 號 2 樓"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="exh-start-date"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#0B3D36]"
                 >
                   實體展期開始日（選填）
                 </label>
@@ -435,14 +435,14 @@ export function AdminExhibitionsTab({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="exh-end-date"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#0B3D36]"
                 >
                   實體展期結束日（選填）
                 </label>
@@ -451,14 +451,14 @@ export function AdminExhibitionsTab({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="exh-opening-hours"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#0B3D36]"
                 >
                   開放時間（選填）
                 </label>
@@ -468,14 +468,14 @@ export function AdminExhibitionsTab({
                   value={openingHours}
                   onChange={(e) => setOpeningHours(e.target.value)}
                   placeholder="例如：週二至週日 11:00–19:00（週一休館）"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="exh-admission"
-                  className="block font-medium text-[#1C1917]"
+                  className="block font-medium text-[#0B3D36]"
                 >
                   入場資訊／展覽補充說明（選填）
                 </label>
@@ -485,7 +485,7 @@ export function AdminExhibitionsTab({
                   value={admissionInfo}
                   onChange={(e) => setAdmissionInfo(e.target.value)}
                   placeholder="例如：免費參觀 / 預約專人導覽"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs focus:border-[#1C1917] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -496,7 +496,7 @@ export function AdminExhibitionsTab({
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-full bg-[#9A3412] px-7 py-3 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer"
+            className="rounded-full bg-[#C63D2F] px-7 py-3 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-60 transition-colors cursor-pointer"
           >
             {submitting
               ? "儲存發佈中..."
@@ -510,54 +510,54 @@ export function AdminExhibitionsTab({
       </form>
 
       {/* 已建立策展清單 */}
-      <div className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#E7E5E4] flex items-center justify-between">
-          <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+      <div className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#DDDAD3] flex items-center justify-between">
+          <h3 className="font-serif-gallery text-lg font-semibold text-[#0B3D36]">
             現有精選策展清單（共 {exhibitions.length} 檔）
           </h3>
           <a
             href={storefrontUrl("/exhibitions")}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-medium text-[#9A3412] hover:underline"
+            className="text-xs font-medium text-[#C63D2F] hover:underline"
           >
             檢視前台策展總覽 (/exhibitions) ↗
           </a>
         </div>
 
-        <div className="divide-y divide-[#E7E5E4]">
+        <div className="divide-y divide-[#DDDAD3]">
           {exhibitions.map((exh) => {
             const showPhysical = hasDisplayablePhysicalInfo(exh);
             return (
               <div
                 key={exh.exhibition_id}
-                className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#FAF9F6]/60"
+                className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F7F5EF]/60"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                    <span className="font-mono text-[#78716C]">
+                    <span className="font-mono text-[#5C6360]">
                       {exh.exhibition_id}
                     </span>
                     {showPhysical ? (
-                      <span className="rounded-[4px] bg-[#9A3412] px-2 py-0.5 text-[10px] font-medium text-white">
+                      <span className="rounded-[4px] bg-[#C63D2F] px-2 py-0.5 text-[10px] font-medium text-white">
                         📍 實體展同步展出
                       </span>
                     ) : (
-                      <span className="rounded-[4px] bg-[#1C1917] px-2 py-0.5 text-[10px] font-medium text-[#FAF9F6]">
+                      <span className="rounded-[4px] bg-[#0B3D36] px-2 py-0.5 text-[10px] font-medium text-[#F7F5EF]">
                         線上特展
                       </span>
                     )}
-                    <span className="text-[#57534E]">
+                    <span className="text-[#5C6360]">
                       參展 {exh.artworkCount} 件作品
                     </span>
                   </div>
 
-                  <p className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+                  <p className="font-serif-gallery text-base font-semibold text-[#0B3D36]">
                     {exh.title}
                   </p>
 
                   {showPhysical && (
-                    <p className="text-xs text-[#57534E]">
+                    <p className="text-xs text-[#5C6360]">
                       {[
                         exh.venue_name,
                         exh.venue_address,
@@ -578,14 +578,14 @@ export function AdminExhibitionsTab({
                     href={storefrontUrl(`/exhibitions/${exh.exhibition_id}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-[#E7E5E4] bg-white px-3.5 py-1.5 text-xs text-[#1C1917] hover:border-[#1C1917]"
+                    className="rounded-full border border-[#DDDAD3] bg-white px-3.5 py-1.5 text-xs text-[#0B3D36] hover:border-[#0B3D36]"
                   >
                     檢視前台頁 ↗
                   </a>
                   <button
                     type="button"
                     onClick={() => loadForEdit(exh)}
-                    className="rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-1.5 text-xs text-[#1C1917] hover:border-[#9A3412] hover:text-[#9A3412] cursor-pointer"
+                    className="rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-1.5 text-xs text-[#0B3D36] hover:border-[#C63D2F] hover:text-[#C63D2F] cursor-pointer"
                   >
                     編輯
                   </button>

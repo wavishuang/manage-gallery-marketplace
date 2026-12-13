@@ -24,12 +24,12 @@ const ROLE_META: Record<
   ARTIST: {
     label: "認證藝術家",
     shortLabel: "藝術家",
-    badgeClass: "bg-[#9A3412]/10 text-[#9A3412] border-[#9A3412]/25",
+    badgeClass: "bg-[#C63D2F]/10 text-[#C63D2F] border-[#C63D2F]/25",
   },
   GALLERY: {
     label: "簽約畫廊",
     shortLabel: "簽約畫廊",
-    badgeClass: "bg-stone-900 text-[#FAF9F6] border-stone-900",
+    badgeClass: "bg-stone-900 text-[#F7F5EF] border-stone-900",
   },
   COLLECTOR: {
     label: "二級轉售藏家",
@@ -44,7 +44,7 @@ const ROLE_META: Record<
   ADMIN: {
     label: "超級管理員",
     shortLabel: "超級管理員",
-    badgeClass: "bg-[#9A3412] text-[#FAF9F6] border-[#9A3412]",
+    badgeClass: "bg-[#C63D2F] text-[#F7F5EF] border-[#C63D2F]",
   },
   CURATOR: {
     label: "內部策展人",
@@ -484,23 +484,23 @@ export function UsersManagementClient({ initialData }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] pb-20">
+    <div className="min-h-screen bg-[#F7F5EF] text-[#0B3D36] pb-20">
       {/* 頁首區 */}
-      <section className="border-b border-[#E7E5E4] bg-white">
+      <section className="border-b border-[#DDDAD3] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center rounded-full bg-[#9A3412]/10 border border-[#9A3412]/20 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-[#9A3412]">
+              <span className="inline-flex items-center rounded-full bg-[#C63D2F]/10 border border-[#C63D2F]/20 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-[#C63D2F]">
                 人員與權限控管中心
               </span>
-              <span className="text-xs text-[#78716C]">
+              <span className="text-xs text-[#5C6360]">
                 實名認證審核 · 特邀專屬費率 · 團隊角色授權
               </span>
             </div>
-            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#1C1917]">
+            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#0B3D36]">
               人員管理與權限控管中心
             </h1>
-            <p className="text-xs sm:text-sm text-[#57534E] max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5C6360] max-w-2xl leading-relaxed">
               集中管理平台藝術家、簽約畫廊、二級轉售藏家與內部策展／審核團隊。即時核准實名認證並同步作品上架徽章、設定特邀賣家優惠佣金比例，或處置異常停權帳號。
             </p>
           </div>
@@ -513,7 +513,7 @@ export function UsersManagementClient({ initialData }: Props) {
                 setNewStaffPerms(ROLE_DEFAULT_PERMISSIONS.CURATOR);
                 setAddStaffModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#9A3412] px-5 py-2.5 text-xs font-medium text-[#FAF9F6] shadow-xs hover:bg-[#7C2D12] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C63D2F] px-5 py-2.5 text-xs font-medium text-[#F7F5EF] shadow-xs hover:bg-[#A83226] transition-colors cursor-pointer"
             >
               <span>＋ 新增後台人員</span>
             </button>
@@ -558,14 +558,14 @@ export function UsersManagementClient({ initialData }: Props) {
           aria-label="人員與認證關鍵指標"
           className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4"
         >
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C] font-medium">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#5C6360] font-medium">
               總註冊人數
             </p>
-            <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
+            <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#0B3D36]">
               {kpis.totalUsers}
             </p>
-            <p className="text-[11px] text-[#57534E]">
+            <p className="text-[11px] text-[#5C6360]">
               賣家 {sellerCountAll} 位 · 內部團隊 {kpis.staffCount} 位
             </p>
           </div>
@@ -573,52 +573,52 @@ export function UsersManagementClient({ initialData }: Props) {
           <button
             type="button"
             onClick={() => setActiveTab("pending_kyc")}
-            className="text-left rounded-2xl border border-[#E7E5E4] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs hover:border-[#9A3412]/50 transition-colors cursor-pointer"
+            className="text-left rounded-2xl border border-[#DDDAD3] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs hover:border-[#C63D2F]/50 transition-colors cursor-pointer"
           >
             <div className="flex items-center justify-between">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-[#9A3412] font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#C63D2F] font-semibold">
                 待審核 KYC 賣家
               </p>
               {kpis.pendingKycCount > 0 && (
-                <span className="h-2 w-2 rounded-full bg-[#9A3412]" />
+                <span className="h-2 w-2 rounded-full bg-[#C63D2F]" />
               )}
             </div>
-            <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#9A3412]">
+            <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#C63D2F]">
               {kpis.pendingKycCount}
             </p>
-            <p className="text-[11px] text-[#57534E]">
+            <p className="text-[11px] text-[#5C6360]">
               點擊立即前往實名證件審核佇列
             </p>
           </button>
 
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C] font-medium">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#5C6360] font-medium">
               已認證藝術家／畫廊
             </p>
             <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-emerald-800">
               {kpis.verifiedArtistsAndGalleries}
             </p>
-            <p className="text-[11px] text-[#57534E]">
+            <p className="text-[11px] text-[#5C6360]">
               具備原創直售與收款撥付資格
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs">
-            <p className="text-[11px] uppercase tracking-[0.14em] text-[#78716C] font-medium">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 sm:p-5 space-y-1.5 shadow-2xs">
+            <p className="text-[11px] uppercase tracking-[0.14em] text-[#5C6360] font-medium">
               特邀優惠費率人數
             </p>
-            <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
+            <p className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#0B3D36]">
               {kpis.customCommissionCount}
             </p>
-            <p className="text-[11px] text-[#57534E]">
+            <p className="text-[11px] text-[#5C6360]">
               系統標準：一級 30%／二級 15%
             </p>
           </div>
         </section>
 
         {/* 2. 多頁籤切換與搜尋篩選列 */}
-        <section className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden shadow-2xs">
-          <div className="border-b border-[#E7E5E4] px-4 sm:px-6 pt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <section className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden shadow-2xs">
+          <div className="border-b border-[#DDDAD3] px-4 sm:px-6 pt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             {/* 三大主頁籤 */}
             <div
               role="tablist"
@@ -632,15 +632,15 @@ export function UsersManagementClient({ initialData }: Props) {
                 onClick={() => setActiveTab("pending_kyc")}
                 className={`inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === "pending_kyc"
-                    ? "border-[#9A3412] text-[#9A3412]"
-                    : "border-transparent text-[#57534E] hover:text-[#1C1917]"
+                    ? "border-[#C63D2F] text-[#C63D2F]"
+                    : "border-transparent text-[#5C6360] hover:text-[#0B3D36]"
                 }`}
               >
                 <span>待審核 KYC 申請</span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                     pendingKycUsers.length > 0
-                      ? "bg-[#9A3412] text-white"
+                      ? "bg-[#C63D2F] text-white"
                       : "bg-stone-100 text-stone-600"
                   }`}
                 >
@@ -655,8 +655,8 @@ export function UsersManagementClient({ initialData }: Props) {
                 onClick={() => setActiveTab("sellers")}
                 className={`inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === "sellers"
-                    ? "border-[#9A3412] text-[#9A3412]"
-                    : "border-transparent text-[#57534E] hover:text-[#1C1917]"
+                    ? "border-[#C63D2F] text-[#C63D2F]"
+                    : "border-transparent text-[#5C6360] hover:text-[#0B3D36]"
                 }`}
               >
                 <span>全部賣家（藝術家／畫廊／藏家）</span>
@@ -672,8 +672,8 @@ export function UsersManagementClient({ initialData }: Props) {
                 onClick={() => setActiveTab("staff")}
                 className={`inline-flex items-center gap-2 border-b-2 px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === "staff"
-                    ? "border-[#9A3412] text-[#9A3412]"
-                    : "border-transparent text-[#57534E] hover:text-[#1C1917]"
+                    ? "border-[#C63D2F] text-[#C63D2F]"
+                    : "border-transparent text-[#5C6360] hover:text-[#0B3D36]"
                 }`}
               >
                 <span>平台管理員／策展團隊</span>
@@ -690,14 +690,14 @@ export function UsersManagementClient({ initialData }: Props) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="搜尋姓名、帳號 ID、Email 或地區..."
-                className="w-full rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-4 py-1.5 text-xs text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                className="w-full rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-4 py-1.5 text-xs text-[#0B3D36] placeholder:text-[#5C6360] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           {/* 賣家子篩選列 */}
           {activeTab === "sellers" && (
-            <div className="border-b border-[#E7E5E4] bg-[#FAF9F6]/70 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="border-b border-[#DDDAD3] bg-[#F7F5EF]/70 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 {(
                   [
@@ -714,8 +714,8 @@ export function UsersManagementClient({ initialData }: Props) {
                     onClick={() => setSellerSubFilter(pill.key)}
                     className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                       sellerSubFilter === pill.key
-                        ? "bg-[#1C1917] text-[#FAF9F6]"
-                        : "bg-white border border-[#E7E5E4] text-[#57534E] hover:border-[#1C1917]"
+                        ? "bg-[#0B3D36] text-[#F7F5EF]"
+                        : "bg-white border border-[#DDDAD3] text-[#5C6360] hover:border-[#0B3D36]"
                     }`}
                   >
                     {pill.label}
@@ -724,14 +724,14 @@ export function UsersManagementClient({ initialData }: Props) {
               </div>
 
               <div className="flex items-center gap-2 text-xs">
-                <label htmlFor="kyc-filter-select" className="text-[#78716C]">
+                <label htmlFor="kyc-filter-select" className="text-[#5C6360]">
                   KYC 狀態：
                 </label>
                 <select
                   id="kyc-filter-select"
                   value={kycFilter}
                   onChange={(e) => setKycFilter(e.target.value)}
-                  className="rounded-lg border border-[#E7E5E4] bg-white px-2.5 py-1 text-xs text-[#1C1917] focus:border-[#9A3412] focus:outline-none"
+                  className="rounded-lg border border-[#DDDAD3] bg-white px-2.5 py-1 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:outline-none"
                 >
                   <option value="ALL">全部狀態</option>
                   <option value="VERIFIED">已實名認證</option>
@@ -746,12 +746,12 @@ export function UsersManagementClient({ initialData }: Props) {
           {/* 3. 人員清單表格（桌面）＋ 響應式卡片（行動） */}
           {filteredUsers.length === 0 ? (
             <div className="px-6 py-16 text-center space-y-2">
-              <p className="font-serif-gallery text-base font-medium text-[#1C1917]">
+              <p className="font-serif-gallery text-base font-medium text-[#0B3D36]">
                 {activeTab === "pending_kyc"
                   ? "目前沒有待審核的 KYC 實名申請"
                   : "找不到符合篩選條件的人員帳號"}
               </p>
-              <p className="text-xs text-[#78716C]">
+              <p className="text-xs text-[#5C6360]">
                 {activeTab === "pending_kyc"
                   ? "所有賣家實名資料皆已完成審核，您可切換至「全部賣家」檢視歷史紀錄或調整專屬費率。"
                   : "請嘗試清除搜尋關鍵字或切換其他身分篩選條件。"}
@@ -763,7 +763,7 @@ export function UsersManagementClient({ initialData }: Props) {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E7E5E4] bg-[#FAF9F6] text-[11px] uppercase tracking-wider text-[#78716C]">
+                    <tr className="border-b border-[#DDDAD3] bg-[#F7F5EF] text-[11px] uppercase tracking-wider text-[#5C6360]">
                       <th className="py-3 px-5 font-medium">人員與聯絡資訊</th>
                       <th className="py-3 px-4 font-medium">角色身分</th>
                       <th className="py-3 px-4 font-medium">
@@ -780,7 +780,7 @@ export function UsersManagementClient({ initialData }: Props) {
                       <th className="py-3 px-5 font-medium text-right">管理操作</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E5E4] text-xs">
+                  <tbody className="divide-y divide-[#DDDAD3] text-xs">
                     {filteredUsers.map((user) => {
                       const roleInfo = ROLE_META[user.role];
                       const kycInfo = KYC_META[user.kycStatus];
@@ -789,7 +789,7 @@ export function UsersManagementClient({ initialData }: Props) {
                       return (
                         <tr
                           key={user.userId}
-                          className={`hover:bg-[#FAF9F6]/80 transition-colors ${
+                          className={`hover:bg-[#F7F5EF]/80 transition-colors ${
                             user.accountStatus === "SUSPENDED"
                               ? "bg-rose-50/40"
                               : ""
@@ -798,7 +798,7 @@ export function UsersManagementClient({ initialData }: Props) {
                           <td className="py-3.5 px-5">
                             <div className="space-y-0.5">
                               <div className="flex items-center gap-2">
-                                <span className="font-semibold text-[#1C1917]">
+                                <span className="font-semibold text-[#0B3D36]">
                                   {user.displayName}
                                 </span>
                                 {user.accountStatus === "SUSPENDED" && (
@@ -807,11 +807,11 @@ export function UsersManagementClient({ initialData }: Props) {
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-[#78716C] font-mono">
+                              <p className="text-[11px] text-[#5C6360] font-mono">
                                 {user.email} · {user.userId}
                               </p>
                               {user.location && (
-                                <p className="text-[11px] text-[#78716C]">
+                                <p className="text-[11px] text-[#5C6360]">
                                   📍 {user.location}
                                 </p>
                               )}
@@ -830,12 +830,12 @@ export function UsersManagementClient({ initialData }: Props) {
                             {activeTab === "staff" ? (
                               <div className="flex flex-wrap gap-1 max-w-xs">
                                 {user.staffPermissions.length === 0 ? (
-                                  <span className="text-[#78716C]">僅檢視權限</span>
+                                  <span className="text-[#5C6360]">僅檢視權限</span>
                                 ) : (
                                   user.staffPermissions.map((code) => (
                                     <span
                                       key={code}
-                                      className="rounded border border-[#E7E5E4] bg-[#FAF9F6] px-2 py-0.5 text-[10px] text-[#57534E]"
+                                      className="rounded border border-[#DDDAD3] bg-[#F7F5EF] px-2 py-0.5 text-[10px] text-[#5C6360]"
                                     >
                                       {getPermissionLabel(code)}
                                     </span>
@@ -850,7 +850,7 @@ export function UsersManagementClient({ initialData }: Props) {
                                   {kycInfo.label}
                                 </span>
                                 {user.payoutBankName && (
-                                  <p className="text-[10px] text-[#78716C]">
+                                  <p className="text-[10px] text-[#5C6360]">
                                     收款帳戶：{user.payoutBankCode}{" "}
                                     {user.payoutAccountMask}
                                   </p>
@@ -864,7 +864,7 @@ export function UsersManagementClient({ initialData }: Props) {
                               <td className="py-3.5 px-4">
                                 {user.customCommissionRate !== null ? (
                                   <div className="space-y-0.5">
-                                    <span className="inline-flex items-center rounded-full bg-[#9A3412]/10 border border-[#9A3412]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#9A3412]">
+                                    <span className="inline-flex items-center rounded-full bg-[#C63D2F]/10 border border-[#C63D2F]/25 px-2.5 py-0.5 text-[11px] font-semibold text-[#C63D2F]">
                                       特邀{" "}
                                       {(
                                         user.customCommissionRate * 100
@@ -872,13 +872,13 @@ export function UsersManagementClient({ initialData }: Props) {
                                       %
                                     </span>
                                     {user.commissionValidUntil && (
-                                      <p className="text-[10px] text-[#78716C]">
+                                      <p className="text-[10px] text-[#5C6360]">
                                         至 {formatDateZh(user.commissionValidUntil)}
                                       </p>
                                     )}
                                   </div>
                                 ) : (
-                                  <span className="text-[11px] text-[#78716C]">
+                                  <span className="text-[11px] text-[#5C6360]">
                                     {user.role === "COLLECTOR"
                                       ? "系統標準 15%"
                                       : user.role === "BUYER"
@@ -889,10 +889,10 @@ export function UsersManagementClient({ initialData }: Props) {
                               </td>
 
                               <td className="py-3.5 px-4 text-right font-mono">
-                                <p className="font-semibold text-[#1C1917]">
+                                <p className="font-semibold text-[#0B3D36]">
                                   {user.artworkCount} 件作品
                                 </p>
-                                <p className="text-[11px] text-[#57534E]">
+                                <p className="text-[11px] text-[#5C6360]">
                                   成交 {formatNTD(user.cumulativeGmv)}
                                 </p>
                               </td>
@@ -920,7 +920,7 @@ export function UsersManagementClient({ initialData }: Props) {
                               <button
                                 type="button"
                                 onClick={() => openUserDrawer(user)}
-                                className="rounded-full border border-[#1C1917] bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF9F6] transition-colors cursor-pointer whitespace-nowrap"
+                                className="rounded-full border border-[#0B3D36] bg-white px-3.5 py-1.5 text-[11px] font-medium text-[#0B3D36] hover:bg-[#0B3D36] hover:text-[#F7F5EF] transition-colors cursor-pointer whitespace-nowrap"
                               >
                                 詳情與操作
                               </button>
@@ -934,7 +934,7 @@ export function UsersManagementClient({ initialData }: Props) {
               </div>
 
               {/* 行動版卡片清單 */}
-              <div className="md:hidden divide-y divide-[#E7E5E4]">
+              <div className="md:hidden divide-y divide-[#DDDAD3]">
                 {filteredUsers.map((user) => {
                   const roleInfo = ROLE_META[user.role];
                   const kycInfo = KYC_META[user.kycStatus];
@@ -951,10 +951,10 @@ export function UsersManagementClient({ initialData }: Props) {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="font-semibold text-sm text-[#1C1917] truncate">
+                          <h3 className="font-semibold text-sm text-[#0B3D36] truncate">
                             {user.displayName}
                           </h3>
-                          <p className="text-[11px] font-mono text-[#78716C] truncate">
+                          <p className="text-[11px] font-mono text-[#5C6360] truncate">
                             {user.email}
                           </p>
                         </div>
@@ -979,16 +979,16 @@ export function UsersManagementClient({ initialData }: Props) {
                           </span>
                         )}
                         {user.customCommissionRate !== null && (
-                          <span className="rounded-full bg-[#9A3412]/10 border border-[#9A3412]/25 px-2 py-0.5 text-[10px] font-semibold text-[#9A3412]">
+                          <span className="rounded-full bg-[#C63D2F]/10 border border-[#C63D2F]/25 px-2 py-0.5 text-[10px] font-semibold text-[#C63D2F]">
                             特邀費率 {(user.customCommissionRate * 100).toFixed(1)}%
                           </span>
                         )}
                       </div>
 
                       {!isStaff(user.role) ? (
-                        <div className="flex items-center justify-between text-xs text-[#57534E] bg-[#FAF9F6] rounded-xl px-3 py-2">
+                        <div className="flex items-center justify-between text-xs text-[#5C6360] bg-[#F7F5EF] rounded-xl px-3 py-2">
                           <span>上架作品：{user.artworkCount} 件</span>
-                          <span className="font-mono font-medium text-[#1C1917]">
+                          <span className="font-mono font-medium text-[#0B3D36]">
                             成交 {formatNTD(user.cumulativeGmv)}
                           </span>
                         </div>
@@ -997,7 +997,7 @@ export function UsersManagementClient({ initialData }: Props) {
                           {user.staffPermissions.map((code) => (
                             <span
                               key={code}
-                              className="rounded border border-[#E7E5E4] bg-[#FAF9F6] px-2 py-0.5 text-[10px] text-[#57534E]"
+                              className="rounded border border-[#DDDAD3] bg-[#F7F5EF] px-2 py-0.5 text-[10px] text-[#5C6360]"
                             >
                               {getPermissionLabel(code)}
                             </span>
@@ -1024,7 +1024,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         <button
                           type="button"
                           onClick={() => openUserDrawer(user)}
-                          className="flex-1 rounded-full border border-[#1C1917] py-2 text-xs font-medium text-[#1C1917] cursor-pointer"
+                          className="flex-1 rounded-full border border-[#0B3D36] py-2 text-xs font-medium text-[#0B3D36] cursor-pointer"
                         >
                           檢視詳情與操作
                         </button>
@@ -1046,15 +1046,15 @@ export function UsersManagementClient({ initialData }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="人員詳情與操作抽屜"
-          className="fixed inset-0 z-50 flex justify-end bg-[#1C1917]/50 backdrop-blur-[1px]"
+          className="fixed inset-0 z-50 flex justify-end bg-[#0B3D36]/50 backdrop-blur-[1px]"
           onClick={() => setSelectedUserId(null)}
         >
           <div
-            className="relative h-full w-full max-w-xl bg-[#FAF9F6] shadow-2xl border-l border-[#E7E5E4] flex flex-col overflow-hidden"
+            className="relative h-full w-full max-w-xl bg-[#F7F5EF] shadow-2xl border-l border-[#DDDAD3] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 抽屜頂部標題列 */}
-            <div className="bg-[#1C1917] text-[#FAF9F6] px-5 py-4 flex items-start justify-between gap-3 shrink-0">
+            <div className="bg-[#0B3D36] text-[#F7F5EF] px-5 py-4 flex items-start justify-between gap-3 shrink-0">
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
@@ -1095,8 +1095,8 @@ export function UsersManagementClient({ initialData }: Props) {
             {/* 抽屜主體滾動區 */}
             <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
               {/* 快速一鍵操作列 */}
-              <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 space-y-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#78716C]">
+              <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 space-y-3">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C6360]">
                   管理員快速操作
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -1126,7 +1126,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         onClick={() =>
                           setShowCommissionEditor((prev) => !prev)
                         }
-                        className="rounded-full border border-[#9A3412] bg-[#9A3412]/10 px-4 py-2 text-xs font-medium text-[#9A3412] hover:bg-[#9A3412] hover:text-white transition-colors cursor-pointer"
+                        className="rounded-full border border-[#C63D2F] bg-[#C63D2F]/10 px-4 py-2 text-xs font-medium text-[#C63D2F] hover:bg-[#C63D2F] hover:text-white transition-colors cursor-pointer"
                       >
                         ⚙️ 設定專屬佣金費率
                       </button>
@@ -1152,7 +1152,7 @@ export function UsersManagementClient({ initialData }: Props) {
                     }}
                     className={`rounded-full px-4 py-2 text-xs font-medium transition-colors cursor-pointer disabled:opacity-45 ${
                       selectedUser.accountStatus === "SUSPENDED"
-                        ? "bg-[#1C1917] text-[#FAF9F6] hover:bg-stone-800"
+                        ? "bg-[#0B3D36] text-[#F7F5EF] hover:bg-stone-800"
                         : "border border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-700 hover:text-white"
                     }`}
                   >
@@ -1167,18 +1167,18 @@ export function UsersManagementClient({ initialData }: Props) {
               {!isStaff(selectedUser.role) &&
                 (showCommissionEditor ||
                   selectedUser.customCommissionRate !== null) && (
-                  <div className="rounded-2xl border border-[#9A3412]/30 bg-white p-4 space-y-3.5">
+                  <div className="rounded-2xl border border-[#C63D2F]/30 bg-white p-4 space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <h3 className="font-semibold text-sm text-[#1C1917]">
+                        <h3 className="font-semibold text-sm text-[#0B3D36]">
                           ⚙️ 特邀藝術家／畫廊專屬佣金費率
                         </h3>
-                        <p className="text-[11px] text-[#78716C] mt-0.5">
+                        <p className="text-[11px] text-[#5C6360] mt-0.5">
                           系統預設費率：一級直售 30% ／ 二級轉售 15%
                         </p>
                       </div>
                       {selectedUser.customCommissionRate !== null && (
-                        <span className="rounded-full bg-[#9A3412] px-3 py-1 text-[11px] font-semibold text-white">
+                        <span className="rounded-full bg-[#C63D2F] px-3 py-1 text-[11px] font-semibold text-white">
                           目前套用{" "}
                           {(selectedUser.customCommissionRate * 100).toFixed(1)}%
                         </span>
@@ -1186,7 +1186,7 @@ export function UsersManagementClient({ initialData }: Props) {
                     </div>
 
                     {showCommissionEditor && (
-                      <div className="space-y-3 pt-2 border-t border-[#E7E5E4]">
+                      <div className="space-y-3 pt-2 border-t border-[#DDDAD3]">
                         <div className="flex flex-wrap gap-1.5">
                           {COMMISSION_PRESETS.map((preset) => (
                             <button
@@ -1196,7 +1196,7 @@ export function UsersManagementClient({ initialData }: Props) {
                                 setCommissionPercentDraft(preset.percent);
                                 setCommissionNoteDraft(preset.note);
                               }}
-                              className="rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1 text-[11px] text-[#57534E] hover:border-[#9A3412] hover:text-[#9A3412] cursor-pointer"
+                              className="rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-2.5 py-1 text-[11px] text-[#5C6360] hover:border-[#C63D2F] hover:text-[#C63D2F] cursor-pointer"
                             >
                               {preset.label}
                             </button>
@@ -1207,7 +1207,7 @@ export function UsersManagementClient({ initialData }: Props) {
                           <div className="space-y-1">
                             <label
                               htmlFor="commission-rate-input"
-                              className="block font-medium text-[#1C1917]"
+                              className="block font-medium text-[#0B3D36]"
                             >
                               專屬抽成比例（%）
                             </label>
@@ -1221,14 +1221,14 @@ export function UsersManagementClient({ initialData }: Props) {
                               onChange={(e) =>
                                 setCommissionPercentDraft(e.target.value)
                               }
-                              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 font-mono text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 font-mono text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                             />
                           </div>
 
                           <div className="space-y-1">
                             <label
                               htmlFor="commission-until-input"
-                              className="block font-medium text-[#1C1917]"
+                              className="block font-medium text-[#0B3D36]"
                             >
                               優惠到期日（選填）
                             </label>
@@ -1239,7 +1239,7 @@ export function UsersManagementClient({ initialData }: Props) {
                               onChange={(e) =>
                                 setCommissionValidUntilDraft(e.target.value)
                               }
-                              className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                              className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                             />
                           </div>
                         </div>
@@ -1247,7 +1247,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         <div className="space-y-1">
                           <label
                             htmlFor="commission-note-input"
-                            className="block font-medium text-[#1C1917]"
+                            className="block font-medium text-[#0B3D36]"
                           >
                             費率備註說明
                           </label>
@@ -1259,7 +1259,7 @@ export function UsersManagementClient({ initialData }: Props) {
                               setCommissionNoteDraft(e.target.value)
                             }
                             placeholder="例如：特邀藝術家前 6 個月優惠費率 15%"
-                            className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                            className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                           />
                         </div>
 
@@ -1268,7 +1268,7 @@ export function UsersManagementClient({ initialData }: Props) {
                             type="button"
                             disabled={busyId === selectedUser.userId}
                             onClick={handleSaveCommission}
-                            className="rounded-full bg-[#9A3412] px-4 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-50 cursor-pointer"
+                            className="rounded-full bg-[#C63D2F] px-4 py-2 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-50 cursor-pointer"
                           >
                             儲存專屬費率
                           </button>
@@ -1277,7 +1277,7 @@ export function UsersManagementClient({ initialData }: Props) {
                               type="button"
                               disabled={busyId === selectedUser.userId}
                               onClick={handleResetCommission}
-                              className="rounded-full border border-[#E7E5E4] bg-white px-3.5 py-2 text-xs font-medium text-[#57534E] hover:border-[#1C1917] cursor-pointer"
+                              className="rounded-full border border-[#DDDAD3] bg-white px-3.5 py-2 text-xs font-medium text-[#5C6360] hover:border-[#0B3D36] cursor-pointer"
                             >
                               恢復系統標準費率
                             </button>
@@ -1287,7 +1287,7 @@ export function UsersManagementClient({ initialData }: Props) {
                     )}
 
                     {!showCommissionEditor && selectedUser.commissionNote && (
-                      <p className="text-[11px] text-[#57534E]">
+                      <p className="text-[11px] text-[#5C6360]">
                         備註：{selectedUser.commissionNote}
                         {selectedUser.commissionValidUntil
                           ? `（有效至 ${formatDateZh(
@@ -1301,9 +1301,9 @@ export function UsersManagementClient({ initialData }: Props) {
 
               {/* KYC 實名資料與收款帳戶卡（非內部團隊） */}
               {!isStaff(selectedUser.role) && (
-                <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 space-y-3.5">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#E7E5E4] pb-2.5">
-                    <h3 className="font-semibold text-sm text-[#1C1917]">
+                <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 space-y-3.5">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#DDDAD3] pb-2.5">
+                    <h3 className="font-semibold text-sm text-[#0B3D36]">
                       實名認證（KYC）與收款帳戶狀態
                     </h3>
                     <span
@@ -1317,32 +1317,32 @@ export function UsersManagementClient({ initialData }: Props) {
 
                   <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
-                      <dt className="text-[11px] text-[#78716C]">聯絡電話／地區</dt>
-                      <dd className="font-medium text-[#1C1917] mt-0.5">
+                      <dt className="text-[11px] text-[#5C6360]">聯絡電話／地區</dt>
+                      <dd className="font-medium text-[#0B3D36] mt-0.5">
                         {selectedUser.phone || "未提供"}{" "}
                         {selectedUser.location ? `· ${selectedUser.location}` : ""}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] text-[#78716C]">實名證件參考號</dt>
-                      <dd className="font-mono text-[#1C1917] mt-0.5">
+                      <dt className="text-[11px] text-[#5C6360]">實名證件參考號</dt>
+                      <dd className="font-mono text-[#0B3D36] mt-0.5">
                         {selectedUser.kycDocumentRef || "尚未上傳實名證件"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] text-[#78716C]">綁定收款銀行</dt>
-                      <dd className="font-medium text-[#1C1917] mt-0.5">
+                      <dt className="text-[11px] text-[#5C6360]">綁定收款銀行</dt>
+                      <dd className="font-medium text-[#0B3D36] mt-0.5">
                         {selectedUser.payoutBankName
                           ? `${selectedUser.payoutBankCode ?? ""} ${selectedUser.payoutBankName}`
                           : "尚未綁定收款帳戶"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] text-[#78716C]">
+                      <dt className="text-[11px] text-[#5C6360]">
                         收款帳號與驗證狀態
                       </dt>
                       <dd className="mt-0.5 flex items-center gap-2">
-                        <span className="font-mono text-[#1C1917]">
+                        <span className="font-mono text-[#0B3D36]">
                           {selectedUser.payoutAccountMask || "—"}
                         </span>
                         <span
@@ -1360,10 +1360,10 @@ export function UsersManagementClient({ initialData }: Props) {
                     </div>
                   </dl>
 
-                  <div className="space-y-1.5 pt-2 border-t border-[#E7E5E4]">
+                  <div className="space-y-1.5 pt-2 border-t border-[#DDDAD3]">
                     <label
                       htmlFor="kyc-review-note"
-                      className="block text-[11px] font-medium text-[#57534E]"
+                      className="block text-[11px] font-medium text-[#5C6360]"
                     >
                       KYC 審核備註／駁回補件原因
                     </label>
@@ -1373,7 +1373,7 @@ export function UsersManagementClient({ initialData }: Props) {
                       value={kycNoteDraft}
                       onChange={(e) => setKycNoteDraft(e.target.value)}
                       placeholder="例如：證件影像清晰、帳戶戶名相符；或請補傳存摺封面"
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                     />
                     <div className="flex flex-wrap gap-2 pt-1">
                       <button
@@ -1416,7 +1416,7 @@ export function UsersManagementClient({ initialData }: Props) {
                               kycNote: kycNoteDraft.trim() || "退回待審核狀態重新檢核",
                             })
                           }
-                          className="rounded-full border border-[#E7E5E4] bg-white px-3 py-1.5 text-[11px] text-[#57534E] hover:border-[#1C1917] cursor-pointer"
+                          className="rounded-full border border-[#DDDAD3] bg-white px-3 py-1.5 text-[11px] text-[#5C6360] hover:border-[#0B3D36] cursor-pointer"
                         >
                           重設為待審核
                         </button>
@@ -1428,15 +1428,15 @@ export function UsersManagementClient({ initialData }: Props) {
 
               {/* 內部團隊角色與細粒度權限管理（僅限 Staff） */}
               {isStaff(selectedUser.role) && (
-                <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 space-y-4">
-                  <h3 className="font-semibold text-sm text-[#1C1917] border-b border-[#E7E5E4] pb-2.5">
+                <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 space-y-4">
+                  <h3 className="font-semibold text-sm text-[#0B3D36] border-b border-[#DDDAD3] pb-2.5">
                     內部團隊角色與模組權限控管
                   </h3>
 
                   <div className="space-y-1.5">
                     <label
                       htmlFor="staff-role-select"
-                      className="block font-medium text-[#1C1917]"
+                      className="block font-medium text-[#0B3D36]"
                     >
                       後台角色階層
                     </label>
@@ -1451,7 +1451,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         setStaffRoleDraft(nextR);
                         setStaffPermsDraft(ROLE_DEFAULT_PERMISSIONS[nextR]);
                       }}
-                      className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                     >
                       <option value="ADMIN">超級管理員</option>
                       <option value="CURATOR">內部策展人</option>
@@ -1460,7 +1460,7 @@ export function UsersManagementClient({ initialData }: Props) {
                   </div>
 
                   <div className="space-y-2">
-                    <p className="font-medium text-[#1C1917]">細粒度操作權限</p>
+                    <p className="font-medium text-[#0B3D36]">細粒度操作權限</p>
                     <div className="space-y-2">
                       {STAFF_PERMISSION_OPTIONS.map((opt) => {
                         const checked = staffPermsDraft.includes(opt.code);
@@ -1469,8 +1469,8 @@ export function UsersManagementClient({ initialData }: Props) {
                             key={opt.code}
                             className={`flex items-start gap-2.5 rounded-xl border p-3 cursor-pointer transition-colors ${
                               checked
-                                ? "border-[#9A3412]/40 bg-[#9A3412]/5"
-                                : "border-[#E7E5E4] bg-[#FAF9F6]"
+                                ? "border-[#C63D2F]/40 bg-[#C63D2F]/5"
+                                : "border-[#DDDAD3] bg-[#F7F5EF]"
                             }`}
                           >
                             <input
@@ -1483,13 +1483,13 @@ export function UsersManagementClient({ initialData }: Props) {
                                   opt.code
                                 )
                               }
-                              className="mt-0.5 accent-[#9A3412]"
+                              className="mt-0.5 accent-[#C63D2F]"
                             />
                             <div>
-                              <p className="font-medium text-[#1C1917]">
+                              <p className="font-medium text-[#0B3D36]">
                                 {opt.label}
                               </p>
-                              <p className="text-[11px] text-[#78716C]">
+                              <p className="text-[11px] text-[#5C6360]">
                                 {opt.desc}
                               </p>
                             </div>
@@ -1499,7 +1499,7 @@ export function UsersManagementClient({ initialData }: Props) {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E7E5E4]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DDDAD3]">
                     <button
                       type="button"
                       disabled={busyId === selectedUser.userId}
@@ -1509,7 +1509,7 @@ export function UsersManagementClient({ initialData }: Props) {
                           staffPermissions: staffPermsDraft,
                         })
                       }
-                      className="rounded-full bg-[#1C1917] px-4 py-2 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] disabled:opacity-50 cursor-pointer"
+                      className="rounded-full bg-[#0B3D36] px-4 py-2 text-xs font-medium text-[#F7F5EF] hover:bg-[#C63D2F] disabled:opacity-50 cursor-pointer"
                     >
                       儲存角色與權限
                     </button>
@@ -1529,10 +1529,10 @@ export function UsersManagementClient({ initialData }: Props) {
               )}
 
               {/* 停權風控理由欄位 */}
-              <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 space-y-2.5">
+              <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 space-y-2.5">
                 <label
                   htmlFor="suspension-reason-input"
-                  className="block font-semibold text-xs text-[#1C1917]"
+                  className="block font-semibold text-xs text-[#0B3D36]"
                 >
                   帳號風控備註／停權原因
                 </label>
@@ -1542,29 +1542,29 @@ export function UsersManagementClient({ initialData }: Props) {
                   value={suspensionReasonDraft}
                   onChange={(e) => setSuspensionReasonDraft(e.target.value)}
                   placeholder="若需停權此帳號，可先填寫原因（例如：重複申報異常匯款／作品真偽爭議）"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                 />
               </div>
 
               {/* 歷史上架作品與交易紀錄（非內部團隊） */}
               {!isStaff(selectedUser.role) && (
-                <div className="rounded-2xl border border-[#E7E5E4] bg-white p-4 space-y-4">
-                  <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-2.5">
-                    <h3 className="font-semibold text-sm text-[#1C1917]">
+                <div className="rounded-2xl border border-[#DDDAD3] bg-white p-4 space-y-4">
+                  <div className="flex items-center justify-between border-b border-[#DDDAD3] pb-2.5">
+                    <h3 className="font-semibold text-sm text-[#0B3D36]">
                       歷史上架作品與交易紀錄
                     </h3>
-                    <span className="font-mono text-[11px] text-[#9A3412] font-semibold">
+                    <span className="font-mono text-[11px] text-[#C63D2F] font-semibold">
                       累積成交 {formatNTD(selectedUser.cumulativeGmv)}
                     </span>
                   </div>
 
                   {/* 上架作品清單 */}
                   <div className="space-y-2">
-                    <p className="text-[11px] font-medium text-[#78716C]">
+                    <p className="text-[11px] font-medium text-[#5C6360]">
                       上架作品紀錄（{selectedUser.listings.length} 筆）
                     </p>
                     {selectedUser.listings.length === 0 ? (
-                      <p className="text-[11px] text-[#A8A29E] italic">
+                      <p className="text-[11px] text-[#5C6360] italic">
                         尚無作品上架紀錄
                       </p>
                     ) : (
@@ -1572,7 +1572,7 @@ export function UsersManagementClient({ initialData }: Props) {
                         {selectedUser.listings.slice(0, 6).map((lst) => (
                           <div
                             key={lst.listingId}
-                            className="flex items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-2.5"
+                            className="flex items-center justify-between gap-3 rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-2.5"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
                               <div className="h-10 w-10 rounded-lg bg-stone-200 overflow-hidden shrink-0">
@@ -1586,15 +1586,15 @@ export function UsersManagementClient({ initialData }: Props) {
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <p className="font-medium text-[#1C1917] truncate">
+                                <p className="font-medium text-[#0B3D36] truncate">
                                   {lst.artworkTitle}
                                 </p>
-                                <p className="text-[10px] font-mono text-[#78716C]">
+                                <p className="text-[10px] font-mono text-[#5C6360]">
                                   {lst.artworkId} · {lst.status}
                                 </p>
                               </div>
                             </div>
-                            <span className="font-mono font-semibold text-[#1C1917] shrink-0">
+                            <span className="font-mono font-semibold text-[#0B3D36] shrink-0">
                               {formatNTD(lst.price)}
                             </span>
                           </div>
@@ -1604,12 +1604,12 @@ export function UsersManagementClient({ initialData }: Props) {
                   </div>
 
                   {/* 訂單交易清單 */}
-                  <div className="space-y-2 pt-2 border-t border-[#E7E5E4]">
-                    <p className="text-[11px] font-medium text-[#78716C]">
+                  <div className="space-y-2 pt-2 border-t border-[#DDDAD3]">
+                    <p className="text-[11px] font-medium text-[#5C6360]">
                       託管交易訂單紀錄（{selectedUser.orders.length} 筆）
                     </p>
                     {selectedUser.orders.length === 0 ? (
-                      <p className="text-[11px] text-[#A8A29E] italic">
+                      <p className="text-[11px] text-[#5C6360] italic">
                         尚無平台託管訂單紀錄
                       </p>
                     ) : (
@@ -1617,18 +1617,18 @@ export function UsersManagementClient({ initialData }: Props) {
                         {selectedUser.orders.slice(0, 6).map((ord) => (
                           <div
                             key={`${ord.orderId}-${ord.roleInOrder}`}
-                            className="flex items-center justify-between gap-3 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3 py-2"
+                            className="flex items-center justify-between gap-3 rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3 py-2"
                           >
                             <div className="min-w-0">
-                              <p className="font-medium text-[#1C1917] truncate">
+                              <p className="font-medium text-[#0B3D36] truncate">
                                 {ord.artworkTitle}
                               </p>
-                              <p className="text-[10px] font-mono text-[#78716C]">
+                              <p className="text-[10px] font-mono text-[#5C6360]">
                                 {ord.orderId} · {ord.status} ·{" "}
                                 {formatDateZh(ord.createdAt)}
                               </p>
                             </div>
-                            <span className="font-mono font-semibold text-[#9A3412] shrink-0">
+                            <span className="font-mono font-semibold text-[#C63D2F] shrink-0">
                               {formatNTD(ord.totalAmount)}
                             </span>
                           </div>
@@ -1651,14 +1651,14 @@ export function UsersManagementClient({ initialData }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="新增後台管理與策展人員"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/60 backdrop-blur-[2px] p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B3D36]/60 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => setAddStaffModalOpen(false)}
         >
           <div
-            className="w-full max-w-lg rounded-2xl border border-[#E7E5E4] bg-[#FAF9F6] shadow-2xl overflow-hidden my-6"
+            className="w-full max-w-lg rounded-2xl border border-[#DDDAD3] bg-[#F7F5EF] shadow-2xl overflow-hidden my-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#1C1917] text-[#FAF9F6] px-5 py-4 flex items-center justify-between">
+            <div className="bg-[#0B3D36] text-[#F7F5EF] px-5 py-4 flex items-center justify-between">
               <div>
                 <p className="text-[10px] tracking-[0.2em] text-stone-400">
                   超級管理員團隊邀請
@@ -1681,7 +1681,7 @@ export function UsersManagementClient({ initialData }: Props) {
                 <div className="sm:col-span-2 space-y-1">
                   <label
                     htmlFor="new-staff-name"
-                    className="block font-medium text-[#1C1917]"
+                    className="block font-medium text-[#0B3D36]"
                   >
                     人員姓名與職稱 *
                   </label>
@@ -1692,14 +1692,14 @@ export function UsersManagementClient({ initialData }: Props) {
                     value={newStaffName}
                     onChange={(e) => setNewStaffName(e.target.value)}
                     placeholder="例如：許知行（專案策展人）"
-                    className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-xs text-[#1C1917] focus:border-[#9A3412] focus:outline-none"
+                    className="w-full rounded-xl border border-[#DDDAD3] bg-white px-3.5 py-2.5 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="new-staff-email"
-                    className="block font-medium text-[#1C1917]"
+                    className="block font-medium text-[#0B3D36]"
                   >
                     公司電子郵件 *
                   </label>
@@ -1710,14 +1710,14 @@ export function UsersManagementClient({ initialData }: Props) {
                     value={newStaffEmail}
                     onChange={(e) => setNewStaffEmail(e.target.value)}
                     placeholder="curator.hsu@mojing-gallery.tw"
-                    className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-xs text-[#1C1917] focus:border-[#9A3412] focus:outline-none"
+                    className="w-full rounded-xl border border-[#DDDAD3] bg-white px-3.5 py-2.5 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="new-staff-phone"
-                    className="block font-medium text-[#1C1917]"
+                    className="block font-medium text-[#0B3D36]"
                   >
                     聯絡分機／手機（選填）
                   </label>
@@ -1727,14 +1727,14 @@ export function UsersManagementClient({ initialData }: Props) {
                     value={newStaffPhone}
                     onChange={(e) => setNewStaffPhone(e.target.value)}
                     placeholder="02-2700-8810"
-                    className="w-full rounded-xl border border-[#E7E5E4] bg-white px-3.5 py-2.5 text-xs text-[#1C1917] focus:border-[#9A3412] focus:outline-none"
+                    className="w-full rounded-xl border border-[#DDDAD3] bg-white px-3.5 py-2.5 text-xs text-[#0B3D36] focus:border-[#C63D2F] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* 角色選擇 */}
               <div className="space-y-1.5">
-                <p className="font-medium text-[#1C1917]">指派後台角色 *</p>
+                <p className="font-medium text-[#0B3D36]">指派後台角色 *</p>
                 <div className="grid grid-cols-3 gap-2">
                   {(
                     [
@@ -1766,8 +1766,8 @@ export function UsersManagementClient({ initialData }: Props) {
                         }}
                         className={`rounded-xl border p-2.5 text-left transition-colors cursor-pointer ${
                           active
-                            ? "border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]"
-                            : "border-[#E7E5E4] bg-white text-[#57534E] hover:border-[#1C1917]"
+                            ? "border-[#C63D2F] bg-[#C63D2F]/10 text-[#C63D2F]"
+                            : "border-[#DDDAD3] bg-white text-[#5C6360] hover:border-[#0B3D36]"
                         }`}
                       >
                         <p className="font-semibold text-xs">{item.title}</p>
@@ -1782,7 +1782,7 @@ export function UsersManagementClient({ initialData }: Props) {
 
               {/* 細粒度權限勾選 */}
               <div className="space-y-1.5">
-                <p className="font-medium text-[#1C1917]">模組操作權限設定</p>
+                <p className="font-medium text-[#0B3D36]">模組操作權限設定</p>
                 <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                   {STAFF_PERMISSION_OPTIONS.map((opt) => {
                     const checked = newStaffPerms.includes(opt.code);
@@ -1791,8 +1791,8 @@ export function UsersManagementClient({ initialData }: Props) {
                         key={opt.code}
                         className={`flex items-start gap-2.5 rounded-xl border p-2.5 cursor-pointer ${
                           checked
-                            ? "border-[#9A3412]/40 bg-white"
-                            : "border-[#E7E5E4] bg-white/60"
+                            ? "border-[#C63D2F]/40 bg-white"
+                            : "border-[#DDDAD3] bg-white/60"
                         }`}
                       >
                         <input
@@ -1805,13 +1805,13 @@ export function UsersManagementClient({ initialData }: Props) {
                               opt.code
                             )
                           }
-                          className="mt-0.5 accent-[#9A3412]"
+                          className="mt-0.5 accent-[#C63D2F]"
                         />
                         <div>
-                          <p className="font-medium text-[#1C1917]">
+                          <p className="font-medium text-[#0B3D36]">
                             {opt.label}
                           </p>
-                          <p className="text-[10px] text-[#78716C]">
+                          <p className="text-[10px] text-[#5C6360]">
                             {opt.desc}
                           </p>
                         </div>
@@ -1821,18 +1821,18 @@ export function UsersManagementClient({ initialData }: Props) {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E7E5E4]">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#DDDAD3]">
                 <button
                   type="button"
                   onClick={() => setAddStaffModalOpen(false)}
-                  className="rounded-full border border-[#E7E5E4] bg-white px-4 py-2 text-xs font-medium text-[#57534E] hover:border-[#1C1917] cursor-pointer"
+                  className="rounded-full border border-[#DDDAD3] bg-white px-4 py-2 text-xs font-medium text-[#5C6360] hover:border-[#0B3D36] cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
                   disabled={creatingStaff}
-                  className="rounded-full bg-[#9A3412] px-5 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-50 cursor-pointer"
+                  className="rounded-full bg-[#C63D2F] px-5 py-2 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-50 cursor-pointer"
                 >
                   {creatingStaff ? "建立中..." : "確認新增後台人員"}
                 </button>

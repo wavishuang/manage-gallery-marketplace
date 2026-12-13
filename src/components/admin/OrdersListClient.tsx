@@ -34,12 +34,12 @@ function getDisplayStatusBadge(status: EnrichedAdminOrderDTO["status"]): {
       return {
         code: "PROOF_SUBMITTED",
         label: "已回報後五碼待核帳",
-        cls: "bg-[#9A3412]/10 text-[#9A3412] border-[#9A3412]/30",
+        cls: "bg-[#C63D2F]/10 text-[#C63D2F] border-[#C63D2F]/30",
       };
     case "paid":
       return {
         code: "PAID_ESCROW",
-        label: "已收款託管 (14天)",
+        label: "已收款託管 (7天)",
         cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
       };
     case "cancelled":
@@ -171,18 +171,18 @@ export function OrdersListClient({ initialOrders }: Props) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] pb-20">
+    <div className="min-h-screen bg-[#F7F5EF] text-[#0B3D36] pb-20">
       {/* 頁首區 */}
-      <section className="border-b border-[#E7E5E4] bg-white">
+      <section className="border-b border-[#DDDAD3] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-[11px] tracking-[0.22em] text-[#9A3412] font-semibold">
+            <p className="text-[11px] tracking-[0.22em] text-[#C63D2F] font-semibold">
               交易訂單與銀行匯款託管
             </p>
-            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#1C1917]">
+            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold tracking-wide text-[#0B3D36]">
               買賣與匯款清單
             </h1>
-            <p className="text-xs sm:text-sm text-[#57534E]">
+            <p className="text-xs sm:text-sm text-[#5C6360]">
               集中檢視平台藝術品買斷與租賃訂單，點擊任一訂單列即可進入「匯款詳情與人工核帳頁」核對帳號後五碼與三方分潤。
             </p>
           </div>
@@ -191,7 +191,7 @@ export function OrdersListClient({ initialOrders }: Props) {
             type="button"
             disabled={releasingExpired}
             onClick={handleReleaseExpired}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#1C1917] bg-white px-4 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF9F6] disabled:opacity-50 transition-colors self-start lg:self-auto cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D36] bg-white px-4 py-2 text-xs font-medium text-[#0B3D36] hover:bg-[#0B3D36] hover:text-[#F7F5EF] disabled:opacity-50 transition-colors self-start lg:self-auto cursor-pointer"
           >
             {releasingExpired ? "掃描中..." : "⏱️ 立即掃描並釋出逾時未匯款訂單"}
           </button>
@@ -220,9 +220,9 @@ export function OrdersListClient({ initialOrders }: Props) {
         )}
 
         {/* 主表格容器 */}
-        <section className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden shadow-2xs">
+        <section className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden shadow-2xs">
           {/* 頂部狀態篩選頁籤 + 搜尋列 */}
-          <div className="border-b border-[#E7E5E4] px-4 sm:px-6 pt-4 pb-3 space-y-3">
+          <div className="border-b border-[#DDDAD3] px-4 sm:px-6 pt-4 pb-3 space-y-3">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
               <div
                 role="tablist"
@@ -240,18 +240,18 @@ export function OrdersListClient({ initialOrders }: Props) {
                       onClick={() => setActiveTab(tab.id)}
                       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                         active
-                          ? "bg-[#1C1917] text-[#FAF9F6]"
-                          : "bg-[#FAF9F6] border border-[#E7E5E4] text-[#57534E] hover:border-[#1C1917]"
+                          ? "bg-[#0B3D36] text-[#F7F5EF]"
+                          : "bg-[#F7F5EF] border border-[#DDDAD3] text-[#5C6360] hover:border-[#0B3D36]"
                       }`}
                     >
                       <span>{tab.label}</span>
                       <span
                         className={`rounded-full px-1.5 py-0.5 text-[10px] font-mono font-semibold ${
                           active
-                            ? "bg-[#9A3412] text-white"
+                            ? "bg-[#C63D2F] text-white"
                             : tab.id === "verifying" && tab.count > 0
-                              ? "bg-[#9A3412] text-white"
-                              : "bg-white text-[#57534E]"
+                              ? "bg-[#C63D2F] text-white"
+                              : "bg-white text-[#5C6360]"
                         }`}
                       >
                         {tab.count}
@@ -267,7 +267,7 @@ export function OrdersListClient({ initialOrders }: Props) {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="搜尋訂單編號、買家姓名、作品編號或後五碼..."
-                  className="w-full rounded-full border border-[#E7E5E4] bg-[#FAF9F6] px-4 py-1.5 text-xs text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                  className="w-full rounded-full border border-[#DDDAD3] bg-[#F7F5EF] px-4 py-1.5 text-xs text-[#0B3D36] placeholder:text-[#5C6360] focus:border-[#C63D2F] focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
@@ -275,10 +275,10 @@ export function OrdersListClient({ initialOrders }: Props) {
 
           {filteredOrders.length === 0 ? (
             <div className="px-6 py-16 text-center space-y-2">
-              <p className="font-serif-gallery text-base font-medium text-[#1C1917]">
+              <p className="font-serif-gallery text-base font-medium text-[#0B3D36]">
                 目前查無符合條件的訂單紀錄
               </p>
-              <p className="text-xs text-[#78716C]">
+              <p className="text-xs text-[#5C6360]">
                 請切換上方狀態頁籤或清除搜尋條件檢視其他買賣與匯款訂單。
               </p>
             </div>
@@ -288,7 +288,7 @@ export function OrdersListClient({ initialOrders }: Props) {
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E7E5E4] bg-[#FAF9F6] text-[11px] uppercase tracking-wider text-[#78716C]">
+                    <tr className="border-b border-[#DDDAD3] bg-[#F7F5EF] text-[11px] uppercase tracking-wider text-[#5C6360]">
                       <th className="py-3 px-3.5 font-medium whitespace-nowrap">訂單編號／時間</th>
                       <th className="py-3 px-2.5 font-medium whitespace-nowrap">類型</th>
                       <th className="py-3 px-3 font-medium">作品資訊</th>
@@ -301,7 +301,7 @@ export function OrdersListClient({ initialOrders }: Props) {
                       <th className="py-3 px-3.5 font-medium text-right whitespace-nowrap">操作</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E7E5E4] text-xs">
+                  <tbody className="divide-y divide-[#DDDAD3] text-xs">
                     {filteredOrders.map((ord) => {
                       const statusMeta = getDisplayStatusBadge(ord.status);
                       const detailHref = `/orders/${encodeURIComponent(
@@ -312,13 +312,13 @@ export function OrdersListClient({ initialOrders }: Props) {
                         <tr
                           key={ord.order_id}
                           onClick={() => router.push(detailHref)}
-                          className="hover:bg-[#FAF9F6] transition-colors cursor-pointer group"
+                          className="hover:bg-[#F7F5EF] transition-colors cursor-pointer group"
                         >
                           <td className="py-3 px-3.5 whitespace-nowrap">
-                            <p className="font-mono font-semibold text-[#1C1917] group-hover:text-[#9A3412] transition-colors">
+                            <p className="font-mono font-semibold text-[#0B3D36] group-hover:text-[#C63D2F] transition-colors">
                               {ord.order_id}
                             </p>
-                            <p className="text-[10px] text-[#78716C] mt-0.5">
+                            <p className="text-[10px] text-[#5C6360] mt-0.5">
                               {formatDateTimeZh(ord.created_at)}
                             </p>
                           </td>
@@ -328,7 +328,7 @@ export function OrdersListClient({ initialOrders }: Props) {
                               className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap ${
                                 ord.finance.tradeType === "RENTAL"
                                   ? "bg-indigo-50 text-indigo-800 border border-indigo-200"
-                                  : "bg-stone-100 text-[#1C1917] border border-stone-200"
+                                  : "bg-stone-100 text-[#0B3D36] border border-stone-200"
                               }`}
                             >
                               {ord.finance.tradeTypeLabel}
@@ -337,7 +337,7 @@ export function OrdersListClient({ initialOrders }: Props) {
 
                           <td className="py-3 px-3">
                             <div className="flex items-center gap-2 max-w-[180px]">
-                              <div className="h-9 w-9 rounded-lg bg-stone-100 border border-[#E7E5E4] overflow-hidden shrink-0">
+                              <div className="h-9 w-9 rounded-lg bg-stone-100 border border-[#DDDAD3] overflow-hidden shrink-0">
                                 {ord.artwork.primary_image_url && (
                                   /* eslint-disable-next-line @next/next/no-img-element */
                                   <img
@@ -348,10 +348,10 @@ export function OrdersListClient({ initialOrders }: Props) {
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <p className="font-medium text-[#1C1917] truncate">
+                                <p className="font-medium text-[#0B3D36] truncate">
                                   {ord.artwork.title}
                                 </p>
-                                <p className="font-mono text-[10px] text-[#78716C] truncate">
+                                <p className="font-mono text-[10px] text-[#5C6360] truncate">
                                   {ord.artwork.artwork_id}
                                 </p>
                               </div>
@@ -359,15 +359,15 @@ export function OrdersListClient({ initialOrders }: Props) {
                           </td>
 
                           <td className="py-3 px-3">
-                            <p className="font-medium text-[#1C1917] truncate max-w-[130px]">
+                            <p className="font-medium text-[#0B3D36] truncate max-w-[130px]">
                               {ord.buyer_name}
                             </p>
-                            <p className="text-[10px] text-[#78716C] font-mono truncate max-w-[130px]">
+                            <p className="text-[10px] text-[#5C6360] font-mono truncate max-w-[130px]">
                               {ord.buyer_email}
                             </p>
                           </td>
 
-                          <td className="py-3 px-3 text-right font-mono font-semibold text-[#1C1917] whitespace-nowrap">
+                          <td className="py-3 px-3 text-right font-mono font-semibold text-[#0B3D36] whitespace-nowrap">
                             {formatNTD(ord.total_amount)}
                           </td>
 
@@ -381,11 +381,11 @@ export function OrdersListClient({ initialOrders }: Props) {
 
                           <td className="py-3 px-2.5 whitespace-nowrap">
                             {ord.remittance_last_five ? (
-                              <span className="inline-flex rounded bg-[#1C1917] px-2 py-0.5 font-mono text-xs font-semibold tracking-wider text-[#FAF9F6]">
+                              <span className="inline-flex rounded bg-[#0B3D36] px-2 py-0.5 font-mono text-xs font-semibold tracking-wider text-[#F7F5EF]">
                                 {ord.remittance_last_five}
                               </span>
                             ) : (
-                              <span className="text-[11px] text-[#A8A29E]">
+                              <span className="text-[11px] text-[#5C6360]">
                                 未回報
                               </span>
                             )}
@@ -399,8 +399,8 @@ export function OrdersListClient({ initialOrders }: Props) {
                               href={detailHref}
                               className={`inline-flex items-center rounded-full px-3 py-1.5 text-[11px] font-medium whitespace-nowrap transition-colors ${
                                 ord.status === "verifying"
-                                  ? "bg-[#9A3412] text-[#FAF9F6] hover:bg-[#7C2D12]"
-                                  : "border border-[#1C1917] bg-white text-[#1C1917] hover:bg-[#1C1917] hover:text-[#FAF9F6]"
+                                  ? "bg-[#C63D2F] text-[#F7F5EF] hover:bg-[#A83226]"
+                                  : "border border-[#0B3D36] bg-white text-[#0B3D36] hover:bg-[#0B3D36] hover:text-[#F7F5EF]"
                               }`}
                             >
                               匯款詳情 →
@@ -414,7 +414,7 @@ export function OrdersListClient({ initialOrders }: Props) {
               </div>
 
               {/* 行動版卡片清單 */}
-              <div className="md:hidden divide-y divide-[#E7E5E4]">
+              <div className="md:hidden divide-y divide-[#DDDAD3]">
                 {filteredOrders.map((ord) => {
                   const statusMeta = getDisplayStatusBadge(ord.status);
                   const detailHref = `/orders/${encodeURIComponent(
@@ -425,10 +425,10 @@ export function OrdersListClient({ initialOrders }: Props) {
                     <article key={ord.order_id} className="p-4 space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="font-mono text-xs font-semibold text-[#1C1917]">
+                          <p className="font-mono text-xs font-semibold text-[#0B3D36]">
                             {ord.order_id}
                           </p>
-                          <p className="text-[10px] text-[#78716C]">
+                          <p className="text-[10px] text-[#5C6360]">
                             {formatDateTimeZh(ord.created_at)}
                           </p>
                         </div>
@@ -440,7 +440,7 @@ export function OrdersListClient({ initialOrders }: Props) {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-lg bg-stone-100 border border-[#E7E5E4] overflow-hidden shrink-0">
+                        <div className="h-12 w-12 rounded-lg bg-stone-100 border border-[#DDDAD3] overflow-hidden shrink-0">
                           {ord.artwork.primary_image_url && (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
@@ -451,27 +451,27 @@ export function OrdersListClient({ initialOrders }: Props) {
                           )}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-[#1C1917] truncate">
+                          <p className="text-xs font-semibold text-[#0B3D36] truncate">
                             {ord.artwork.title}
                           </p>
-                          <p className="text-[11px] text-[#57534E] truncate">
+                          <p className="text-[11px] text-[#5C6360] truncate">
                             買家：{ord.buyer_name} · {ord.finance.tradeTypeLabel}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl bg-[#FAF9F6] px-3 py-2 text-xs">
-                        <span className="font-mono font-semibold text-[#9A3412]">
+                      <div className="flex items-center justify-between rounded-xl bg-[#F7F5EF] px-3 py-2 text-xs">
+                        <span className="font-mono font-semibold text-[#C63D2F]">
                           {formatNTD(ord.total_amount)}
                         </span>
-                        <span className="font-mono text-[11px] text-[#1C1917]">
+                        <span className="font-mono text-[11px] text-[#0B3D36]">
                           後五碼：{ord.remittance_last_five ?? "未回報"}
                         </span>
                       </div>
 
                       <Link
                         href={detailHref}
-                        className="block w-full text-center rounded-full bg-[#1C1917] py-2 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors"
+                        className="block w-full text-center rounded-full bg-[#0B3D36] py-2 text-xs font-medium text-[#F7F5EF] hover:bg-[#C63D2F] transition-colors"
                       >
                         檢視匯款詳情與核帳 →
                       </Link>

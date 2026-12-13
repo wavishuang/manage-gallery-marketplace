@@ -29,13 +29,13 @@ function getBadgeStyle(badge: "Artist" | "Gallery_Dealer" | "Collector") {
   if (badge === "Artist") {
     return {
       label: "認證藝術家",
-      cls: "bg-[#1C1917] text-[#FAF9F6]",
+      cls: "bg-[#0B3D36] text-[#F7F5EF]",
     };
   }
   if (badge === "Gallery_Dealer") {
     return {
       label: "簽約畫廊",
-      cls: "bg-stone-100 text-[#44403C] border border-[#D6D3D1]",
+      cls: "bg-stone-100 text-[#44403C] border border-[#DDDAD3]",
     };
   }
   return {
@@ -412,10 +412,10 @@ export function AdminClient({
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* 頁首標題列 */}
-      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E7E5E4]">
+      <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#DDDAD3]">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[11px] tracking-[0.24em] text-[#9A3412] font-semibold">
+            <span className="text-[11px] tracking-[0.24em] text-[#C63D2F] font-semibold">
               {mode === "artworks"
                 ? "作品防掉包實拍比對與審核"
                 : mode === "rentals"
@@ -423,14 +423,14 @@ export function AdminClient({
                   : "平台營運審核與風控中心"}
             </span>
           </div>
-          <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
+          <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#0B3D36]">
             {mode === "artworks"
               ? "作品防掉包審核與爭議封存中心"
               : mode === "rentals"
                 ? "租賃合約、48 小時優先買斷與金流分潤"
-                : "墨境｜平台管理員審核與風控中心"}
+                : "墨白朱青｜平台管理員審核與風控中心"}
           </h1>
-          <p className="text-xs sm:text-sm text-[#57534E]">
+          <p className="text-xs sm:text-sm text-[#5C6360]">
             {mode === "artworks"
               ? "並排比對初次上架原圖與二次展售現況實拍、查核原作證書編號與細節筆觸，確認無誤後一鍵公開上架並自動推播追蹤買家。"
               : mode === "rentals"
@@ -443,7 +443,7 @@ export function AdminClient({
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1C1917] px-5 py-2.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#9A3412] transition-colors self-start lg:self-auto cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0B3D36] px-5 py-2.5 text-xs font-medium text-[#F7F5EF] hover:bg-[#C63D2F] transition-colors self-start lg:self-auto cursor-pointer"
           >
             📥 一鍵匯出財務月結報表
           </button>
@@ -457,48 +457,48 @@ export function AdminClient({
         aria-label="營運總覽 KPI"
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
       >
-        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1.5">
-          <p className="text-[11px] text-[#57534E]">待審核作品總數</p>
-          <p className="font-serif-gallery text-3xl font-semibold text-[#9A3412]">
+        <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-1.5">
+          <p className="text-[11px] text-[#5C6360]">待審核作品總數</p>
+          <p className="font-serif-gallery text-3xl font-semibold text-[#C63D2F]">
             {liveUnderReviewCount}
           </p>
-          <p className="text-[11px] text-[#78716C]">含初次上架與二次展售</p>
+          <p className="text-[11px] text-[#5C6360]">含初次上架與二次展售</p>
         </div>
 
-        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1.5">
-          <p className="text-[11px] text-[#57534E]">進行中租賃合約</p>
-          <p className="font-serif-gallery text-3xl font-semibold text-[#1C1917]">
+        <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-1.5">
+          <p className="text-[11px] text-[#5C6360]">進行中租賃合約</p>
+          <p className="font-serif-gallery text-3xl font-semibold text-[#0B3D36]">
             {initialData.kpis.activeRentalsCount}
           </p>
-          <p className="text-[11px] text-[#78716C]">
+          <p className="text-[11px] text-[#5C6360]">
             月租與年度換畫 ({rentalOps.length} 件明細)
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-br from-white to-[#9A3412]/5 p-5 space-y-1.5">
-          <p className="text-[11px] text-[#9A3412] font-medium">
+        <div className="rounded-2xl border border-[#C63D2F]/30 bg-gradient-to-br from-white to-[#C63D2F]/5 p-5 space-y-1.5">
+          <p className="text-[11px] text-[#C63D2F] font-medium">
             待處理 48 小時優先買斷
           </p>
-          <p className="font-serif-gallery text-3xl font-semibold text-[#9A3412]">
+          <p className="font-serif-gallery text-3xl font-semibold text-[#C63D2F]">
             {liveRofrPendingCount}
           </p>
-          <p className="text-[11px] text-[#57534E]">待通知／48 小時買斷倒數中</p>
+          <p className="text-[11px] text-[#5C6360]">待通知／48 小時買斷倒數中</p>
         </div>
 
-        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1.5">
-          <p className="text-[11px] text-[#57534E]">本月總交易額</p>
-          <p className="font-serif-gallery text-2xl font-semibold text-[#1C1917]">
+        <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-1.5">
+          <p className="text-[11px] text-[#5C6360]">本月總交易額</p>
+          <p className="font-serif-gallery text-2xl font-semibold text-[#0B3D36]">
             {formatNTD(initialData.kpis.monthlyGmv)}
           </p>
-          <p className="text-[11px] text-[#78716C]">含直售、二級流通與租金</p>
+          <p className="text-[11px] text-[#5C6360]">含直售、二級流通與租金</p>
         </div>
 
-        <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1.5">
-          <p className="text-[11px] text-[#57534E]">平台預估佣金收入</p>
+        <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-1.5">
+          <p className="text-[11px] text-[#5C6360]">平台預估佣金收入</p>
           <p className="font-serif-gallery text-2xl font-semibold text-emerald-800">
             {formatNTD(initialData.kpis.estimatedPlatformCommission)}
           </p>
-          <p className="text-[11px] text-[#78716C]">
+          <p className="text-[11px] text-[#5C6360]">
             原創版稅池 {formatNTD(initialData.kpis.totalArtistRoyalties)}
           </p>
         </div>
@@ -530,7 +530,7 @@ export function AdminClient({
       {/* 管理模組切換列 */}
       <nav
         aria-label="Admin 管理模組"
-        className="flex flex-wrap gap-2 border-b border-[#E7E5E4] pb-4"
+        className="flex flex-wrap gap-2 border-b border-[#DDDAD3] pb-4"
       >
         {(mode === "artworks"
           ? [
@@ -599,16 +599,16 @@ export function AdminClient({
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium border transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#1C1917] text-[#FAF9F6] border-[#1C1917]"
-                  : "bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917] hover:text-[#1C1917]"
+                  ? "bg-[#0B3D36] text-[#F7F5EF] border-[#0B3D36]"
+                  : "bg-white text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36] hover:text-[#0B3D36]"
               }`}
             >
               <span>{tab.label}</span>
               <span
                 className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
                   active
-                    ? "bg-[#9A3412] text-white"
-                    : "bg-[#FAF9F6] text-[#57534E] border border-[#E7E5E4]"
+                    ? "bg-[#C63D2F] text-white"
+                    : "bg-[#F7F5EF] text-[#5C6360] border border-[#DDDAD3]"
                 }`}
               >
                 {tab.count}
@@ -635,20 +635,20 @@ export function AdminClient({
       {activeTab === "verification" && (
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
+            <h2 className="font-serif-gallery text-xl font-semibold text-[#0B3D36]">
               作品上架與二次展售防掉包比對審核台 (Under_Review)
             </h2>
-            <p className="text-xs text-[#57534E] mt-1">
+            <p className="text-xs text-[#5C6360] mt-1">
               針對 `Platform_Relist` 二級展售案件提供左右並排視覺比對，核對筆觸、裝裱、品況報告與永久作品 ID 無誤後，一鍵公開上架並推播通知所有追蹤買家。
             </p>
           </div>
 
           {reviewQueue.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#E7E5E4] bg-white p-12 text-center space-y-2">
-              <p className="font-serif-gallery text-lg text-[#1C1917]">
+            <div className="rounded-2xl border border-dashed border-[#DDDAD3] bg-white p-12 text-center space-y-2">
+              <p className="font-serif-gallery text-lg text-[#0B3D36]">
                 目前無待審核案件 🎉
               </p>
-              <p className="text-xs text-[#57534E]">
+              <p className="text-xs text-[#5C6360]">
                 所有送審作品皆已完成防掉包比對與核准上架。可至 `/dashboard` 發起「一鍵再次展售」或 `/studio` 新增上架單進行測試。
               </p>
             </div>
@@ -662,16 +662,16 @@ export function AdminClient({
                 return (
                   <article
                     key={item.artwork.artwork_id}
-                    className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden shadow-xs"
+                    className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden shadow-xs"
                   >
                     {/* 頂部案件識別列 */}
-                    <div className="bg-[#FAF9F6] border-b border-[#E7E5E4] px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="bg-[#F7F5EF] border-b border-[#DDDAD3] px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span
                           className={`rounded-full px-3 py-1 text-[11px] font-medium ${
                             isRelist
-                              ? "bg-[#9A3412] text-white"
-                              : "bg-[#1C1917] text-[#FAF9F6]"
+                              ? "bg-[#C63D2F] text-white"
+                              : "bg-[#0B3D36] text-[#F7F5EF]"
                           }`}
                         >
                           {isRelist
@@ -683,15 +683,15 @@ export function AdminClient({
                         >
                           {badge.label}
                         </span>
-                        <span className="font-mono text-xs font-semibold text-[#1C1917]">
+                        <span className="font-mono text-xs font-semibold text-[#0B3D36]">
                           {item.artwork.artwork_id}
                         </span>
-                        <span className="font-mono text-[11px] text-[#78716C]">
+                        <span className="font-mono text-[11px] text-[#5C6360]">
                           COA: {item.artwork.coa_serial_number ?? "待核發"}
                         </span>
                       </div>
 
-                      <span className="text-xs text-[#9A3412] font-medium">
+                      <span className="text-xs text-[#C63D2F] font-medium">
                         🔔 核准後將自動通知 {item.watcherCount} 位追蹤買家
                       </span>
                     </div>
@@ -700,10 +700,10 @@ export function AdminClient({
                       {/* 作品摘要與一致性自動檢核 */}
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div className="space-y-1">
-                          <h3 className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
+                          <h3 className="font-serif-gallery text-xl font-semibold text-[#0B3D36]">
                             {item.artwork.title}
                           </h3>
-                          <p className="text-xs text-[#57534E]">
+                          <p className="text-xs text-[#5C6360]">
                             創作者：
                             {item.artwork.is_anonymous
                               ? "作者不詳 / 佚名"
@@ -711,7 +711,7 @@ export function AdminClient({
                             · {item.artwork.medium} ·{" "}
                             {formatDimensions(item.artwork.dimensions)} ·
                             送審售價{" "}
-                            <strong className="text-[#1C1917]">
+                            <strong className="text-[#0B3D36]">
                               {formatNTD(item.price)}
                             </strong>
                           </p>
@@ -733,16 +733,16 @@ export function AdminClient({
                       {/* 並排視覺比對器 (Side-by-Side Anti-Fraud Comparator) */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {/* 左欄：原始初次上架建檔主圖／細節 */}
-                        <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-3">
+                        <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-3">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-[#1C1917]">
+                            <span className="font-semibold text-[#0B3D36]">
                               【基準檔】原始初次上架主圖／建檔存證
                             </span>
-                            <span className="font-mono text-[10px] text-[#78716C]">
+                            <span className="font-mono text-[10px] text-[#5C6360]">
                               ARCHIVE REF
                             </span>
                           </div>
-                          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-200 border border-[#E7E5E4]">
+                          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-200 border border-[#DDDAD3]">
                             {item.originalPhotos[0] && (
                               /* eslint-disable-next-line @next/next/no-img-element */
                               <img
@@ -752,23 +752,23 @@ export function AdminClient({
                               />
                             )}
                           </div>
-                          <p className="text-[11px] text-[#57534E]">
+                          <p className="text-[11px] text-[#5C6360]">
                             原建檔裝裱：{item.artwork.framing ?? "依原紀錄"} ·
                             基底材：{item.artwork.support ?? "依原紀錄"}
                           </p>
                         </div>
 
                         {/* 右欄：本次轉售藏家上傳最新實拍照 */}
-                        <div className="rounded-xl border border-[#9A3412]/35 bg-[#FAF9F6] p-4 space-y-3">
+                        <div className="rounded-xl border border-[#C63D2F]/35 bg-[#F7F5EF] p-4 space-y-3">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-[#9A3412]">
+                            <span className="font-semibold text-[#C63D2F]">
                               【本次送審】藏家／賣家最新上傳實拍照
                             </span>
-                            <span className="font-mono text-[10px] text-[#9A3412]">
+                            <span className="font-mono text-[10px] text-[#C63D2F]">
                               RELIST VERIFY
                             </span>
                           </div>
-                          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-200 border border-[#9A3412]/30">
+                          <div className="aspect-[4/3] rounded-lg overflow-hidden bg-stone-200 border border-[#C63D2F]/30">
                             {item.submittedPhotos[0] && (
                               /* eslint-disable-next-line @next/next/no-img-element */
                               <img
@@ -778,9 +778,9 @@ export function AdminClient({
                               />
                             )}
                           </div>
-                          <p className="text-[11px] text-[#57534E]">
+                          <p className="text-[11px] text-[#5C6360]">
                             最新品況報告：
-                            <strong className="text-[#1C1917]">
+                            <strong className="text-[#0B3D36]">
                               {item.conditionReport ?? "無填寫"}
                             </strong>
                           </p>
@@ -788,8 +788,8 @@ export function AdminClient({
                       </div>
 
                       {/* 來源備註與審核操作按鈕 */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#E7E5E4]">
-                        <p className="text-xs text-[#57534E]">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-[#DDDAD3]">
+                        <p className="text-xs text-[#5C6360]">
                           來源備註：{item.provenanceNote ?? "系統自動帶入原履歷"}
                         </p>
 
@@ -798,7 +798,7 @@ export function AdminClient({
                             type="button"
                             disabled={isBusy}
                             onClick={() => setRejectTarget(item)}
-                            className="rounded-full border border-[#E7E5E4] bg-white px-5 py-2.5 text-xs font-medium text-[#57534E] hover:border-[#9A3412] hover:text-[#9A3412] transition-colors cursor-pointer"
+                            className="rounded-full border border-[#DDDAD3] bg-white px-5 py-2.5 text-xs font-medium text-[#5C6360] hover:border-[#C63D2F] hover:text-[#C63D2F] transition-colors cursor-pointer"
                           >
                             退回修正
                           </button>
@@ -806,7 +806,7 @@ export function AdminClient({
                             type="button"
                             disabled={isBusy}
                             onClick={() => handleApproveArtwork(item)}
-                            className="rounded-full bg-[#9A3412] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-60 transition-colors cursor-pointer"
+                            className="rounded-full bg-[#C63D2F] px-6 py-2.5 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-60 transition-colors cursor-pointer"
                           >
                             {isBusy
                               ? "審核寫入中..."
@@ -840,10 +840,10 @@ export function AdminClient({
       {activeTab === "rofr" && (
         <section className="space-y-6">
           <div>
-            <h2 className="font-serif-gallery text-xl font-semibold text-[#1C1917]">
+            <h2 className="font-serif-gallery text-xl font-semibold text-[#0B3D36]">
               出租中優先買斷（ROFR 48H）與換畫物流調度台
             </h2>
-            <p className="text-xs text-[#57534E] mt-1">
+            <p className="text-xs text-[#5C6360] mt-1">
               監控目前 `Rented_Out` 作品與訂閱合約，支援一鍵觸發第三方求購之 48 小時優先買斷倒數（`ROFR_Pending`），或於舊畫收回驗收後即時恢復上架並通知排隊買家。
             </p>
           </div>
@@ -860,7 +860,7 @@ export function AdminClient({
                 <article
                   key={op.logId}
                   className={`rounded-2xl border bg-white p-6 space-y-4 shadow-xs ${
-                    isRofr ? "border-[#9A3412] ring-1 ring-[#9A3412]/20" : "border-[#E7E5E4]"
+                    isRofr ? "border-[#C63D2F] ring-1 ring-[#C63D2F]/20" : "border-[#DDDAD3]"
                   }`}
                 >
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -883,10 +883,10 @@ export function AdminClient({
 
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                          <span className="font-mono rounded bg-[#FAF9F6] border border-[#E7E5E4] px-2 py-0.5 text-[#1C1917]">
+                          <span className="font-mono rounded bg-[#F7F5EF] border border-[#DDDAD3] px-2 py-0.5 text-[#0B3D36]">
                             {op.artwork.artwork_id}
                           </span>
-                          <span className="rounded bg-[#1C1917] px-2 py-0.5 text-[#FAF9F6]">
+                          <span className="rounded bg-[#0B3D36] px-2 py-0.5 text-[#F7F5EF]">
                             {op.planType === "Annual_Swap"
                               ? "年度換畫訂閱"
                               : "單件彈性月租"}
@@ -894,25 +894,25 @@ export function AdminClient({
                           <span
                             className={`rounded px-2 py-0.5 font-mono ${
                               isRofr
-                                ? "bg-[#9A3412] text-white"
+                                ? "bg-[#C63D2F] text-white"
                                 : "bg-amber-50 text-amber-900 border border-amber-200"
                             }`}
                           >
                             {op.swapStatus}
                           </span>
-                          <span className="font-mono text-[#78716C]">
+                          <span className="font-mono text-[#5C6360]">
                             策略：{op.artwork.rented_buyout_policy}
                           </span>
                         </div>
 
-                        <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+                        <h3 className="font-serif-gallery text-lg font-semibold text-[#0B3D36]">
                           {op.artwork.title}
                         </h3>
-                        <p className="text-xs text-[#57534E]">
+                        <p className="text-xs text-[#5C6360]">
                           合約 {op.contractId} · 租戶 {op.renterUserId} · 起租{" "}
                           {formatDateZh(op.rentStartDate)} · 預計歸還{" "}
                           {formatDateZh(op.expectedReturnDate)} · 已付租金{" "}
-                          <strong className="text-[#1C1917]">
+                          <strong className="text-[#0B3D36]">
                             {formatNTD(op.cumulativeRentPaid)}
                           </strong>{" "}
                           · 排隊追蹤 {op.queuedWatcherCount} 人
@@ -925,7 +925,7 @@ export function AdminClient({
                         type="button"
                         disabled={isBusy || isReturned}
                         onClick={() => handleRentalAction(op, "trigger_rofr")}
-                        className="rounded-full bg-[#9A3412] px-4 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] disabled:opacity-45 cursor-pointer"
+                        className="rounded-full bg-[#C63D2F] px-4 py-2 text-xs font-medium text-white hover:bg-[#A83226] disabled:opacity-45 cursor-pointer"
                       >
                         ⚡ 觸發 48H 優先買斷倒數
                       </button>
@@ -933,7 +933,7 @@ export function AdminClient({
                         type="button"
                         disabled={isBusy || isReturned}
                         onClick={() => handleRentalAction(op, "confirm_return")}
-                        className="rounded-full border border-[#1C1917] bg-white px-4 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#1C1917] hover:text-white disabled:opacity-45 cursor-pointer"
+                        className="rounded-full border border-[#0B3D36] bg-white px-4 py-2 text-xs font-medium text-[#0B3D36] hover:bg-[#0B3D36] hover:text-white disabled:opacity-45 cursor-pointer"
                       >
                         📦 確認舊畫收回並驗收無損
                       </button>
@@ -960,13 +960,13 @@ export function AdminClient({
       {activeTab === "kyc" && (
         <section className="space-y-8">
           {/* 4A. 賣家 KYC 實名驗證清單 */}
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#E7E5E4] flex items-center justify-between">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden">
+            <div className="px-6 py-4 border-b border-[#DDDAD3] flex items-center justify-between">
               <div>
-                <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+                <h2 className="font-serif-gallery text-lg font-semibold text-[#0B3D36]">
                   賣家實名認證 (KYC) 權限管理
                 </h2>
-                <p className="text-xs text-[#57534E] mt-0.5">
+                <p className="text-xs text-[#5C6360] mt-0.5">
                   區分 Artist、Gallery / Dealer 與 Collector 身分，一鍵切換 KYC 驗證狀態並即時同步至資料庫。
                 </p>
               </div>
@@ -974,7 +974,7 @@ export function AdminClient({
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAF9F6] text-[#57534E] border-b border-[#E7E5E4]">
+                <thead className="bg-[#F7F5EF] text-[#5C6360] border-b border-[#DDDAD3]">
                   <tr>
                     <th className="px-6 py-3 font-medium">賣家名稱 / ID</th>
                     <th className="px-6 py-3 font-medium">前台身分標籤</th>
@@ -986,17 +986,17 @@ export function AdminClient({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E5E4]">
+                <tbody className="divide-y divide-[#DDDAD3]">
                   {sellers.map((s) => {
                     const badge = getBadgeStyle(s.sellerBadge);
                     const isBusy = busyId === s.sellerId;
                     return (
-                      <tr key={s.sellerId} className="hover:bg-[#FAF9F6]/60">
+                      <tr key={s.sellerId} className="hover:bg-[#F7F5EF]/60">
                         <td className="px-6 py-3.5">
-                          <p className="font-medium text-[#1C1917]">
+                          <p className="font-medium text-[#0B3D36]">
                             {s.displayLabel}
                           </p>
-                          <p className="font-mono text-[11px] text-[#78716C]">
+                          <p className="font-mono text-[11px] text-[#5C6360]">
                             {s.sellerId}
                           </p>
                         </td>
@@ -1010,7 +1010,7 @@ export function AdminClient({
                         <td className="px-6 py-3.5 font-mono">
                           {s.listingCount} 件
                         </td>
-                        <td className="px-6 py-3.5 font-medium text-[#1C1917]">
+                        <td className="px-6 py-3.5 font-medium text-[#0B3D36]">
                           {formatNTD(s.totalCatalogValue)}
                         </td>
                         <td className="px-6 py-3.5">
@@ -1038,8 +1038,8 @@ export function AdminClient({
                                 onClick={() => handleUpdateKyc(s.sellerId, st)}
                                 className={`rounded-full px-2.5 py-1 text-[11px] border transition-colors cursor-pointer ${
                                   s.kycStatus === st
-                                    ? "bg-[#1C1917] text-white border-[#1C1917]"
-                                    : "bg-white text-[#57534E] border-[#E7E5E4] hover:border-[#1C1917]"
+                                    ? "bg-[#0B3D36] text-white border-[#0B3D36]"
+                                    : "bg-white text-[#5C6360] border-[#DDDAD3] hover:border-[#0B3D36]"
                                 }`}
                               >
                                 {st}
@@ -1056,20 +1056,20 @@ export function AdminClient({
           </div>
 
           {/* 4B. 雙向裝箱／開箱存證爭議仲裁檢視區 */}
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white p-6 space-y-5">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+                <h2 className="font-serif-gallery text-lg font-semibold text-[#0B3D36]">
                   雙向裝箱／開箱存證爭議仲裁中心
                 </h2>
-                <p className="text-xs text-[#57534E] mt-0.5">
+                <p className="text-xs text-[#5C6360] mt-0.5">
                   並排檢視賣家出貨裝箱存證照與買家一鏡到底開箱存證，若確認物流受損可一鍵標記為 `Damaged_Archived` 封存並啟動理賠。
                 </p>
               </div>
               <select
                 value={selectedDisputeArtworkId}
                 onChange={(e) => setSelectedDisputeArtworkId(e.target.value)}
-                className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2 text-xs text-[#1C1917]"
+                className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2 text-xs text-[#0B3D36]"
               >
                 {initialData.disputeSampleArtworks.map((aw) => (
                   <option key={aw.artwork_id} value={aw.artwork_id}>
@@ -1080,8 +1080,8 @@ export function AdminClient({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-2.5">
-                <p className="text-xs font-semibold text-[#1C1917]">
+              <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-2.5">
+                <p className="text-xs font-semibold text-[#0B3D36]">
                   📦 賣家出貨前防撞木箱裝箱存證 (`proofs/packaging`)
                 </p>
                 <div className="aspect-[16/10] rounded-lg overflow-hidden bg-stone-200">
@@ -1092,13 +1092,13 @@ export function AdminClient({
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <p className="text-[11px] text-[#57534E]">
+                <p className="text-[11px] text-[#5C6360]">
                   拍攝時間：出貨前 2 小時 · 四邊護角與外箱封條完整無損。
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-2.5">
-                <p className="text-xs font-semibold text-[#9A3412]">
+              <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-2.5">
+                <p className="text-xs font-semibold text-[#C63D2F]">
                   🎥 買家簽收一鏡到底開箱存證 (`proofs/unboxing`)
                 </p>
                 <div className="aspect-[16/10] rounded-lg overflow-hidden bg-stone-200">
@@ -1109,8 +1109,8 @@ export function AdminClient({
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <p className="text-[11px] text-[#57534E]">
-                  14 天鑑賞期開箱存證已上傳至 R2，供仲裁人員核對邊角狀況。
+                <p className="text-[11px] text-[#5C6360]">
+                  7 天鑑賞期開箱存證已上傳至 R2，供仲裁人員核對邊角狀況。
                 </p>
               </div>
             </div>
@@ -1120,7 +1120,7 @@ export function AdminClient({
                 type="text"
                 value={disputeNote}
                 onChange={(e) => setDisputeNote(e.target.value)}
-                className="flex-1 rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] px-3.5 py-2.5 text-xs text-[#1C1917]"
+                className="flex-1 rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] px-3.5 py-2.5 text-xs text-[#0B3D36]"
               />
               <button
                 type="button"
@@ -1142,28 +1142,28 @@ export function AdminClient({
         <section className="space-y-6">
           {/* 拆帳規則說明卡片 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1">
-              <p className="font-semibold text-[#1C1917]">一級直售拆帳規則</p>
-              <p className="text-[#57534E]">
+            <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-1">
+              <p className="font-semibold text-[#0B3D36]">一級直售拆帳規則</p>
+              <p className="text-[#5C6360]">
                 平台佣金 <strong>30%</strong> ／ 藝術家或簽約畫廊{" "}
                 <strong>70%</strong>
               </p>
             </div>
-            <div className="rounded-2xl border border-[#9A3412]/30 bg-white p-5 space-y-1">
-              <p className="font-semibold text-[#9A3412]">
+            <div className="rounded-2xl border border-[#C63D2F]/30 bg-white p-5 space-y-1">
+              <p className="font-semibold text-[#C63D2F]">
                 二級轉售 (`Platform_Relist`) 拆帳規則
               </p>
-              <p className="text-[#57534E]">
+              <p className="text-[#5C6360]">
                 平台 <strong>15%</strong> ／{" "}
-                <strong className="text-[#9A3412]">
+                <strong className="text-[#C63D2F]">
                   原創藝術家追續權版稅 8%
                 </strong>{" "}
                 ／ 轉售藏家 <strong>77%</strong>
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-1">
-              <p className="font-semibold text-[#1C1917]">藝術租賃拆帳規則</p>
-              <p className="text-[#57534E]">
+            <div className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-1">
+              <p className="font-semibold text-[#0B3D36]">藝術租賃拆帳規則</p>
+              <p className="text-[#5C6360]">
                 平台 <strong>30%</strong> ／ 作品持有人 <strong>70%</strong>
                 （依展示天數與累積租金自動結算）
               </p>
@@ -1188,8 +1188,8 @@ export function AdminClient({
                   onClick={() => setLedgerFilter(f.id)}
                   className={`rounded-full px-3.5 py-1.5 text-xs border transition-colors cursor-pointer ${
                     ledgerFilter === f.id
-                      ? "bg-[#1C1917] text-white border-[#1C1917]"
-                      : "bg-white text-[#57534E] border-[#E7E5E4]"
+                      ? "bg-[#0B3D36] text-white border-[#0B3D36]"
+                      : "bg-white text-[#5C6360] border-[#DDDAD3]"
                   }`}
                 >
                   {f.label}
@@ -1200,17 +1200,17 @@ export function AdminClient({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="rounded-full bg-[#9A3412] px-5 py-2 text-xs font-medium text-white hover:bg-[#7C2D12] transition-colors cursor-pointer"
+              className="rounded-full bg-[#C63D2F] px-5 py-2 text-xs font-medium text-white hover:bg-[#A83226] transition-colors cursor-pointer"
             >
               📥 匯出當前篩選 CSV 月結報表 ({filteredLedger.length} 筆)
             </button>
           </div>
 
           {/* 財務拆帳明細表 */}
-          <div className="rounded-2xl border border-[#E7E5E4] bg-white overflow-hidden">
+          <div className="rounded-2xl border border-[#DDDAD3] bg-white overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAF9F6] text-[#57534E] border-b border-[#E7E5E4]">
+                <thead className="bg-[#F7F5EF] text-[#5C6360] border-b border-[#DDDAD3]">
                   <tr>
                     <th className="px-5 py-3 font-medium">永久作品編號</th>
                     <th className="px-5 py-3 font-medium">作品與賣家</th>
@@ -1221,7 +1221,7 @@ export function AdminClient({
                     <th className="px-5 py-3 font-medium text-right">
                       平台佣金
                     </th>
-                    <th className="px-5 py-3 font-medium text-right text-[#9A3412]">
+                    <th className="px-5 py-3 font-medium text-right text-[#C63D2F]">
                       原創追續權版稅 (8%)
                     </th>
                     <th className="px-5 py-3 font-medium text-right">
@@ -1229,12 +1229,12 @@ export function AdminClient({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E7E5E4]">
+                <tbody className="divide-y divide-[#DDDAD3]">
                   {filteredLedger.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#FAF9F6]/60">
-                      <td className="px-5 py-3.5 font-mono text-[#57534E]">
+                    <tr key={row.id} className="hover:bg-[#F7F5EF]/60">
+                      <td className="px-5 py-3.5 font-mono text-[#5C6360]">
                         {row.artworkId}
-                        <span className="block text-[10px] text-[#A8A29E]">
+                        <span className="block text-[10px] text-[#5C6360]">
                           {formatDateZh(row.date)}
                         </span>
                       </td>
@@ -1243,11 +1243,11 @@ export function AdminClient({
                           href={storefrontUrl(`/artwork/${row.artworkId}`)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-[#1C1917] hover:text-[#9A3412] hover:underline"
+                          className="font-medium text-[#0B3D36] hover:text-[#C63D2F] hover:underline"
                         >
                           {row.artworkTitle}
                         </a>
-                        <p className="text-[11px] text-[#78716C]">
+                        <p className="text-[11px] text-[#5C6360]">
                           賣家：{row.counterparty} · 原創：{row.artistName}
                         </p>
                       </td>
@@ -1255,7 +1255,7 @@ export function AdminClient({
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] ${
                             row.category === "Platform_Relist"
-                              ? "bg-[#9A3412]/10 text-[#9A3412] font-medium"
+                              ? "bg-[#C63D2F]/10 text-[#C63D2F] font-medium"
                               : row.category === "Art_Rental"
                               ? "bg-amber-50 text-amber-900 border border-amber-200"
                               : "bg-stone-100 text-[#44403C]"
@@ -1264,21 +1264,21 @@ export function AdminClient({
                           {row.categoryLabel}
                         </span>
                         {row.displayDays && (
-                          <span className="block text-[10px] text-[#78716C] mt-0.5">
+                          <span className="block text-[10px] text-[#5C6360] mt-0.5">
                             累積展示 {row.displayDays} 天
                           </span>
                         )}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-medium text-[#1C1917]">
+                      <td className="px-5 py-3.5 text-right font-medium text-[#0B3D36]">
                         {formatNTD(row.grossAmount)}
                       </td>
                       <td className="px-5 py-3.5 text-right text-emerald-800">
                         {formatNTD(row.platformCommission)}
-                        <span className="block text-[10px] text-[#78716C]">
+                        <span className="block text-[10px] text-[#5C6360]">
                           ({Math.round(row.platformCommissionRate * 100)}%)
                         </span>
                       </td>
-                      <td className="px-5 py-3.5 text-right font-semibold text-[#9A3412]">
+                      <td className="px-5 py-3.5 text-right font-semibold text-[#C63D2F]">
                         {row.artistRoyalty > 0
                           ? formatNTD(row.artistRoyalty)
                           : "—"}
@@ -1288,9 +1288,9 @@ export function AdminClient({
                           </span>
                         )}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-semibold text-[#1C1917]">
+                      <td className="px-5 py-3.5 text-right font-semibold text-[#0B3D36]">
                         {formatNTD(row.sellerPayout)}
-                        <span className="block text-[10px] font-normal text-[#78716C]">
+                        <span className="block text-[10px] font-normal text-[#5C6360]">
                           ({Math.round(row.sellerPayoutRate * 100)}%)
                         </span>
                       </td>
@@ -1306,11 +1306,11 @@ export function AdminClient({
       {/* 退回修正原因彈窗 */}
       {rejectTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#E7E5E4] bg-white p-6 shadow-2xl space-y-4">
-            <h3 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+          <div className="w-full max-w-md rounded-2xl border border-[#DDDAD3] bg-white p-6 shadow-2xl space-y-4">
+            <h3 className="font-serif-gallery text-lg font-semibold text-[#0B3D36]">
               退回修正：{rejectTarget.artwork.title}
             </h3>
-            <p className="text-xs text-[#57534E]">
+            <p className="text-xs text-[#5C6360]">
               請填寫退回原因，系統將通知賣家補充清晰實拍照或修正品況說明。
             </p>
             <form onSubmit={handleRejectSubmit} className="space-y-4">
@@ -1319,20 +1319,20 @@ export function AdminClient({
                 required
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs text-[#1C1917]"
+                className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3 text-xs text-[#0B3D36]"
               />
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setRejectTarget(null)}
-                  className="rounded-full border border-[#E7E5E4] px-4 py-2 text-xs text-[#57534E] cursor-pointer"
+                  className="rounded-full border border-[#DDDAD3] px-4 py-2 text-xs text-[#5C6360] cursor-pointer"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
                   disabled={busyId === rejectTarget.artwork.artwork_id}
-                  className="rounded-full bg-[#9A3412] px-5 py-2 text-xs font-medium text-white cursor-pointer"
+                  className="rounded-full bg-[#C63D2F] px-5 py-2 text-xs font-medium text-white cursor-pointer"
                 >
                   確認退回修正
                 </button>

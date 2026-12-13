@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
         exhibition_id: exhibitionId,
         title,
         subtitle: cleanOptionalText(body.subtitle),
-        curator_name: cleanOptionalText(body.curatorName) ?? "墨境畫廊策展團隊",
+        curator_name: cleanOptionalText(body.curatorName) ?? "墨白朱青 ARTINTO策展團隊",
         description: cleanOptionalText(body.description),
         cover_image_url:
           cleanOptionalText(body.coverImageUrl) ??

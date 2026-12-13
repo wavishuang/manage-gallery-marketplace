@@ -5,8 +5,8 @@ import { AdminLoginClient } from "@/components/auth/AdminLoginClient";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "管理員登入｜墨境營運中樞",
-  description: "墨境畫廊獨立管理後台身份驗證入口。",
+  title: "管理員登入｜墨白朱青營運中樞",
+  description: "墨白朱青 ARTINTO獨立管理後台身份驗證入口。",
 };
 
 /**

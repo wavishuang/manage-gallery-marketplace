@@ -30,27 +30,27 @@ function getStatusDisplay(status: EnrichedAdminOrderDTO["status"]): {
     case "pending_payment":
       return {
         label: "待買家匯款",
-        cls: "bg-amber-50 text-amber-900 border-amber-300",
-        summary: "作品已鎖定保留，等待買家匯款並回報帳號後五碼。",
+        cls: "bg-[#2A5C6A]/10 text-[#2A5C6A] border-[#2A5C6A]/30",
+        summary: "作品已鎖定保留，等待買家於繳款期限內匯款並回報帳號後五碼。",
       };
     case "verifying":
       return {
         label: "已回報後五碼・待人工核帳",
-        cls: "bg-[#9A3412]/10 text-[#9A3412] border-[#9A3412]/30",
+        cls: "bg-[#C63D2F]/10 text-[#C63D2F] border-[#C63D2F]/30",
         summary:
-          "買家已提交匯款後五碼，請比對玉山銀行託管帳戶入帳明細後執行下方核帳操作。",
+          "買家已提交匯款帳號後五碼，請比對玉山銀行專案託管帳戶入帳明細後執行下方核帳操作。",
       };
     case "paid":
       return {
-        label: "已確認入帳・14 天託管中",
+        label: "已確認入帳・7 天鑑賞期託管中",
         cls: "bg-emerald-50 text-emerald-800 border-emerald-200",
         summary:
-          "已完成網銀入帳核實，資金進入 14 天鑑賞期專案託管，並已通知賣家裝箱出貨。",
+          "已完成網銀入帳核實，資金進入 7 天鑑賞期履約託管（Escrow），並已通知賣家裝箱出貨。",
       };
     case "cancelled":
       return {
         label: "已取消／逾時釋出",
-        cls: "bg-stone-100 text-stone-700 border-stone-300",
+        cls: "bg-[#E8E6E1] text-[#5C6360] border-[#DDDAD3]",
         summary: "此筆訂單已取消或逾時未入帳，對應畫作庫存已自動釋出為可購買。",
       };
   }
@@ -76,11 +76,11 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
   const handleReconcile = async (action: "verify" | "expire") => {
     const confirmMsg =
       action === "verify"
-        ? `確定已於玉山銀行託管帳戶核對到 ${formatNTD(
+        ? `確定已於玉山銀行專案託管帳戶核對到 ${formatNTD(
             order.total_amount
           )}（後五碼：${
             order.remittance_last_five ?? "無"
-          }）入帳，並進入 14 天託管與通知賣家出貨？`
+          }）入帳，並進入 7 天鑑賞期託管（Escrow）與通知賣家出貨？`
         : `確定將訂單 ${order.order_id} 標記為「逾時未入帳／駁回」，並將作品 ${order.artwork.artwork_id} 釋出恢復為可購買狀態？`;
 
     if (!window.confirm(confirmMsg)) return;
@@ -135,17 +135,17 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#1C1917] pb-20">
+    <div className="min-h-screen bg-[#F7F5EF] text-[#1E1E20] pb-20">
       {/* 頂部麵包屑與訂單狀態列 */}
-      <section className="border-b border-[#E7E5E4] bg-white">
+      <section className="border-b border-[#DDDAD3] bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs text-[#78716C]">
-              <Link href="/orders" className="hover:text-[#9A3412] font-medium">
+            <div className="flex items-center gap-2 text-xs text-[#5C6360]">
+              <Link href="/orders" className="hover:text-[#C63D2F] font-medium">
                 ← 返回買賣與匯款清單
               </Link>
               <span>/</span>
-              <span className="font-mono text-[#1C1917] font-semibold">
+              <span className="font-mono text-[#0B3D36] font-semibold font-tabular">
                 {order.order_id}
               </span>
             </div>
@@ -154,8 +154,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
               <span
                 className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
                   order.finance.tradeType === "RENTAL"
-                    ? "bg-indigo-50 text-indigo-800 border border-indigo-200"
-                    : "bg-stone-100 text-[#1C1917] border border-stone-200"
+                    ? "bg-[#2A5C6A]/10 text-[#2A5C6A] border border-[#2A5C6A]/30"
+                    : "bg-[#F7F5EF] text-[#0B3D36] border border-[#DDDAD3]"
                 }`}
               >
                 {order.finance.tradeTypeLabel}
@@ -169,10 +169,10 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
           </div>
 
           <div className="space-y-1">
-            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#1C1917]">
-              匯款對帳憑證與託管核帳詳情
+            <h1 className="font-serif-gallery text-2xl sm:text-3xl font-semibold text-[#0B3D36]">
+              匯款對帳憑證與 7 天託管核帳詳情
             </h1>
-            <p className="text-xs sm:text-sm text-[#57534E]">
+            <p className="text-xs sm:text-sm text-[#5C6360]">
               {statusMeta.summary}
             </p>
           </div>
@@ -186,7 +186,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
             className={`rounded-xl border px-4 py-3 text-xs font-medium flex items-center justify-between gap-3 ${
               feedback.tone === "success"
                 ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                : "border-rose-200 bg-rose-50 text-rose-900"
+                : "border-[#C63D2F]/35 bg-[#C63D2F]/10 text-[#A83226]"
             }`}
           >
             <span>{feedback.text}</span>
@@ -202,40 +202,37 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
 
         {/* 左右雙欄主體 */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* ================================================= */}
           {/* 左欄（7 欄）：買家匯款與對帳憑證 */}
-          {/* ================================================= */}
           <div className="lg:col-span-7 space-y-5">
-            {/* 1. 買家回報後五碼高亮對帳卡 */}
-            <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-5">
-              <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-3">
+            <section className="rounded-2xl border border-[#DDDAD3] bg-white p-5 sm:p-6 space-y-5">
+              <div className="flex items-center justify-between border-b border-[#DDDAD3] pb-3">
                 <div>
-                  <p className="text-[11px] tracking-[0.18em] text-[#9A3412] font-semibold">
+                  <p className="text-[11px] tracking-[0.18em] text-[#C63D2F] font-semibold">
                     匯款憑證與人工對帳
                   </p>
-                  <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917] mt-0.5">
+                  <h2 className="font-serif-gallery text-lg font-semibold text-[#0B3D36] mt-0.5">
                     買家匯款與對帳憑證
                   </h2>
                 </div>
-                <span className="font-mono text-xs text-[#78716C]">
+                <span className="font-mono text-xs text-[#5C6360] font-tabular">
                   {order.order_id}
                 </span>
               </div>
 
               {/* 帳號後五碼顯眼區塊 */}
-              <div className="rounded-2xl border border-[#9A3412]/30 bg-gradient-to-br from-[#FAF9F6] to-[#9A3412]/5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="rounded-2xl border border-[#C63D2F]/30 bg-gradient-to-br from-[#F7F5EF] to-[#C63D2F]/5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <p className="text-[11px] font-semibold tracking-wider text-[#9A3412]">
+                  <p className="text-[11px] font-semibold tracking-wider text-[#C63D2F]">
                     買家填寫之匯款帳號後五碼
                   </p>
-                  <p className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.22em] text-[#1C1917]">
+                  <p className="font-mono text-3xl sm:text-4xl font-bold tracking-[0.22em] text-[#0B3D36] font-tabular">
                     {order.remittance_last_five ?? "尚未回報"}
                   </p>
                 </div>
 
                 <div className="space-y-1 sm:text-right text-xs">
-                  <p className="text-[#78716C]">回報匯款時間</p>
-                  <p className="font-mono font-semibold text-[#1C1917]">
+                  <p className="text-[#5C6360]">回報匯款時間</p>
+                  <p className="font-mono font-semibold text-[#1E1E20] font-tabular">
                     {formatDateTimeZh(order.remittance_reported_at)}
                   </p>
                 </div>
@@ -243,37 +240,39 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
 
               {/* 關鍵時間與對帳欄位 */}
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3.5">
-                  <dt className="text-[11px] text-[#78716C]">下單建立時間</dt>
-                  <dd className="font-mono font-semibold text-[#1C1917] mt-1">
+                <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3.5">
+                  <dt className="text-[11px] text-[#5C6360]">下單建立時間</dt>
+                  <dd className="font-mono font-semibold text-[#1E1E20] mt-1 font-tabular">
                     {formatDateTimeZh(order.created_at)}
                   </dd>
                 </div>
 
-                <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3.5">
-                  <dt className="text-[11px] text-[#78716C]">繳款截止時限</dt>
-                  <dd className="font-mono font-semibold text-[#9A3412] mt-1">
+                <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3.5">
+                  <dt className="text-[11px] text-[#5C6360]">
+                    48 小時繳款截止時限
+                  </dt>
+                  <dd className="font-mono font-semibold text-[#C63D2F] mt-1 font-tabular">
                     {formatDateTimeZh(order.payment_deadline)}
                   </dd>
                 </div>
 
-                <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3.5 sm:col-span-2">
-                  <dt className="text-[11px] text-[#78716C]">
+                <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3.5 sm:col-span-2">
+                  <dt className="text-[11px] text-[#5C6360]">
                     買家匯款備註／轉帳帳號資訊
                   </dt>
-                  <dd className="text-xs text-[#1C1917] mt-1 leading-relaxed">
+                  <dd className="text-xs text-[#1E1E20] mt-1 leading-relaxed">
                     {order.remittance_note || "買家未填寫額外匯款備註。"}
                   </dd>
                 </div>
               </dl>
 
-              {/* 匯款截圖檢視（若有上傳） */}
-              <div className="rounded-xl border border-dashed border-[#D6D3D1] bg-[#FAF9F6] p-4 space-y-2">
-                <p className="text-[11px] font-semibold text-[#57534E]">
+              {/* 匯款截圖檢視 */}
+              <div className="rounded-xl border border-dashed border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-2">
+                <p className="text-[11px] font-semibold text-[#5C6360]">
                   匯款截圖／水單附件
                 </p>
                 {order.finance.proofImageUrl ? (
-                  <div className="overflow-hidden rounded-lg border border-[#E7E5E4] bg-white">
+                  <div className="overflow-hidden rounded-lg border border-[#DDDAD3] bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={order.finance.proofImageUrl}
@@ -282,79 +281,79 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                     />
                   </div>
                 ) : (
-                  <p className="text-xs text-[#78716C]">
-                    本筆訂單由買家提交帳號後五碼回報（無附圖截圖），請直接與下方玉山銀行託管專戶網銀入帳明細進行核對。
+                  <p className="text-xs text-[#5C6360]">
+                    本筆訂單由買家提交帳號後五碼回報（無附圖截圖），請直接與下方玉山銀行專案託管專戶網銀入帳明細進行核對。
                   </p>
                 )}
               </div>
             </section>
 
-            {/* 2. 平台收款銀行帳戶對照資訊 */}
-            <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E7E5E4] pb-3">
-                <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917]">
-                  平台收款銀行帳戶對照資訊（託管專戶）
+            {/* 平台收款銀行帳戶對照資訊 */}
+            <section className="rounded-2xl border border-[#DDDAD3] bg-white p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#DDDAD3] pb-3">
+                <h3 className="font-serif-gallery text-base font-semibold text-[#0B3D36]">
+                  平台收款銀行帳戶對照資訊（專案託管專戶）
                 </h3>
-                <span className="rounded-full bg-[#1C1917] px-2.5 py-0.5 text-[10px] text-[#FAF9F6]">
-                  專案託管帳戶
+                <span className="rounded-full bg-[#0B3D36] px-2.5 py-0.5 text-[10px] text-[#F7F5EF]">
+                  7 天履約託管
                 </span>
               </div>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                 <div>
-                  <dt className="text-[11px] text-[#78716C]">收款銀行與代碼</dt>
-                  <dd className="font-semibold text-[#1C1917] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">收款銀行與代碼</dt>
+                  <dd className="font-semibold text-[#1E1E20] mt-0.5">
                     ({BANK_REMITTANCE_INFO.bankCode}){" "}
                     {BANK_REMITTANCE_INFO.bankName}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#78716C]">專案託管帳號</dt>
-                  <dd className="font-mono font-semibold text-[#9A3412] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">專案託管帳號</dt>
+                  <dd className="font-mono font-semibold text-[#C63D2F] mt-0.5 font-tabular">
                     {BANK_REMITTANCE_INFO.accountNumber}
                   </dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-[11px] text-[#78716C]">收款戶名</dt>
-                  <dd className="font-semibold text-[#1C1917] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">收款戶名</dt>
+                  <dd className="font-semibold text-[#0B3D36] mt-0.5">
                     {BANK_REMITTANCE_INFO.accountHolder}
                   </dd>
                 </div>
               </dl>
             </section>
 
-            {/* 3. 買家聯絡與藝術物流配送資訊 */}
-            <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-4">
-              <h3 className="font-serif-gallery text-base font-semibold text-[#1C1917] border-b border-[#E7E5E4] pb-3">
+            {/* 買家聯絡與藝術物流配送資訊 */}
+            <section className="rounded-2xl border border-[#DDDAD3] bg-white p-5 sm:p-6 space-y-4">
+              <h3 className="font-serif-gallery text-base font-semibold text-[#0B3D36] border-b border-[#DDDAD3] pb-3">
                 買家聯絡與藝術物流配送資訊
               </h3>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                 <div>
-                  <dt className="text-[11px] text-[#78716C]">買家姓名／帳號</dt>
-                  <dd className="font-medium text-[#1C1917] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">買家姓名／帳號</dt>
+                  <dd className="font-medium text-[#1E1E20] mt-0.5">
                     {order.buyer_name}（
-                    <span className="font-mono text-[#78716C]">
+                    <span className="font-mono text-[#5C6360]">
                       {order.buyer_user_id}
                     </span>
                     ）
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#78716C]">聯絡信箱／電話</dt>
-                  <dd className="font-mono text-[#1C1917] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">聯絡信箱／電話</dt>
+                  <dd className="font-mono text-[#1E1E20] mt-0.5">
                     {order.buyer_email}
                     {order.buyer_phone ? ` · ${order.buyer_phone}` : ""}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#78716C]">物流配送方式</dt>
-                  <dd className="font-medium text-[#1C1917] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">物流配送方式</dt>
+                  <dd className="font-medium text-[#1E1E20] mt-0.5">
                     {order.shipping_label}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-[#78716C]">收件地址</dt>
-                  <dd className="text-[#1C1917] mt-0.5">
+                  <dt className="text-[11px] text-[#5C6360]">收件地址</dt>
+                  <dd className="text-[#1E1E20] mt-0.5">
                     {order.shipping_address}
                   </dd>
                 </div>
@@ -362,17 +361,14 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
             </section>
           </div>
 
-          {/* ================================================= */}
           {/* 右欄（5 欄）：訂單金額與三方分潤明細 */}
-          {/* ================================================= */}
           <div className="lg:col-span-5 space-y-5">
-            {/* 1. 訂單關聯作品資訊卡 */}
-            <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 space-y-4">
-              <p className="text-[11px] tracking-[0.18em] text-[#78716C] font-semibold">
+            <section className="rounded-2xl border border-[#DDDAD3] bg-white p-5 space-y-4">
+              <p className="text-[11px] tracking-[0.18em] text-[#2A5C6A] font-semibold">
                 託管作品資訊
               </p>
               <div className="flex items-start gap-3.5">
-                <div className="h-20 w-20 rounded-xl bg-stone-100 border border-[#E7E5E4] overflow-hidden shrink-0">
+                <div className="h-20 w-20 rounded-xl bg-[#E8E6E1] border border-[#DDDAD3] overflow-hidden shrink-0">
                   {order.artwork.primary_image_url && (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
@@ -383,82 +379,82 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                   )}
                 </div>
                 <div className="min-w-0 space-y-1 text-xs">
-                  <p className="font-serif-gallery text-base font-semibold text-[#1C1917]">
+                  <p className="font-serif-gallery text-base font-semibold text-[#0B3D36]">
                     {order.artwork.title}
                   </p>
-                  <p className="text-[#57534E]">
+                  <p className="text-[#5C6360]">
                     藝術家：{order.artwork.artist_name}
                   </p>
-                  <p className="text-[11px] text-[#78716C]">
-                    <span className="font-mono">{order.artwork.artwork_id}</span>{" "}
+                  <p className="text-[11px] text-[#5C6360]">
+                    <span className="font-mono font-tabular">
+                      {order.artwork.artwork_id}
+                    </span>{" "}
                     · 狀態：
                     {ARTWORK_STATUS_LABELS[order.artwork.current_status] ??
                       order.artwork.current_status}
                   </p>
                   {order.artwork.coa_serial_number && (
-                    <p className="font-mono text-[11px] text-[#78716C]">
-                      原作證書編號：{order.artwork.coa_serial_number}
+                    <p className="font-mono text-[11px] text-[#5C6360] font-tabular">
+                      雙語 COA 證書編號：{order.artwork.coa_serial_number}
                     </p>
                   )}
                 </div>
               </div>
             </section>
 
-            {/* 2. 應收金額與三方拆帳分潤明細 */}
-            <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-5">
-              <div className="border-b border-[#E7E5E4] pb-3">
-                <p className="text-[11px] tracking-[0.18em] text-[#9A3412] font-semibold">
+            {/* 應收金額與三方拆帳分潤明細 */}
+            <section className="rounded-2xl border border-[#DDDAD3] bg-white p-5 sm:p-6 space-y-5">
+              <div className="border-b border-[#DDDAD3] pb-3">
+                <p className="text-[11px] tracking-[0.18em] text-[#C63D2F] font-semibold">
                   交易金額與三方拆帳明細
                 </p>
-                <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917] mt-0.5">
+                <h2 className="font-serif-gallery text-lg font-semibold text-[#0B3D36] mt-0.5">
                   訂單金額與分潤明細
                 </h2>
               </div>
 
-              {/* 應收金額細項 */}
               <div className="space-y-2.5 text-xs">
-                <div className="flex items-center justify-between text-[#57534E]">
+                <div className="flex items-center justify-between text-[#5C6360]">
                   <span>
                     {order.finance.tradeType === "RENTAL"
                       ? "租賃租金基準"
                       : "作品典藏定價"}
                   </span>
-                  <span className="font-mono font-medium text-[#1C1917]">
+                  <span className="font-mono font-medium text-[#1E1E20] font-tabular">
                     {formatNTD(order.artwork_price)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-[#57534E]">
+                <div className="flex items-center justify-between text-[#5C6360]">
                   <span>
                     {order.finance.tradeType === "RENTAL"
                       ? "租賃保證押金／物流費"
-                      : "專業藝術專車運費與全險"}
+                      : "標準防護包材盒專車運費與全險"}
                   </span>
-                  <span className="font-mono font-medium text-[#1C1917]">
+                  <span className="font-mono font-medium text-[#1E1E20] font-tabular">
                     {formatNTD(order.shipping_fee)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between border-t border-[#E7E5E4] pt-3 text-sm font-semibold">
-                  <span className="text-[#1C1917]">網銀應實收總金額</span>
-                  <span className="font-mono text-xl text-[#9A3412]">
+                <div className="flex items-center justify-between border-t border-[#DDDAD3] pt-3 text-sm font-semibold">
+                  <span className="text-[#0B3D36]">網銀應實收總金額</span>
+                  <span className="font-mono text-xl text-[#C63D2F] font-tabular">
                     {formatNTD(order.total_amount)}
                   </span>
                 </div>
               </div>
 
-              {/* 三方拆帳預估明細 */}
-              <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-3 text-xs">
+              <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-3 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-semibold text-[#1C1917]">
+                  <p className="font-semibold text-[#0B3D36]">
                     預估三方拆帳金額（依作品定價計算）
                   </p>
-                  <span className="rounded bg-white border border-[#E7E5E4] px-2 py-0.5 text-[10px] text-[#57534E]">
+                  <span className="rounded bg-white border border-[#DDDAD3] px-2 py-0.5 text-[10px] text-[#2A5C6A] font-medium">
                     {order.finance.listingTypeLabel}
                   </span>
                 </div>
 
-                <div className="space-y-2 pt-1">
+                <div className="space-y-2 pt-1 font-tabular">
                   <div className="flex items-center justify-between">
-                    <span className="text-[#57534E]">
+                    <span className="text-[#5C6360]">
                       平台佣金（
                       {(order.finance.platformCommissionRate * 100).toFixed(1)}%
                       {order.finance.customCommissionApplied
@@ -466,72 +462,70 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                         : ""}
                       ）
                     </span>
-                    <span className="font-mono font-semibold text-emerald-800">
+                    <span className="font-mono font-semibold text-[#0B3D36]">
                       {formatNTD(order.finance.platformCommissionAmount)}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-[#57534E]">
+                    <span className="text-[#5C6360]">
                       原創藝術家追續權版稅（
                       {(order.finance.artistRoyaltyRate * 100).toFixed(0)}%）
                     </span>
-                    <span className="font-mono font-semibold text-[#9A3412]">
+                    <span className="font-mono font-semibold text-[#2A5C6A]">
                       {formatNTD(order.finance.artistRoyaltyAmount)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#E7E5E4] pt-2">
-                    <span className="font-medium text-[#1C1917]">
+                  <div className="flex items-center justify-between border-t border-[#DDDAD3] pt-2">
+                    <span className="font-medium text-[#1E1E20]">
                       賣家實得淨額（
                       {(order.finance.sellerPayoutRate * 100).toFixed(1)}% ·{" "}
                       {order.finance.sellerDisplayName}）
                     </span>
-                    <span className="font-mono font-semibold text-[#1C1917]">
+                    <span className="font-mono font-semibold text-[#1E1E20]">
                       {formatNTD(order.finance.sellerPayoutAmount)}
                     </span>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#78716C] leading-relaxed pt-1">
-                  ※ 確認入帳後，賣家實得款項與藝術家版稅將鎖定於 14 天鑑賞期託管帳戶，待買家簽收滿 14 天無爭議後自動排程撥款。
+                <p className="text-[11px] text-[#5C6360] leading-relaxed pt-1">
+                  ※ 確認入帳後，賣家實得款項與藝術家追續權版稅將鎖定於 7 天鑑賞期履約託管帳戶（Escrow），待買家簽收滿 7 天無爭議後自動排程撥款。
                 </p>
               </div>
             </section>
           </div>
         </div>
 
-        {/* ================================================= */}
         {/* 底部核帳操作區 */}
-        {/* ================================================= */}
-        <section className="rounded-2xl border border-[#E7E5E4] bg-white p-5 sm:p-6 space-y-4 shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E7E5E4] pb-3">
+        <section className="rounded-2xl border border-[#DDDAD3] bg-white p-5 sm:p-6 space-y-4 shadow-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DDDAD3] pb-3">
             <div>
-              <h2 className="font-serif-gallery text-lg font-semibold text-[#1C1917]">
+              <h2 className="font-serif-gallery text-lg font-semibold text-[#0B3D36]">
                 財務人工核帳操作與稽核紀錄
               </h2>
-              <p className="text-xs text-[#78716C]">
+              <p className="text-xs text-[#5C6360]">
                 所有核帳操作皆會寫入不可竄改之作品流轉履歷並同步更新畫作庫存狀態。
               </p>
             </div>
             {order.paid_at && (
-              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-800">
+              <span className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[11px] font-mono text-emerald-800 font-tabular">
                 核帳入帳時間：{formatDateTimeZh(order.paid_at)}
               </span>
             )}
             {order.cancelled_at && (
-              <span className="rounded-full bg-stone-100 border border-stone-300 px-3 py-1 text-[11px] font-mono text-stone-700">
+              <span className="rounded-full bg-[#E8E6E1] border border-[#DDDAD3] px-3 py-1 text-[11px] font-mono text-[#5C6360] font-tabular">
                 取消釋出時間：{formatDateTimeZh(order.cancelled_at)}
               </span>
             )}
           </div>
 
           {isFinalized ? (
-            <div className="rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-4 space-y-2 text-xs">
-              <p className="font-semibold text-[#1C1917]">
+            <div className="rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-4 space-y-2 text-xs">
+              <p className="font-semibold text-[#0B3D36]">
                 本筆訂單已完成核帳結案（{statusMeta.label}）
               </p>
-              <p className="text-[#57534E] leading-relaxed">
+              <p className="text-[#5C6360] leading-relaxed">
                 審核備註：{order.admin_review_note || "無額外備註。"}
               </p>
             </div>
@@ -540,7 +534,7 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
               <div className="space-y-1.5">
                 <label
                   htmlFor="admin-verify-note"
-                  className="block text-xs font-medium text-[#1C1917]"
+                  className="block text-xs font-medium text-[#0B3D36]"
                 >
                   財務核帳備註（選填，將記錄於訂單與作品流轉履歷）
                 </label>
@@ -549,8 +543,8 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                   rows={2}
                   value={reviewNote}
                   onChange={(e) => setReviewNote(e.target.value)}
-                  placeholder="例如：已核對玉山網銀 12/05 14:22 入帳紀錄，後五碼與實收金額相符，通知賣家安排木箱出貨。"
-                  className="w-full rounded-xl border border-[#E7E5E4] bg-[#FAF9F6] p-3 text-xs text-[#1C1917] focus:border-[#9A3412] focus:bg-white focus:outline-none"
+                  placeholder="例如：已核對玉山網銀入帳紀錄，後五碼與實收金額相符，啟動 7 天鑑賞期託管並通知賣家安排標準防護包材盒出貨。"
+                  className="w-full rounded-xl border border-[#DDDAD3] bg-[#F7F5EF] p-3 text-xs text-[#1E1E20] focus:border-[#0B3D36] focus:bg-white focus:outline-none"
                 />
               </div>
 
@@ -559,18 +553,18 @@ export function OrderRemittanceDetailClient({ initialOrder }: Props) {
                   type="button"
                   disabled={submittingAction !== null}
                   onClick={() => handleReconcile("verify")}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-700 px-6 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C63D2F] px-6 py-3 text-xs sm:text-sm font-semibold text-[#F7F5EF] hover:bg-[#A83226] disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   {submittingAction === "verify"
                     ? "核帳入帳處理中..."
-                    : "✅ 確認網銀入帳（進入 14 天託管）"}
+                    : "✅ 確認網銀入帳（進入 7 天鑑賞期託管 Escrow）"}
                 </button>
 
                 <button
                   type="button"
                   disabled={submittingAction !== null}
                   onClick={() => handleReconcile("expire")}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-rose-300 bg-rose-50 px-5 py-3 text-xs sm:text-sm font-medium text-rose-800 hover:bg-rose-700 hover:text-white disabled:opacity-50 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#0B3D36]/40 bg-white px-5 py-3 text-xs sm:text-sm font-medium text-[#1E1E20] hover:border-[#C63D2F] hover:text-[#C63D2F] disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   {submittingAction === "expire"
                     ? "取消釋出處理中..."

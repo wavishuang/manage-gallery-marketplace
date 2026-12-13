@@ -6,7 +6,7 @@ import { ExhibitionsCmsClient } from "@/components/admin/ExhibitionsCmsClient";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "策展與文案管理｜墨境平台管理後台",
+  title: "策展與文案管理｜ARTINTO 營運管理中心",
   description:
     "管理精選策展專題、策展人導讀長文、Cloudflare R2 封面圖上傳、虛實整合實體展訊與即時前台呈現預覽。",
 };
@@ -18,7 +18,7 @@ export default async function AdminExhibitionsCmsPage() {
   ]);
 
   return (
-    <main className="min-h-screen bg-[#FAF9F6]">
+    <main className="min-h-screen bg-[#F7F5EF]">
       <ExhibitionsCmsClient
         initialExhibitions={exhibitions}
         artworkOptions={artworks}
