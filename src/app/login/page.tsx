@@ -12,7 +12,7 @@ export const metadata = {
 /**
  * 嚴格於伺服器端判定是否允許渲染「一鍵填入測試帳密」區塊：
  * - 只要處於 NODE_ENV === 'production' 建置環境，一律回傳 false。
- * - 只要 APP_ENV 為 UAT_FREE、UAT_PAID 或 PRD，一律回傳 false。
+ * - 只要 APP_ENV 為 UAT（含舊稱 UAT_FREE / UAT_PAID）或 PRD，一律回傳 false。
  * - 僅當非 production 且 (APP_ENV === 'DEV' 或未設定 APP_ENV 且 NODE_ENV === 'development') 時才允許。
  */
 function canRenderDevQuickLogin(): boolean {

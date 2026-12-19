@@ -1,13 +1,13 @@
-export type AppEnvStage = "DEV" | "UAT_FREE" | "UAT_PAID" | "PRD";
+export type AppEnvStage = "DEV" | "UAT" | "PRD";
 
 export interface AppEnvConfig {
   stage: AppEnvStage;
   label: string;
   shortLabel: string;
   description: string;
-  /** 是否允許在管理員登入頁顯示測試帳密與一鍵帶入（UAT_PAID 與 PRD 強制 false） */
+  /** 是否允許在管理員登入頁顯示測試帳密與一鍵帶入（UAT 與 PRD 強制 false） */
   showDemoLoginHint: boolean;
-  /** 是否啟用付費第三方金流（UAT_PAID 與 PRD 為 true；DEV 與 UAT_FREE 採純銀行匯款人工核帳） */
+  /** 是否啟用付費第三方金流（PRD 為 true；DEV 與 UAT 採純銀行匯款人工核帳） */
   enablePaidPaymentGateway: boolean;
   /** 是否在正式環境強制 HTTPS Secure Cookie */
   requireStrictHttpsCookie: boolean;
@@ -21,13 +21,17 @@ export interface AppEnvConfig {
   dotClass: string;
 }
 
+/**
+ * 支援三階段環境代碼（DEV / UAT / PRD），並向下相容舊版 UAT_FREE / UAT_PAID 值
+ */
 const VALID_STAGES: Record<string, AppEnvStage> = {
   DEV: "DEV",
   DEVELOPMENT: "DEV",
-  UAT_FREE: "UAT_FREE",
-  "UAT-FREE": "UAT_FREE",
-  UAT_PAID: "UAT_PAID",
-  "UAT-PAID": "UAT_PAID",
+  UAT: "UAT",
+  UAT_FREE: "UAT",
+  "UAT-FREE": "UAT",
+  UAT_PAID: "UAT",
+  "UAT-PAID": "UAT",
   PRD: "PRD",
   PROD: "PRD",
   PRODUCTION: "PRD",
@@ -66,35 +70,20 @@ export function getAppEnvConfig(raw?: string | null): AppEnvConfig {
         dotClass: "bg-amber-400",
       };
 
-    case "UAT_FREE":
+    case "UAT":
       return {
-        stage: "UAT_FREE",
-        label: "免費封測版",
-        shortLabel: "免費封測",
-        description: "種子藝術家與藏家封測（零月費架構・銀行匯款人工核帳）",
-        showDemoLoginHint: false, // UAT 免費版起已徹底移除測試帳密與一鍵登入區塊
+        stage: "UAT",
+        label: "UAT 驗收測試版",
+        shortLabel: "UAT 驗收",
+        description:
+          "驗收測試環境（Supabase Free artinto-uat・Cloudflare R2 + Images・銀行匯款人工核帳）",
+        showDemoLoginHint: false, // UAT 起已徹底移除測試帳密與一鍵登入區塊
         enablePaidPaymentGateway: false,
         requireStrictHttpsCookie: false,
         showStorefrontBadge: true,
         lightBadgeClass: "border-sky-300 bg-sky-50 text-sky-900",
         darkBadgeClass: "border-sky-500/40 bg-sky-500/15 text-sky-200",
         dotClass: "bg-sky-400",
-      };
-
-    case "UAT_PAID":
-      return {
-        stage: "UAT_PAID",
-        label: "付費驗收版",
-        shortLabel: "付費驗收",
-        description: "準正式付費資源與第三方金流驗收環境（關閉測試帳密提示）",
-        showDemoLoginHint: false, // 付費驗收版起強制隱藏預設測試帳密
-        enablePaidPaymentGateway: true,
-        requireStrictHttpsCookie: false,
-        showStorefrontBadge: true,
-        lightBadgeClass: "border-violet-300 bg-violet-50 text-violet-900",
-        darkBadgeClass:
-          "border-violet-400/40 bg-violet-500/20 text-violet-200",
-        dotClass: "bg-violet-400",
       };
 
     case "PRD":
