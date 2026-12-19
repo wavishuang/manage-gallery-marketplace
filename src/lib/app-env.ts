@@ -40,8 +40,8 @@ const VALID_STAGES: Record<string, AppEnvStage> = {
 export function resolveAppEnvStage(raw?: string | null): AppEnvStage {
   const candidate =
     raw ??
-    process.env.NEXT_PUBLIC_APP_ENV ??
     process.env.APP_ENV ??
+    process.env.NEXT_PUBLIC_APP_ENV ??
     "DEV";
   const normalized = candidate.trim().toUpperCase();
   return VALID_STAGES[normalized] ?? "DEV";
