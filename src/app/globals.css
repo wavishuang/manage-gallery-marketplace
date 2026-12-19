@@ -64,6 +64,23 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Artinto v1.1 頁面切換極簡細線進度條動畫 */
+@keyframes artinto-progress-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(35%);
+  }
+  100% {
+    transform: translateX(180%);
+  }
+}
+
+.artinto-progress-bar {
+  animation: artinto-progress-slide 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* 優雅極細捲軸 */
 ::-webkit-scrollbar {
   width: 6px;

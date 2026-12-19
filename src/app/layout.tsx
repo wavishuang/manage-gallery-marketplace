@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AdminShell } from "@/components/layout/AdminShell";
+import { PageTransitionLoader } from "@/components/layout/PageTransitionLoader";
 
 export const viewport: Viewport = {
   themeColor: "#0B3D36",
@@ -43,6 +44,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen bg-[#F7F5EF] text-[#1E1E20]">
         <AdminShell>{children}</AdminShell>
+        <PageTransitionLoader />
       </body>
     </html>
   );
